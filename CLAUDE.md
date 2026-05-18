@@ -5,7 +5,7 @@
 
 > **AI Entry Point** — for AI agents (Claude Code, Cursor, Codex, Gemini) when opening this repository
 > **Audience:** PM, SA, Tech Lead, or BA using this framework on a real engagement
-> **Version:** 1.4.5
+> **Version:** 1.4.6
 
 ---
 

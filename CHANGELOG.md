@@ -13,6 +13,56 @@ Brand: **WWS Framework** (Witchwasin's PMO Framework) — adopted 2026-05-16
 
 ---
 
+## [1.4.6] — 2026-05-19 (Onboarding Course v1.3.0 · Sr PM Patch Pack)
+
+### Source
+Post-simulation review (Junior PM auto-run · 2026-05-19) ที่ Junior PM (คุณนิว) self-rate before 1.55/5 → after 3.50/5 (+125% delta) · Senior PM expert review rate course ที่ 4.21/5 พร้อม 10 fixes แบ่ง 3 tiers (T1 material · T2 refinement · T3 polish) เพื่อ scale ไป junior PM 50+ คน/ปี ในหน่วยงานรัฐขนาดใหญ่
+
+### Added — Course v1.3.0 Patch Pack
+
+**Tier 1 · Material gaps (3 fixes):**
+
+- **L0.5 Adoption Sequence callout** — Common stuck point warning ก่อน ACTION 2 · PMBOK/PRINCE2-background learners ตอบผิดเกือบทุกครั้งในรอบแรก · เพิ่ม value-velocity hint
+- **L4 Difficulty warm-up box** — Acknowledge เป็น lesson ยากสุดของ course · แนะนำพัก 5-10 min ก่อนเริ่ม · normalize ติด ACTION 3 (3-Option draft + backfire heuristic)
+- **L1 F-S20 Anti-pattern bank** — 3 patterns + 3 examples ใน ACTION 2 (AI-hallucinated location · severity drift · type mis-classification) + 3-step verification rubric · catch rate คาดว่าจะขึ้นจาก <50% เป็น ~75%
+
+**Tier 2 · Refinements (4 fixes):**
+
+- **Skip-able markers** (`🚀 Accelerated path:`) ใน 6 lessons (L0.5 · L1 · L2 · L3 · L4 · L5) · accelerated learners ข้าม background section ได้
+- **Time estimate recalibration** ใน Course README · was "~3-3.5 hr" → 3 paths calibrated (Standard 3.5-4 hr · Accelerated 2-2.5 hr · Extended 4.5-5 hr) · ยอมรับว่า estimate เดิม optimistic ~20-30%
+- **Mock workshop artifacts** ใน `Onboarding-Course/_assets/mock-artifacts/`:
+  - `mock-RTM-snippet.yaml` (10 REQs · Phase 1.1.3 target output)
+  - `mock-ADR-0001-database-choice.md` (Michael Nygard pattern · "เทียบเท่า" defense)
+  - `mock-bid-response-layers.yaml` (5 clauses · 3 layers · 2 deltas)
+  - `mock-evidence-pack-checklist.md` (8 docs + committee fear mapping)
+  - Referenced from L1/L2/L4 ACTIONs
+- **`POST-COURSE-MENTOR-PAIRING.md`** — Week 1-12 Sr PM pairing checklist · red flag signals · exit criteria 4 must-pass · linked จาก L5
+
+**Tier 3 · Polish (3 fixes):**
+
+- **L5 Confidence threshold** ปรับ 3.5 → 4.0 สำหรับ solo readiness · 3.5-4.0 = ready with high-density Sr pairing
+- **`_assets/validate-findings.sh`** — Advisory schema validator สำหรับ F-/L-/I- findings · ไม่ block submission · smoke-tested OK
+- **Cross-Harness Compatibility section** ใน Onboarding-Course/CLAUDE.md · matrix สำหรับ Cursor/Codex/Gemini limitations + workarounds · acknowledge Claude Code = optimal path
+
+### Changed
+
+- `Onboarding-Course/README.md` time budget table · 3-path matrix แทน single estimate
+- `Onboarding-Course/CLAUDE.md` · append instructor frame v1.4.0 row + cross-harness section
+- `.claude/skills/wws-course-runner/SKILL.md` · append v1.3.0 changelog row
+
+### Migration Note
+
+ไม่มี breaking change · ทั้งหมดเป็น additive · เปิด Course ใหม่หรือ resume session เดิมได้เลย · learners ที่จบ Course v1.2.1 ไม่ต้อง re-run · แต่แนะนำให้อ่าน `POST-COURSE-MENTOR-PAIRING.md` ก่อนเริ่ม engagement แรก
+
+### Stats
+
+- 4 commits (Phase A → D)
+- 17 files modified · 7 new files
+- ~620 LOC added · ~17 LOC removed
+- Risk level: LOW (additive · no breaking changes)
+
+---
+
 ## [1.4.5] — 2026-05-19 (ThaiGOV Step-by-Step Operational Manual)
 
 ### Source

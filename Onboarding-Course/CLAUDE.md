@@ -224,4 +224,4 @@ Course ถูกออกแบบมาให้ใช้ดีที่สุ�
 | 1.0 | 2026-05-17 | Initial · ships with WWS v1.2.0 · ltd-ai-101 pedagogy adapted |
 | 1.2.0 | 2026-05-18 | **Storytelling restructure (per D-PCC10)** — 7-lesson flow (added Lesson 0.5 Prelude) · L1-L5 = Phase 1-5 walkthroughs · narrative arc via SLIS engagement chronological spine · ships with WWS v1.4.2+ |
 | 1.3.0 | 2026-05-18 | **Deprecate `.progress.md`** — replace file-based progress tracking with verbal-Q resume pattern (ถามผู้เรียนทุก session) · simpler · ไม่ต้อง maintain schema · ผู้เรียนเป็นเจ้าของ progress เอง · companion humanization pass ของ lesson README ก็เริ่ม |
-| 1.4.0 | 2026-05-19 | **Cross-Harness section + Sr PM Patch Pack support** — add cross-harness compatibility matrix (Cursor/Codex/Gemini limitations + workarounds) · acknowledge Claude Code as optimal path · pair กับ Course v1.3.0 ที่ ships กับ WWS v1.4.5+ |
+| 1.4.0 | 2026-05-19 | **Cross-Harness section + Sr PM Patch Pack support** — add cross-harness compatibility matrix (Cursor/Codex/Gemini limitations + workarounds) · acknowledge Claude Code as optimal path · pair กับ Course v1.3.0 ที่ ships กับ WWS v1.4.6+ |

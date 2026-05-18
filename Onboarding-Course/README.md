@@ -2,7 +2,7 @@
 
 > **Interactive course · 7 lessons (0 · 0.5 · 1-5) · ~3.5-4 hr (standard) · 2-2.5 hr (accelerated) · 4.5-5 hr (extended)** · เปลี่ยนจาก "อ่าน docs 5,000 บรรทัด" → "เดินทุก phase ทีละ sub-task w/ input/output flow"
 > **Pedagogy inspired by:** [`ltd-ai-101`](https://github.com/longtundiary/ltd-ai-101.git) (Paint, ลงทุน Diary) · enhanced with **storytelling narrative arc** (v1.2.0)
-> **Version:** 1.3.0 (2026-05-19 · **Sr PM Patch Pack** — 10 fixes across 3 tiers · post-simulation review per junior + Sr PM dual-perspective rating · ships with WWS v1.4.5+)
+> **Version:** 1.3.0 (2026-05-19 · **Sr PM Patch Pack** — 10 fixes across 3 tiers · post-simulation review per junior + Sr PM dual-perspective rating · ships with WWS v1.4.6+)
 > **Previous:** 1.2.1 (voice humanization + `.progress.md` deprecation · 2026-05-18 · ships with WWS v1.4.4+) · 1.2.0 (storytelling restructure · Lesson 0.5 Prelude + Phase 1-5 walkthroughs · per D-PCC10)
 
 ---
