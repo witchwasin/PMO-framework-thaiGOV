@@ -79,6 +79,11 @@ Lesson 1-5 จะเดินทีละ phase ครับ แต่ละ pha
 
 ## 2️⃣ Adoption Sequence — ข้อนี้สำคัญ
 
+> ⚠️ **Common stuck point** — Junior PM ที่มี PMBOK / PRINCE2 background **ตอบผิด ACTION 2 ข้างล่างเกือบทุกครั้ง** ในรอบแรกครับ
+> เพราะ standards สากลสอน phase ลำดับ 1→2→3→4→5 · ลองอ่าน 30 วินาทีก่อนตอบ
+>
+> **คำใบ้:** "value-velocity > lecture order" · phase ไหนเห็น value เร็วสุด · adopt ก่อน · ไม่ใช่ phase ไหนเรียงเลขก่อน
+
 อย่าเอา WWS ไปใช้ตามลำดับเลข 1 → 2 → 3 → 4 → 5 ครับ จะติดตรง Phase 2-3 ที่หนักที่สุด **ก่อน** เห็น value ที่ Phase 1 ให้
 
 **ลำดับที่แนะนำให้ adopt:**
@@ -148,7 +153,7 @@ WWS แบ่งงาน PM ออกเป็น 3 ชั้น โดยใ�
 | Layer | คืออะไร | ตัวอย่าง | จำได้โดย |
 |---|---|---|---|
 | **Method** (10 ตัว) | กลยุทธ์ใช้ข้าม phase เรียกว่า "วิธีคิด" | Stealth Discovery, Committee De-risking, Time Box | "วิธีคิด" — แนวทาง |
-| **Skill** (11 ตัว, `/wws ...`) | Slash command ที่ AI ช่วยลงมือทำให้ | `/wws tor`, `/wws compliance-check`, `/wws phase-exit` | "คำสั่ง" — พิมพ์ใน Claude Code |
+| **Skill** (11 ตัว, `/wws ...`) | Slash command ที่ AI ช่วยลงมือทำให้ | `/wws tor`, `/wws phase-exit`, `/wws method` | "คำสั่ง" — พิมพ์ใน Claude Code |
 | **Sub-task** (~117 ตัว) | Action item ในแต่ละ phase แบบ checklist | 1.1.5 Glossary, 4.3 UAT Script, 2.1.7.5 WBS Tech Review | "checklist" — ทำตามลำดับ |
 
 **ทั้ง 3 ชั้นโยงกันยังไง:**
@@ -167,7 +172,7 @@ Sub-task (action item / สิ่งที่ลงมือทำ)
 - **Skill:** "พิมพ์ `/wws tor` รัน 9 sub-tasks ของ Phase 1.1 อัตโนมัติ"
 - **Sub-task:** "1.1.6 Stakeholder Map · output = stakeholders.yaml"
 
-→ ใน Lesson 3 จะมี scenario ที่ R-005 (TOR keyword traps) ที่คำตอบเป็น **`/wws compliance-check` skill** ไม่ใช่ method — เพราะ skill อยู่ชั้นล่างกว่า รัน automated ได้
+→ ใน Lesson 3 จะมี scenario ที่ R-005 (TOR keyword traps) ที่คำตอบเป็น **AI prompt `05-ambiguity-detection`** ไม่ใช่ method — เพราะ prompt อยู่ชั้นล่างกว่า รัน automated ได้
 
 > **ทำไมต้องแยก 3 ชั้น?** เพราะ method เป็น IP ที่ไม่เปลี่ยน ส่วน skill เปลี่ยนตาม tooling และ sub-task เปลี่ยนตาม content ของ phase ครับ — แยกชั้นไว้ก่อนแต่ละชั้นจะ evolve ได้อิสระโดยไม่กระทบกัน
 

@@ -7,6 +7,18 @@
 
 ---
 
+> 🏔 **Heads up · Lesson 4 = บทที่ยากที่สุดของ course**
+>
+> หนากว่าบทอื่น ~40% · มี 4 ACTIONs + 6 checkpoint items · เกี่ยวข้องกับ legal citations (พรบ.จัดซื้อ 2560 ม.120 · 121 · ระเบียบฯ ข้อ 175 (5) · ป.อาญา ม.157)
+>
+> **แนะนำ:**
+> - **พักก่อนเริ่ม 5-10 นาที** ถ้าเพิ่งจบ Lesson 3 ครับ — สมองล้าจะ retain ไม่ค่อยอยู่
+> - **มีโอกาสติด ACTION 3 (3-Option draft)** — ปกติครับ · backfire heuristic เป็น aha moment ของหลายคน
+> - **ถ้ารู้สึก overload ตอนกลาง Background section** · อ่านครึ่ง · พัก · กลับมาต่อ (ห้ามฝืนรวด · efficiency ลด)
+> - **ไม่ต้องจำทั้งหมด** · ระเบียบ + มาตรา · ใน real engagement เปิด lesson + `_methods/Committee-De-risking.md` ดูได้ตลอด
+
+---
+
 ## 🎬 ตอนนี้เรื่องดำเนินมาถึงไหน · Phase 3 → Phase 4 transition
 
 Phase 3 จบไปแล้ว ตอนนี้ของในมือคุณคือ:

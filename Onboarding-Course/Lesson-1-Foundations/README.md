@@ -117,7 +117,7 @@ Phase 1 (Pre-Project & TOR Decoding)
 | Field | Detail |
 |---|---|
 | **Action** | สแกนหาคำกำกวมแบบ keyword-triggered — คำว่า **"รายงาน"**, **"ทดสอบ"**, **"รับประกัน"**, **"ค่าปรับ"**, **"ฝึกอบรม"**, **"เข้ารหัส"** ที่ไม่มี pass criteria เชิงปริมาณกำกับ และ pattern `ตามที่[หน่วยงาน]กำหนด` ที่จะถูก flag เป็น circular reference |
-| **Tool** | AI prompt `05-ambiguity-detection` + `/wws compliance-check` skill |
+| **Tool** | AI prompt `05-ambiguity-detection` |
 | **Input** | RTM v0.1 |
 | **Output** | `ambiguity-queue.yaml` — โดยปกติเจอ ~37 จุด (12 blocker, 18 major, 7 minor) |
 | **Owner** | PM |
@@ -370,6 +370,83 @@ ambiguities:
 - ✅ Verify pattern: cite กลับไป location จริงใน TOR · cross-check severity · review classification
 
 → ใน engagement จริง ตั้ง verification rubric ทุกครั้ง อย่า trust AI output ตรงๆ
+
+</details>
+
+<details>
+<summary>📚 Anti-pattern bank · 3 patterns ที่ AI พลาดบ่อย (อ่านเพิ่มเพื่อสร้าง muscle memory)</summary>
+
+| Pattern | Symptom | Verify recipe |
+|---|---|---|
+| **AI-hallucinated location** | "page 3, line 12" ที่ AI generate · ไม่มีจริงใน TOR | Cite back to TOR exact line · ใช้ Ctrl+F หาคำใน TOR ก่อน accept · ถ้าหาไม่เจอ = flag เป็น `location_unverified` |
+| **Severity drift** | minor/major/blocker classify ตาม keyword surface · ไม่ดู business impact จริง | Apply rubric · ถ้า block acceptance/payment → blocker · ถ้า delay >7d → major · cosmetic/format only → minor |
+| **Type mis-classification** | "vague_term" assigned แทน "missing_threshold + scope_creep" (ของจริงเป็น multi-type) | Re-check · 1 issue สามารถ multi-type ได้ · AI prompt อาจ output single-type โดย default · ต้องเปิดดูทุกครั้ง |
+
+**3 ตัวอย่างเพิ่ม** (ลอง spot anti-pattern ด้วยตัวเองก่อนเปิดเฉลย):
+
+**Ex 1:**
+
+```yaml
+- id: AMB-EX1
+  text: "Vendor ต้องมีประสบการณ์ที่เกี่ยวข้องไม่น้อยกว่า 5 ปี"
+  type: vague_term
+  severity: minor
+```
+
+<details>
+<summary>📋 เฉลย Ex 1</summary>
+
+- ❌ **severity ผิด** · ควรเป็น **major** (qualification gate · กระทบการประมูล · vendor ที่ไม่ qualify ส่งงานเข้าไม่ได้)
+- ❌ **type ขาด** · ควรเพิ่ม **missing_threshold** ("ที่เกี่ยวข้อง" ไม่ระบุ scope · จะ "เกี่ยวข้อง" แค่ไหน · IT generic? · domain เดียวกัน? · ต้อง measurable)
+- ✅ keyword "ไม่น้อยกว่า" จับถูก
+
+</details>
+
+**Ex 2:**
+
+```yaml
+- id: AMB-EX2
+  location: "TOR Annex B, ข้อ 3.2.1"
+  text: "ระบบต้องมี high availability"
+  type: missing_threshold
+```
+
+<details>
+<summary>📋 เฉลย Ex 2</summary>
+
+- ⚠️ **location อาจ fabricated** · verify ว่า Annex B จริงๆ มี ข้อ 3.2.1 ก่อน accept · ถ้าไม่มี = AI hallucinated
+- ❌ **ขาด `recommended_clarification`** · "high availability" = 99%? 99.5%? 99.9%? · uptime วัดยังไง · scope ครอบ RTO/RPO ไหม · ต้องระบุ MTBF / MTTR ด้วยหรือไม่
+- 🟡 type ถูกแต่ไม่ครบ · เป็น missing_threshold + อาจเป็น vague_term ด้วย
+
+</details>
+
+**Ex 3:**
+
+```yaml
+- id: AMB-EX3
+  text: "ใช้ฐานข้อมูล Oracle หรือเทียบเท่า"
+  type: vague_term
+  severity: major
+```
+
+<details>
+<summary>📋 เฉลย Ex 3</summary>
+
+- ✅ severity ok
+- ❌ **type ผิด** · "เทียบเท่า" เป็น **Thai-gov-specific keyword** ที่มี legal meaning · ควร tag เป็น `equivalence_clause` ไม่ใช่ generic `vague_term`
+- 🔴 **Action ที่ขาด:** ต้อง raise formal clarification ขอ "เกณฑ์การพิจารณาเทียบเท่า" ก่อน bid submission · ไม่งั้น vendor argue ตอน acceptance ได้
+
+</details>
+
+### 📐 Verification rubric (ใช้ทุก AI artifact ใน Phase 1.1.4)
+
+ทุก AI output ต้องผ่าน **3 verify steps** ก่อน feed downstream:
+
+1. **Location truth** — cite back to TOR exact location · grep หาคำใน source ก่อน accept
+2. **Severity rubric** — apply business impact rule ไม่ใช่ keyword-based
+3. **Type completeness** — 1 issue อาจ multi-type · เปิด check ทุกตัว
+
+→ ใน engagement จริง เก็บ rubric นี้ไว้ใน `_engagement/_findings/verify-rubric.md` · ทุกคนในทีมใช้ standard เดียวกัน
 
 </details>
 
