@@ -199,6 +199,8 @@ Sub-task (action item / สิ่งที่ลงมือทำ)
 
 ## 6️⃣ WWS ต่างจาก PMBOK / PRINCE2 / Agile ตรงไหน?
 
+> 🚀 **Accelerated path:** ถ้าเป็น PMBOK Sr / PRINCE2 Practitioner · skim section นี้ใน 2 นาทีพอ · กลับมาอ่านละเอียดถ้า Lesson 1 hands-on ติด
+
 Senior PM ถามแน่ครับ: "อีก framework เหรอ? ทำไมไม่ใช้ standards สากล?"
 
 **คำตอบ:** WWS ไม่ใช่ตัวแทนของ PMBOK / PRINCE2 ครับ เป็น **Thai-gov-specific layer** ที่ standards สากลครอบไม่ถึง

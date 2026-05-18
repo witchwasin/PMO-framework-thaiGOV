@@ -236,6 +236,8 @@ Phase 3 (Execution & Unblocking · 11-16 weeks)
 
 ## 🛠 10 Methods · Cross-Reference
 
+> 🚀 **Accelerated path:** ถ้า 10-method fluent (เคยใช้ Stealth/Undercover/Time-Box ในงานจริง) · skim table แล้วไป Hands-on ACTION 1 (Match SLIS scenario → method) เลย · เป็น checkpoint ที่ verify ความเข้าใจของคุณ
+
 Phase 3 จะหยิบ method มาใช้หลายตัวครับ ลองดู map ระหว่าง risk → method ของ SLIS:
 
 | SLIS Risk | Method ที่เหมาะที่สุด | ทำไม |
@@ -244,7 +246,7 @@ Phase 3 จะหยิบ method มาใช้หลายตัวครั�
 | R-002 (บรรณารักษ์ resistance) | **Visitor Pattern** (Curious Learner → Co-Designer) | เปลี่ยน persona ตามเวลา · ไม่ force change |
 | R-003 (legacy data รูปแบบไม่เหมือนกัน) | **Undercover Audit** (Phase 3.3) | Verify ground truth · sample data จริง |
 | R-004 (committee fear · 5 ท่าน) | **Committee De-risking** (Phase 4 · Lesson 4) | ห่อ acceptance ด้วยเกราะกฎหมาย · preview ก่อนใน lesson นี้ |
-| R-005 (TOR keyword traps) | **`/wws compliance-check` skill** (Phase 1.3 + Phase 4) | Automated scanner · catch ambiguity ตั้งแต่เนิ่นๆ |
+| R-005 (TOR keyword traps) | **AI prompt `05-ambiguity-detection`** (Phase 1.3 + Phase 4) | Automated scanner · catch ambiguity ตั้งแต่เนิ่นๆ |
 
 → **Lesson 4** จะลงลึก Committee De-risking · เป็น crown jewel ของ Phase 4 ครับ
 

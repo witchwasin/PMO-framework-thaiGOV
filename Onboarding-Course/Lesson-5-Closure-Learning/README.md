@@ -157,6 +157,8 @@ ENGAGEMENT N             FRAMEWORK             ENGAGEMENT N+1
 
 ### 3 ประเภทของ Findings · F-/L-/I- (เจาะลึก)
 
+> 🚀 **Accelerated path:** ถ้าคุ้นกับ retro / lessons-learned discipline อยู่แล้ว · skim table แล้วไป Hands-on ACTION 1 (capture 3 findings ของตัวเองจาก course) เลย · จุดสำคัญคือ "เขียนเอง · ห้าม AI ghost-write"
+
 | Tag | ความหมาย | จดเมื่อไหร่ | เอาไปใช้ยังไง | Lifecycle |
 |---|---|---|---|---|
 | **F-** Friction | สิ่งที่ขัดข้องระหว่าง execute | ต่อเนื่อง · ตอนที่ติด | Surface ให้ PM และ escalate ถ้าใหญ่ | Ephemeral — resolve ภายใน engagement |
@@ -317,6 +319,7 @@ SLIS engagement เริ่มด้วย mode declaration:
 
 ### 1. เริ่ม real engagement ครั้งแรก
 
+- 🤝 **[`../POST-COURSE-MENTOR-PAIRING.md`](../POST-COURSE-MENTOR-PAIRING.md)** — Week 1-12 pairing checklist กับ Sr PM (recommended สำหรับ engagement แรก · จำเป็นมาก)
 - [`../../HOW-TO-CLONE.md`](../../HOW-TO-CLONE.md) — bootstrap engagement repo (SA-aware paths ตั้งแต่ v1.4.1)
 - รัน `/wws init` ใน folder ใหม่
 - Decode TOR ของจริงผ่าน `/wws tor`
@@ -357,7 +360,7 @@ SLIS engagement เริ่มด้วย mode declaration:
 หลังจบ course นี้ คุณรู้พอที่จะ:
 
 - ✅ Decode Thai gov TOR ด้วย `/wws tor` 9 sub-tasks
-- ✅ Scan keyword traps ด้วย `/wws compliance-check`
+- ✅ Scan keyword traps ด้วย AI prompt `05-ambiguity-detection`
 - ✅ Match scenario → method (จาก 10 methods)
 - ✅ แตก WBS + design System + ADRs (SA Track sub-tasks v1.4.0)
 - ✅ Build Evidence Pack 8 docs + ใช้ 3-Option Frame · Committee De-risking ⭐

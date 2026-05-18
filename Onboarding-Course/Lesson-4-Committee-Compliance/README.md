@@ -167,6 +167,8 @@ Phase 4 (UAT & Go-Live · 4-8 weeks)
 
 ### Legal grounding · ที่ทำให้กรรมการกลัว
 
+> 🚀 **Accelerated path:** ถ้าคุ้นกับ พรบ.จัดซื้อ 2560 ม.120/121 อยู่แล้ว · skip ไป "3-Option Frame" section ด้านล่าง · กลับมาอ่าน Legal grounding ก็ตอนติด ACTION 4 (citation paragraph)
+
 **พรบ.การจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560:**
 
 | มาตรา | สาระสำคัญ |
@@ -254,6 +256,8 @@ Phase 4 acceptance ใช้ docs 8 ตัวครับ · **และทุ�
 - ใครมี fear สูงที่สุด? <details><summary>เฉลย</summary>ท่าน F. · เคยถูก สตง. flag เมื่อ 8 ปีก่อน</details>
 - ใคร fear ต่ำสุด? <details><summary>เฉลย</summary>กรรมการ #2 · IT Director · มี technical confidence</details>
 - กรรมการ #4 (Legal) จะ block ถ้า? <details><summary>เฉลย</summary>citation ระเบียบ/พรบ. ไม่ชัด</details>
+
+> 📁 **Mock artifact reference** (v1.3.0+): หลัง draft Evidence Pack ของคุณเสร็จ · เทียบกับ [`../_assets/mock-artifacts/mock-evidence-pack-checklist.md`](../_assets/mock-artifacts/mock-evidence-pack-checklist.md) — มี fear mapping ของ committee 5 ท่าน + walkthrough cue ต่อ doc ที่ใช้ defend ได้
 
 ### ACTION 2 · Design Evidence Pack (ใช้ AI ช่วย)
 

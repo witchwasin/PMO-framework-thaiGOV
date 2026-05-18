@@ -1,0 +1,65 @@
+# Mock bid-response-layers · Phase 1.1.2.5 Deliverable Reconciliation output
+# Source: Project SLIS · Vendor Alpha bid response
+# Reference target for Lesson 1 ACTION 1
+# DO NOT use as case study verbatim · personal study only
+
+version: 0.1
+engagement: SLIS
+phase: 1.1.2.5
+generated_by: ai_prompt_03_bid_response_layer_detection
+human_verified: false  # ⚠️ mock · ของจริงต้อง human verify ทุก clause + delta
+total_clauses: 5  # snippet · เต็ม SLIS ประมาณ 156 clauses · 23 deltas
+
+clauses:
+  - clause_id: B-001
+    layer: tor_clause
+    text: "ระบบต้องรองรับการตรวจสอบสิทธิ์ผ่าน ThaID"
+    source: "TOR section 4.1 · page 23"
+
+  - clause_id: B-002
+    layer: bidder_acknowledgement
+    text: "บริษัทฯ รับทราบและตกลงตามข้อกำหนดในข้อ 4.1 ของ TOR"
+    source: "Vendor Alpha bid document · section 4.1.ack"
+    refers_to: B-001
+    delta: none
+
+  - clause_id: B-003
+    layer: bidder_response
+    text: "ทางบริษัทเสนอเพิ่ม biometric facial recognition fallback กรณี ThaID ไม่สามารถใช้งานได้"
+    source: "Vendor Alpha bid · section 4.1.proposal"
+    refers_to: B-001
+    delta:
+      type: vendor_commit_exceeds_tor
+      summary: "Vendor commit เพิ่ม biometric ที่ TOR ไม่ขอ · scope_creep risk ใน Phase 4 ถ้า committee เอามาใช้ argue lower payment"
+      severity: major
+      recommended_action: "ระบุชัดเจนใน Boundary Matrix ว่า biometric เป็น 'optional value-add · ไม่ใช่ TOR scope' กัน vendor argue ตรวจรับไม่ได้ถ้า biometric พัง"
+
+  - clause_id: B-004
+    layer: tor_clause
+    text: "Vendor ต้องส่งมอบเอกสาร User Manual ภาษาไทย"
+    source: "TOR section 4.3 · page 17"
+
+  - clause_id: B-005
+    layer: bidder_response
+    text: "ทางบริษัทเสนอส่งมอบ User Manual ทั้งภาษาไทยและภาษาอังกฤษ · พร้อม video tutorial 20 episodes"
+    source: "Vendor Alpha bid · section 4.3.proposal"
+    refers_to: B-004
+    delta:
+      type: vendor_commit_exceeds_tor
+      summary: "Video tutorial 20 episodes เป็น vendor commit เกิน TOR · เป็น scope ที่ Phase 4 committee ใช้ argue ลด payment ได้ถ้า quality ต่ำ"
+      severity: minor
+      recommended_action: "Phase 2 SOW ระบุ acceptance criteria ของ video (resolution · duration · subtitle · format) · กัน scope dispute"
+
+# Verification notes (per F-S20 anti-fab discipline)
+verification:
+  - "ทุก source (TOR section · vendor section) ต้อง grep หาในเอกสารต้นทาง · AI อาจ hallucinate"
+  - "delta classification (exceeds_tor / under_tor / equivalent) ต้อง human review"
+  - "recommended_action ต้อง map กลับไปที่ Phase 2 หรือ Phase 4 sub-task ที่ relevant"
+
+# Summary
+summary:
+  total_deltas: 2
+  vendor_commit_exceeds_tor: 2
+  vendor_commit_under_tor: 0
+  equivalent: 0
+  flagged_for_phase_4: 2  # ใช้เป็น Evidence Pack doc #7

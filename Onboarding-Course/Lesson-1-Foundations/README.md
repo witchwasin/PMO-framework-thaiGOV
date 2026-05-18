@@ -51,6 +51,8 @@ Phase 1 (Pre-Project & TOR Decoding)
 
 ---
 
+> 🚀 **Accelerated path:** ถ้าเป็น BA / PM Sr ที่เคย decode TOR ไทย ≥ 5 ฉบับ · skim sub-task detail (1.1.1-1.1.9) ใน 5 นาที · ไป Hands-on ACTION 1 ที่ TOR-excerpt ตรงๆ ได้ · กลับมาอ่านละเอียดเฉพาะตัวที่ flag 🇹🇭 Thai-gov-specific (1.1.2.5 · 1.1.4 · 1.1.6)
+
 ## 📋 1.1 TOR Ingestion · 10 Sub-tasks (Day 1-7)
 
 ส่วนนี้คือหัวใจของ Phase 1 — ทยอย decode TOR 220 หน้าให้เป็น artifact ที่ downstream ใช้ต่อได้ ทุก sub-task ผมเก็บไว้ใน `<details>` ครับ คุณ skim ผ่านก่อนก็ได้ แล้วค่อยกดเปิดเฉพาะอันที่อยากรู้ลึก
@@ -292,11 +294,13 @@ Phase 1 (Pre-Project & TOR Decoding)
 
 ### ACTION 1 · เลือก 1 sub-task ลองทำ (แนะนำ 1.1.4 Ambiguity Detection)
 
+> 📁 **Mock artifact reference** (v1.3.0+): ดู [`../_assets/mock-artifacts/mock-RTM-snippet.yaml`](../_assets/mock-artifacts/mock-RTM-snippet.yaml) (10 REQ ตัวอย่าง · target output ของ 1.1.3) และ [`../_assets/mock-artifacts/mock-bid-response-layers.yaml`](../_assets/mock-artifacts/mock-bid-response-layers.yaml) (output ของ 1.1.2.5) ก่อนทำ · ใช้เป็น "ออกมาประมาณนี้" reference
+
 เปิด TOR snippet ของ SLIS แล้วลอง spot ambiguity ดูครับ:
 
 ```bash
 # Window 1 (course window) เปิดอ่าน:
-02-WWSFramework/Onboarding-Course/_case-study/TOR-excerpt.md
+Onboarding-Course/_case-study/TOR-excerpt.md
 ```
 
 **STOP — ลอง spot 3-5 ambiguity** (คำกำกวม, circular reference, ขาด threshold)

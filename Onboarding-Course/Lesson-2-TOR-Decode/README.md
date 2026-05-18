@@ -61,6 +61,8 @@ Phase 2 (Master Planning · 4-6 weeks)
 
 ---
 
+> 🚀 **Accelerated path:** ถ้าเคย run CPM + WBS หลายโครงการแล้ว · skim 2.1.1-2.1.7 (standard CPM) · focus ที่ **2.1.7.5 WBS Tech Review** + **2.2.8.5 System Design + ADR** ซึ่งเป็น SA Track ใหม่ v1.4.0 ที่อาจไม่เคยเจอ
+
 ## 📋 2.1 Master Schedule CPM · Day 14-23 (10 วัน)
 
 <details>
@@ -202,13 +204,15 @@ Phase 2 (Master Planning · 4-6 weeks)
 
 ## 🏗 Hands-on (10 นาที)
 
+> 📁 **Mock artifact reference** (v1.3.0+): หลังจบ ACTION 1 · ดู [`../_assets/mock-artifacts/mock-ADR-0001-database-choice.md`](../_assets/mock-artifacts/mock-ADR-0001-database-choice.md) เพื่อเห็น ADR ตัวอย่างที่ใช้ Michael Nygard pattern เต็มรูปแบบ (context · decision · alternatives · consequences · compliance check)
+
 ### ACTION 1 · เดิน WBS Infrastructure Checklist
 
 เปิด `_shared/checklists/wbs-infrastructure-checklist.md` แล้วเลือก 1 หมวด (แนะนำ **Integration**) มาลอง check coverage ของ SLIS WBS ดู:
 
 ```bash
 # Window 2 (workshop window)
-open 02-WWSFramework/ThaiGov-Sector/_shared/checklists/wbs-infrastructure-checklist.md
+open ThaiGov-Sector/_shared/checklists/wbs-infrastructure-checklist.md
 ```
 
 **คำถามในหมวด Integration (6 ข้อ):**

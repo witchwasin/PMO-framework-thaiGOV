@@ -1,0 +1,108 @@
+# Mock RTM snippet · Phase 1.1.3 Requirement Tokenization output
+# Source: Project SLIS (synthetic) · TOR-excerpt.md sections
+# Reference target for Lesson 1 ACTION 1
+# DO NOT use as case study verbatim · personal study only
+
+version: 0.1
+engagement: SLIS
+phase: 1.1.3
+generated_by: ai_prompt_04_requirement_tokenization
+human_verified: false  # ⚠️ mock · ของจริงต้อง human verify ทุก REQ
+total_reqs: 10  # snippet · เต็มประมาณ 156 REQs
+
+requirements:
+  - req_id: REQ-001
+    text: "ระบบต้องรองรับการ catalog หนังสือ · วารสาร · สื่อโสตทัศน์"
+    category: functional
+    must_should: must
+    priority: high
+    tor_reference: "section 2.1 · page 12"
+    ambiguity_flag: scope_creep  # "สื่อโสตทัศน์" ยังไม่ระบุ scope · ไป 1.1.4
+    pass_to: [1.1.4, 1.1.7, phase_2_fsd, phase_4_uat]
+
+  - req_id: REQ-002
+    text: "รองรับผู้ใช้งานพร้อมกันไม่น้อยกว่า 50,000 คน"
+    category: nfr_performance
+    must_should: must
+    priority: blocker
+    tor_reference: "section 3.2 · page 18"
+    ambiguity_flag: missing_threshold  # p50/p95/p99? concurrent active vs session?
+    pass_to: [1.1.4, 1.1.5.5, phase_2_nfr]
+
+  - req_id: REQ-003
+    text: "ระบบรองรับการตรวจสอบสิทธิ์ผ่าน ThaID"
+    category: integration
+    must_should: must
+    priority: high
+    tor_reference: "section 4.1 · page 23"
+    ambiguity_flag: none
+    pass_to: [1.1.5, 1.1.5.5, phase_2_integration]
+
+  - req_id: REQ-004
+    text: "ระบบรองรับการเชื่อมต่อกับระบบ e-GP ของกรมบัญชีกลาง"
+    category: integration
+    must_should: must
+    priority: high
+    tor_reference: "section 4.2 · page 24"
+    ambiguity_flag: missing_threshold  # sync/async? batch frequency?
+    pass_to: [1.1.5.5, phase_2_integration, phase_3_3.1.5]
+
+  - req_id: REQ-005
+    text: "Vendor ต้องส่งมอบเอกสาร User Manual ภาษาไทยและภาษาอังกฤษ"
+    category: deliverable
+    must_should: must
+    priority: major
+    tor_reference: "section 4.3 · page 17"
+    ambiguity_flag: scope_creep  # format? translation scope? maintenance?
+    pass_to: [1.1.7, phase_2_sow, phase_4_acceptance]
+
+  - req_id: REQ-006
+    text: "ระบบจัดเก็บข้อมูลส่วนบุคคลของผู้ใช้งานตาม พรบ.คุ้มครองข้อมูลฯ"
+    category: compliance
+    must_should: must
+    priority: blocker
+    tor_reference: "section 5.1 · page 32"
+    ambiguity_flag: none
+    pass_to: [1.3.1, phase_2_data_spec, phase_4.2_pentest]
+
+  - req_id: REQ-007
+    text: "ระบบให้บริการ uptime 99.5%"
+    category: nfr_sla
+    must_should: must
+    priority: blocker
+    tor_reference: "section 6.1 · page 38"
+    ambiguity_flag: missing_threshold  # rolling window? excluded maintenance? per-region?
+    pass_to: [1.1.4, phase_5.1_sla_monitoring]
+
+  - req_id: REQ-008
+    text: "ระบบทดสอบประสิทธิภาพ"
+    category: nfr_performance
+    must_should: must
+    priority: major
+    tor_reference: "section 6.2 · page 39"
+    ambiguity_flag: missing_threshold  # ไม่ระบุ concurrent / response time / load profile
+    pass_to: [1.1.4, 1.1.7]
+
+  - req_id: REQ-009
+    text: "Vendor รับประกัน 1 ปีหลัง go-live"
+    category: warranty
+    must_should: must
+    priority: major
+    tor_reference: "section 7.1 · page 45"
+    ambiguity_flag: scope_creep  # warranty อะไร? SLA? response time per severity?
+    pass_to: [1.1.4, 1.1.7, phase_5.1_hypercare]
+
+  - req_id: REQ-010
+    text: "ค่าปรับวันละ 0.1% ของวงเงินสัญญา"
+    category: penalty
+    must_should: must
+    priority: major
+    tor_reference: "section 8.1 · page 52"
+    ambiguity_flag: missing_threshold  # trigger condition? grace period? max cap?
+    pass_to: [1.1.7, phase_4_acceptance]
+
+# Verification notes (per F-S20 anti-fab discipline)
+verification:
+  - "ทุก tor_reference (section + page) ต้อง grep หาใน TOR ก่อน accept · AI อาจ hallucinate"
+  - "ambiguity_flag classification ต้อง re-check vs business impact · ไม่ใช่ keyword-based"
+  - "1 REQ อาจ multi-flag ได้ · เปิด edit ทุกตัวก่อน feed downstream"

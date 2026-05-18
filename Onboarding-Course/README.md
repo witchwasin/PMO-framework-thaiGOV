@@ -103,18 +103,26 @@ Onboarding-Course/
 
 ## ⏱ Time Budget · 7 Lessons (0 · 0.5 · 1-5)
 
-| # | Lesson | Phase Mapping | Time | คุณจะได้... |
-|---|---|---|---|---|
-| **0** | **Setup Gate** | — | 10-15 min | Verify Claude Code + workspace + skills + case study readable (one-time · skip ถ้าผ่านแล้ว) |
-| **0.5** | **Prelude · ก่อนเข้า Phase 1** 🆕 v1.2.0 | Foundation | 20-25 min | Scene-setting SLIS · 5-Phase journey · 10 Methods · 3-Layer · Mode Matrix · PMBOK/PRINCE2 cross-walk |
-| **1** | **Foundations** | Phase 1 Pre-Project & TOR Decoding | 35 min | เดิน Phase 1.1 (9 sub-tasks) + 1.2 + 1.3 + 1.4 · ทำ 1.1.4 Ambiguity hands-on · F-S20 anti-fab demo |
-| **2** | **TOR Decode** *(name preserved · content = Phase 2)* | Phase 2 Master Planning | 30 min | เดิน 2.1 CPM (incl. 2.1.7.5 SA gate) · 2.2 FSD (incl. 2.2.8.5 System Design+ADR) · 2.3 Resource Plan |
-| **3** | **Methods & Skills** *(name preserved · content = Phase 3)* | Phase 3 Execution & Unblocking | 30 min | เดิน 3.1 Parallel Dev (incl. 3.1.1.5 Detailed Design Review SA+TL) · 3.2 Walkthrough · 3.3 HW Audit |
-| **4** | **Committee & Compliance** | Phase 4 UAT & Go-Live | 30 min | Build Evidence Pack 8 docs · 3-Option Frame · `wws-compliance-check` · Committee De-risking ⭐ |
-| **5** | **Closure & Continuous Learning** | Phase 5 Closure & Hypercare | 25 min | Hypercare Gap Analysis · F-/L-/I- 2-step · close narrative arc |
-| | **Total** | 5 phases | **~3-3.5 hr** | 180-200 min execution + reading + checkpoints + 10-15 min setup (first time) |
+> 📊 **3 paths calibrated per Course v1.3.0** — เลือก path ตาม background ที่ Lesson 0 ACTION 5 self-rate
+> - 🚀 **Accelerated** = PMBOK Sr + Thai gov ≥ 1 yr + Claude Code daily (3/3 area)
+> - 🟡 **Standard** = คุ้นเคย 2/3 area
+> - 🟠 **Extended** = คุ้นเคย 0-1/3 area (มี break บ่อย · re-read background)
 
-→ ทำต่อเนื่อง 2-2.5 ชม. หรือแบ่งทำ 25-min slot ก็ได้
+| # | Lesson | Phase Mapping | Standard | Accelerated | Extended |
+|---|---|---|---|---|---|
+| **0** | **Setup Gate** | — | 10-15 min | 5-10 min | 15-25 min |
+| **0.5** | **Prelude** 🆕 v1.2.0 | Foundation | 25-30 min | 15-20 min | 35-45 min |
+| **1** | **Foundations** | Phase 1 Pre-Project & TOR Decoding | 40-50 min | 25-30 min | 60-75 min |
+| **2** | **TOR Decode** *(name preserved · content = Phase 2)* | Phase 2 Master Planning | 35-40 min | 20-25 min | 50-60 min |
+| **3** | **Methods & Skills** *(name preserved · content = Phase 3)* | Phase 3 Execution & Unblocking | 35-40 min | 20-25 min | 50-60 min |
+| **4** | **Committee & Compliance** ⭐ | Phase 4 UAT & Go-Live | 45-55 min | 30-35 min | 70-90 min |
+| **5** | **Closure & Continuous Learning** | Phase 5 Closure & Hypercare | 30-35 min | 20-25 min | 40-50 min |
+| | **Total** | 5 phases | **~3.5-4 hr** | **~2-2.5 hr** | **~4.5-5 hr** |
+
+> ⚠️ **Time estimates ก่อน v1.3.0** ตั้งไว้ 3-3.5 hr ซึ่ง optimistic ~20-30% สำหรับ standard path
+> · Standard learners มักใช้เวลาจริงประมาณ 3.5-4 hr (รวม Lesson 4 ที่หนาสุด)
+>
+> ทำต่อเนื่องในวันเดียว หรือแบ่งทำ 25-min slot ก็ได้ · มี skip-able section markers (`🚀 Accelerated path:`) สำหรับ Sr learners ที่อยากเร่ง
 
 ---
 
@@ -171,7 +179,7 @@ Start Lesson 2
 # ใน Claude Code · พิมพ์
 /start-onboarding stuck <สิ่งที่ติด>
 # เช่น
-/start-onboarding stuck "compliance-check ไม่เจอ keyword"
+/start-onboarding stuck "ambiguity scan ไม่เจอ keyword"
 ```
 
 → Claude จะโหลด `qa.md` ของ lesson ปัจจุบัน · ค้นคำใกล้เคียง · suggest fix
