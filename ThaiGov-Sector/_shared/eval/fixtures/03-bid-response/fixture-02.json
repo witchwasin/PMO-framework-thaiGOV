@@ -1,0 +1,15 @@
+{
+  "prompt_id": "03-bid-response-layer-detection",
+  "fixture_id": "fixture-02",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — edge case: pure TOR text, no bidder layer at all",
+    "tier": "edge"
+  },
+  "description": "Edge: original TOR document only — no bidder acknowledgement / response yet (pre-bid stage)",
+  "input": {
+    "document_id": "D001",
+    "marker_regex": "บริษัทฯ\\s+รับทราบ",
+    "excerpt": "TOR clause: ระบบต้องรองรับผู้ใช้ 500 คน\nTOR clause: ระยะเวลารับประกัน 24 เดือน\nTOR clause: ต้องเชื่อมต่อกับ DGA OpenID"
+  }
+}

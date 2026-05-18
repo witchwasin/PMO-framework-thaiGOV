@@ -1,0 +1,68 @@
+# Decision Log — <ENGAGEMENT-CODE>
+
+> **TEMPLATE:** Decision Log · v1.0 · 2026-05-16
+> **Append-only** — never delete, only mark `superseded` if reversed
+> **Owner:** PM · **Distribution:** Core team + Customer counterpart
+
+---
+
+## Convention
+
+- ID format: `D-YYYYMMDD-###` (date prefix + sequence)
+- Status: `proposed` → `confirmed` → `effective` → `superseded` / `retired`
+- ทุก decision **ต้องมี evidence ref** (MOM, email, meeting transcript)
+
+---
+
+## Entries (newest at top)
+
+### D-YYYYMMDD-### · <Decision Title>
+
+**Status:** confirmed
+**Decided at:** <MOM YYYY-MM-DD> / <email thread> / <meeting>
+**Decision owner:** <name>
+**Approved by:** <committee / sponsor / PM>
+
+**Context:**
+- What problem / question prompted this decision
+
+**Options considered:**
+- A. ...
+- B. ...
+- C. ...
+
+**Decision:**
+- Chose: **A**
+- Rationale: ...
+
+**Trade-offs accepted:**
+- ...
+
+**Impacts on:**
+- Scope: ...
+- Schedule: ...
+- Budget: ...
+- RTM: REQ-### affected
+- Compliance: ...
+
+**Evidence:**
+- MOM file: `MOM-YYYY-MM-DD-<topic>.md`
+- Email: `<subject line + date>`
+- Meeting transcript: `<path if recorded>`
+
+**Reversal procedure** (if becomes possible to undo):
+- Trigger: ...
+- Owner: ...
+
+---
+
+### D-YYYYMMDD-### · ...
+
+(repeat for next decision)
+
+---
+
+## Cross-References
+- Source: MOMs, Steerco meetings, customer email threads, formal letters
+- Feeds: RTM (1.2) — decisions affect requirements · Status Report — decisions needed/made section
+- Audit: Phase 5 lessons-learned + post-incident reviews

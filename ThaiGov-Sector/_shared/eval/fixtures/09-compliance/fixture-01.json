@@ -1,0 +1,19 @@
+{
+  "prompt_id": "09-compliance-check",
+  "fixture_id": "fixture-01",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data (no real engagement) — safe for any provider per feedback_test-data-strict-privacy memory"
+  },
+  "description": "Synthetic compliance check — PDPA + e-GP scope",
+  "input": {
+    "engagement": "SYNTHETIC-001",
+    "project_summary": "Synthetic document management system for a Thai gov agency. Stores citizen ID + name + address. Sourced via กองทุน. Procured via e-GP.",
+    "requirements_summary": [
+      "data encryption",
+      "consent management",
+      "audit log",
+      "bid submission via e-GP"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/thaigov-sector/08-clarification-drafting.schema.json",
+  "title": "Clarification Drafting Output",
+  "description": "Schema for prompt 08-clarification-drafting.md (Phase 1.1.7) — formal questions for agency Q-and-A queue. Per Thai e-GP: answers ผูกพันสัญญา (binding).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "topic", "question_text", "severity", "status"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^Q-[0-9]{8}-[0-9]{3}$",
+        "description": "Q-YYYYMMDD-### format"
+      },
+      "topic": { "type": "string", "minLength": 1 },
+      "source_ref": {
+        "type": "string",
+        "description": "Pointer to TOR section, e.g., 'TOR §4.3'"
+      },
+      "source_doc": { "type": "string", "pattern": "^D[0-9]{3}$" },
+      "ambiguity_ref": {
+        "type": "string",
+        "pattern": "^AMB-[0-9]{3,5}$",
+        "description": "Link to ambiguity record from prompt 05"
+      },
+      "question_text": {
+        "type": "string",
+        "minLength": 10,
+        "description": "Polite, formal Thai question — used verbatim in submission"
+      },
+      "rationale": {
+        "type": "string",
+        "description": "Why we need this answer (internal note, not submitted)"
+      },
+      "severity": {
+        "type": "string",
+        "enum": ["blocker", "major", "minor"]
+      },
+      "owner": { "type": "string" },
+      "submission_window": {
+        "type": "string",
+        "description": "Days before bid submission (typically 3-5 business days)"
+      },
+      "sent_date": {
+        "type": "string",
+        "format": "date"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["draft", "sent", "answered", "closed", "escalated"]
+      },
+      "answer_received": {
+        "type": "string",
+        "description": "Verbatim agency reply (binding per e-GP)"
+      },
+      "answer_date": {
+        "type": "string",
+        "format": "date"
+      },
+      "answer_impact": {
+        "type": "string",
+        "description": "Which requirements / sections affected by answer"
+      }
+    }
+  }
+}

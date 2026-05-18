@@ -1,0 +1,17 @@
+{
+  "prompt_id": "02-section-extraction",
+  "fixture_id": "fixture-03",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — adversarial: duplicate section numbering + non-monotonic line ranges",
+    "tier": "adversarial"
+  },
+  "description": "Adversarial: TOR with duplicate section number (two '3.') + non-monotonic numbering",
+  "input": {
+    "document_id": "D001",
+    "document_type": "primary-tor",
+    "total_lines": 800,
+    "total_pages": 50,
+    "text_excerpt": "1. บทนำ\n...\n2. ขอบเขตงาน\n...\n3. เกณฑ์การพิจารณา\n...\n3. งวดงาน (duplicate numbering — should be 4)\n...\n2.5 ภาคผนวก (out-of-sequence)"
+  }
+}

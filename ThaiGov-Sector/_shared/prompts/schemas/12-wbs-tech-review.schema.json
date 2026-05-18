@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/schemas/12-wbs-tech-review.schema.json",
+  "title": "WBS Tech Review Output",
+  "description": "Schema for Phase 2.1.7.5 SA-owned WBS Tech Review · gate before 2.1.8 Baseline Sign-off",
+  "type": "object",
+  "required": ["wbs_tech_review"],
+  "properties": {
+    "wbs_tech_review": {
+      "type": "object",
+      "required": [
+        "review_date",
+        "wbs_version_reviewed",
+        "sa_reviewer",
+        "pm_facilitator",
+        "checklist_results",
+        "tech_assumption_coverage",
+        "critical_gaps",
+        "sa_verdict"
+      ],
+      "properties": {
+        "review_date": { "type": "string", "format": "date" },
+        "wbs_version_reviewed": { "type": "string" },
+        "sa_reviewer": { "type": "string" },
+        "pm_facilitator": { "type": "string" },
+        "tech_lead_contributor": { "type": "string" },
+
+        "checklist_results": {
+          "type": "object",
+          "description": "Results per 8 infrastructure checklist categories",
+          "properties": {
+            "compute_hosting": { "$ref": "#/$defs/categoryResult" },
+            "data_storage": { "$ref": "#/$defs/categoryResult" },
+            "integration": { "$ref": "#/$defs/categoryResult" },
+            "security": { "$ref": "#/$defs/categoryResult" },
+            "performance_scale": { "$ref": "#/$defs/categoryResult" },
+            "cicd_release": { "$ref": "#/$defs/categoryResult" },
+            "observability_operations": { "$ref": "#/$defs/categoryResult" },
+            "compliance_audit": { "$ref": "#/$defs/categoryResult" }
+          },
+          "additionalProperties": false
+        },
+
+        "tech_assumption_coverage": {
+          "type": "object",
+          "required": ["hard_constraints", "integrations", "performance_availability"],
+          "properties": {
+            "hard_constraints": {
+              "type": "object",
+              "required": ["total", "covered", "uncovered"],
+              "properties": {
+                "total": { "type": "integer", "minimum": 0 },
+                "covered": { "type": "integer", "minimum": 0 },
+                "uncovered": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["constraint", "missing_wbs_task", "recommendation"],
+                    "properties": {
+                      "constraint": { "type": "string" },
+                      "missing_wbs_task": { "type": "string" },
+                      "recommendation": { "type": "string" }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "integrations": {
+              "type": "object",
+              "required": ["total", "fully_decomposed", "partially_decomposed", "missing", "details"],
+              "properties": {
+                "total": { "type": "integer", "minimum": 0 },
+                "fully_decomposed": { "type": "integer", "minimum": 0 },
+                "partially_decomposed": { "type": "integer", "minimum": 0 },
+                "missing": { "type": "integer", "minimum": 0 },
+                "details": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["partner", "status"],
+                    "properties": {
+                      "partner": { "type": "string" },
+                      "status": {
+                        "type": "string",
+                        "enum": ["fully_decomposed", "partial", "missing"]
+                      },
+                      "existing_task": { "type": "string" },
+                      "gap": { "type": "string" },
+                      "recommendation": { "type": "string" }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "performance_availability": {
+              "type": "object",
+              "required": ["total", "covered", "uncovered"],
+              "properties": {
+                "total": { "type": "integer", "minimum": 0 },
+                "covered": { "type": "integer", "minimum": 0 },
+                "uncovered": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["metric", "recommendation"],
+                    "properties": {
+                      "metric": { "type": "string" },
+                      "recommendation": { "type": "string" }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+
+        "critical_gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["severity", "gap", "action"],
+            "properties": {
+              "severity": {
+                "type": "string",
+                "enum": ["blocker", "major", "minor"]
+              },
+              "gap": { "type": "string" },
+              "action": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+
+        "sa_verdict": {
+          "type": "object",
+          "required": ["status", "rationale"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["ready_to_signoff", "needs_revision", "reject"]
+            },
+            "rationale": { "type": "string" },
+            "revision_target_date": { "type": "string", "format": "date" },
+            "next_review": { "type": "string", "format": "date" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+
+  "$defs": {
+    "categoryResult": {
+      "type": "object",
+      "required": ["pass", "gap", "unclear"],
+      "properties": {
+        "pass": { "type": "integer", "minimum": 0 },
+        "gap": { "type": "integer", "minimum": 0 },
+        "unclear": { "type": "integer", "minimum": 0 },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["q_id", "status"],
+            "properties": {
+              "q_id": { "type": "string" },
+              "status": {
+                "type": "string",
+                "enum": ["pass", "gap", "unclear"]
+              },
+              "description": { "type": "string" },
+              "recommendation": { "type": "string" },
+              "owner": { "type": "string" },
+              "due": { "type": "string", "format": "date" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

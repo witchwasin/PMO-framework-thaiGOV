@@ -1,0 +1,13 @@
+# Expected output for fixture-02 (edge: 1 unlabeled annex)
+- id: D001
+  filename_original: "Synthetic_Annex_unlabeled_2026.pdf"
+  filename_canonical: "synthetic-annex-unlabeled-2026.pdf"
+  type: reference
+  subtype: ""
+  pages: 8
+  text_layer: present
+  ocr_status: not-needed
+  sections_detected: []
+  cross_refs: ["primary-tor (referenced but not provided)"]
+  confidence: 45
+  notes: "Boundary case — type cannot be determined from excerpt alone. Flag for human review. Most likely candidate: annex-supporting-doc"

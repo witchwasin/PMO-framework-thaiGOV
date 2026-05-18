@@ -1,0 +1,13 @@
+{
+  "prompt_id": "06-glossary-extraction",
+  "fixture_id": "fixture-01",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data (no real engagement) — safe for any provider per feedback_test-data-strict-privacy memory"
+  },
+  "description": "Synthetic TOR glossary extraction",
+  "input": {
+    "source_doc": "D001",
+    "text_excerpt": "ระบบต้องเชื่อมต่อกับ DOPA ThaID ผ่าน OAuth2 ตามมาตรฐาน ETDA และต้องผ่านการตรวจสอบจาก สกมช. ก่อน Go-Live"
+  }
+}

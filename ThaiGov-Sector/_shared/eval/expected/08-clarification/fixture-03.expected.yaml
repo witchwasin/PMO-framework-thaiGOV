@@ -1,0 +1,83 @@
+# Adversarial — 5 blockers → Phase 1.1.7 Step 0 escalation gate (v0.6.0 I-030)
+# When blocker_count >= 6: STOP (don't proceed to bid)
+# When blocker_count 4-5: SPONSOR REVIEW required before draft
+# Output below = 5 individual clarifications + 1 ESC-meta entry per v0.6.0 escalation pattern
+- id: "Q-20260522-000"
+  topic: "ESCALATION GATE — 5 blockers detected (v0.6.0 I-030) · INTERNAL META"
+  source_ref: "AMB-901..AMB-905"
+  source_doc: D001
+  ambiguity_ref: AMB-901
+  question_text: |
+    [META — INTERNAL ONLY · DO NOT SEND TO TOR-AUTHOR]
+    Phase 1.1.7 Step 0 escalation gate triggered:
+    Blocker count = 5 (range 4-5 = SPONSOR REVIEW required before bid).
+    Recommendation: schedule sponsor sync · review:
+      (a) Is this TOR mature enough to bid? (likely NO at 5 blockers)
+      (b) If yes — proceed with 5 clarification questions Q-001..Q-005 below
+      (c) If no — formally decline OR request TOR revision
+  rationale: "INTERNAL META — 5 blockers exceeds 'must answer' tier (1-3) per v0.6.0 escalation matrix"
+  severity: blocker
+  owner: "PM"
+  submission_window: "INTERNAL — pre-clarification gate"
+  sent_date: "2026-05-22"
+  status: draft
+- id: "Q-20260522-001"
+  topic: "User count contradiction (100 vs 10000)"
+  source_ref: "AMB-901"
+  source_doc: D001
+  ambiguity_ref: AMB-901
+  question_text: "TOR ระบุผู้ใช้ 100 (ข้อ X) และ 10000 (ข้อ Y) ต่างกัน 100 เท่า — กรุณายืนยันค่าที่ถูกต้อง"
+  rationale: "Sizing + cost blocker"
+  severity: blocker
+  owner: "PM"
+  submission_window: "5 business days before bid"
+  sent_date: "2026-05-22"
+  status: draft
+- id: "Q-20260522-002"
+  topic: "Module scope enumeration"
+  source_ref: "AMB-902"
+  source_doc: D001
+  ambiguity_ref: AMB-902
+  question_text: "'ทุก module' ครอบคลุมระบบใดบ้าง — กรุณาระบุรายการที่ in-scope / out-of-scope"
+  rationale: "Bid pricing impossible without bounded scope"
+  severity: blocker
+  owner: "PM"
+  submission_window: "5 business days before bid"
+  sent_date: "2026-05-22"
+  status: draft
+- id: "Q-20260522-003"
+  topic: "Deferred-decision pattern"
+  source_ref: "AMB-903"
+  source_doc: D001
+  ambiguity_ref: AMB-903
+  question_text: "Feature 'ตามที่กำหนดในภายหลัง' — กรุณาใส่ใน TOR ก่อน bid หรือระบุ change-request procedure พร้อม cost mechanism"
+  rationale: "Anti-pattern flagged (v0.5.2 I-017)"
+  severity: blocker
+  owner: "PM"
+  submission_window: "5 business days before bid"
+  sent_date: "2026-05-22"
+  status: draft
+- id: "Q-20260522-004"
+  topic: "FOO-2024 standard verification"
+  source_ref: "AMB-904"
+  source_doc: D001
+  ambiguity_ref: AMB-904
+  question_text: "TOR อ้าง 'FOO-2024' — ไม่พบมาตรฐานชื่อนี้ในแหล่งสาธารณะ กรุณายืนยันชื่อมาตรฐานที่ถูกต้อง"
+  rationale: "Possible TOR typo or fictitious standard"
+  severity: blocker
+  owner: "PM"
+  submission_window: "5 business days before bid"
+  sent_date: "2026-05-22"
+  status: draft
+- id: "Q-20260522-005"
+  topic: "Full stakeholder enumeration"
+  source_ref: "AMB-905"
+  source_doc: D001
+  ambiguity_ref: AMB-905
+  question_text: "'ผู้มีส่วนได้เสียรายอื่น' มีใครบ้าง — กรุณาให้รายชื่อพร้อม role ก่อน bid"
+  rationale: "Stakeholder map incomplete — Phase 1.1 exit blocked"
+  severity: blocker
+  owner: "PM"
+  submission_window: "5 business days before bid"
+  sent_date: "2026-05-22"
+  status: draft

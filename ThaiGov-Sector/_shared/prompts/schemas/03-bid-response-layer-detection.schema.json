@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/thaigov-sector/03-bid-response-layer-detection.schema.json",
+  "title": "Bid-Response Layer Detection Output",
+  "description": "Schema for prompt 03-bid-response-layer-detection.md (Phase 1.1.2 Step 2.5) — detects 3-layer model in bid-response-document",
+  "type": "object",
+  "required": ["document_id", "layers", "acknowledgement_marker_count"],
+  "properties": {
+    "document_id": { "type": "string", "pattern": "^D[0-9]{3}$" },
+    "framework_version": { "type": "string" },
+    "marker_regex_used": {
+      "type": "string",
+      "description": "Regex pattern used to detect acknowledgement (typically บริษัทฯ\\s+รับทราบ)"
+    },
+    "acknowledgement_marker_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of 'บริษัทฯ รับทราบ' or equivalent markers across the document"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["layer_type", "section_refs", "line_ranges"],
+        "properties": {
+          "layer_type": {
+            "type": "string",
+            "enum": ["tor-clause", "bidder-acknowledgement", "bidder-response"]
+          },
+          "section_refs": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^(S(0[1-9]|1[0-9]|20)|S99-[A-Z_]+)$" }
+          },
+          "line_ranges": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "type": "integer" },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "characteristics": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "bidder_commitments": {
+      "type": "array",
+      "description": "Verbatim vendor commitments — feed Phase 4-5 audit trail",
+      "items": {
+        "type": "object",
+        "required": ["commitment_text", "source_section", "source_line"],
+        "properties": {
+          "commitment_text": { "type": "string" },
+          "source_section": { "type": "string" },
+          "source_line": { "type": "integer" },
+          "implies_phase": {
+            "type": "string",
+            "enum": ["phase-3-execution", "phase-4-uat", "phase-5-hypercare"]
+          }
+        }
+      }
+    },
+    "confidence": { "type": "integer", "minimum": 0, "maximum": 100 }
+  }
+}

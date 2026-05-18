@@ -1,0 +1,31 @@
+engagement: "SYNTHETIC-002"
+scan_date: "2026-05-17"
+framework_version: "v0.6.3"
+scope_summary: "Internal-only staff workflow tool. No citizen data. Direct contract."
+items:
+  - id: CMP-101
+    regulation: PDPA-2562
+    regulation_clause: "PDPA §5 (employee data scope)"
+    applicability: conditional
+    applicability_reason: "Only staff data processed, not citizen — narrower PDPA application"
+    requirement_summary: "Employee consent + breach notification procedures"
+    current_state: "Internal HR policy covers"
+    status: compliant
+    severity: informational
+    phase_affected: [phase-3]
+  - id: CMP-102
+    regulation: "DGA-standard"
+    regulation_clause: "Internal info security baseline (DGA)"
+    applicability: mandatory
+    applicability_reason: "Gov agency systems must meet baseline info security"
+    requirement_summary: "Audit log + RBAC + encrypted-at-rest"
+    current_state: "All 3 listed in requirements"
+    status: compliant
+    severity: informational
+    phase_affected: [phase-3, phase-4]
+summary:
+  total_items: 2
+  compliant_count: 2
+  non_compliant_count: 0
+  blocker_count: 0
+  overall_status: green

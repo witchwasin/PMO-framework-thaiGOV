@@ -1,0 +1,14 @@
+{
+  "prompt_id": "06-glossary-extraction",
+  "fixture_id": "fixture-02",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — edge case: TOR text with zero acronym / technical term",
+    "tier": "edge"
+  },
+  "description": "Edge: pure Thai prose, no English tech terms, no acronyms — empty glossary expected",
+  "input": {
+    "source_doc": "D001",
+    "text_excerpt": "โครงการนี้มุ่งเพิ่มประสิทธิภาพการให้บริการประชาชน โดยให้เจ้าหน้าที่ทำงานได้สะดวกขึ้น"
+  }
+}

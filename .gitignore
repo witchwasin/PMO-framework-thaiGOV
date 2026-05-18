@@ -1,0 +1,118 @@
+# ============================================================
+# WWS Framework — ThaiGov Edition · .gitignore
+# ============================================================
+
+# ===== Engagement-specific data (PRIVATE) =====
+_engagement/
+**/_engagement/
+**/.engagement/
+
+# Per-engagement findings (real engagement data)
+**/_findings/_findings.md
+**/_findings/2*.md
+!**/_findings/README.md
+!**/_findings/_findings-template.md
+
+# Per-engagement input (TOR, contracts, etc.)
+**/_input/
+**/.input/
+
+# Per-engagement output (generated artifacts)
+**/_output/
+**/.output/
+
+# ===== Per-learner state (Onboarding Course) =====
+.progress.md
+**/.progress.md
+**/.progress/
+
+# ===== AI/LLM state =====
+.claude/cache/
+.claude/logs/
+.claude/settings.local.json
+**/settings.local.json
+.claude/**/*.local.*
+.claude/scheduled_tasks.lock
+.claude/worktrees/
+
+# Local LLM/eval state
+**/eval/results/
+**/eval/cache/
+**/eval/*.local.*
+
+# ===== Development =====
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python (if using eval scripts)
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+venv/
+.venv/
+env/
+
+# Node (if using any JS tooling)
+node_modules/
+.next/
+.cache/
+
+# Build artifacts
+dist/
+build/
+*.log
+npm-debug.log*
+yarn-error.log
+
+# OS / IDE
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+ehthumbs.db
+desktop.ini
+
+# ===== PDF builds (regenerate as needed) =====
+**/build-pdf-output/
+*.pdf.tmp
+
+# ===== Secrets (just in case) =====
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*-credentials.json
+*-secret.*
+
+# ===== Temp / scratch =====
+tmp/
+temp/
+.scratch/
+scratch/
+TODO.local.md
+NOTES.local.md
+
+# macOS iCloud / Finder auto-duplicate artifacts (CRITICAL)
+# These files are created automatically when there are sync conflicts
+# and contain potentially OLD un-sanitized content. Never commit them.
+* 2
+* 2.md
+* 2.yaml
+* 2.json
+* 2.tmpl
+* 2.txt
+* 2.sh
+* 2.py
+**/.gitignore 2
+**/VERSION 2
+**/.wws-export-marker*

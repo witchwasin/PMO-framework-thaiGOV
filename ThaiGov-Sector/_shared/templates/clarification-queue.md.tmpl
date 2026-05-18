@@ -1,0 +1,63 @@
+# Clarification Queue — <ENGAGEMENT-CODE>
+
+> **TEMPLATE:** Clarification Queue · v1.0 · 2026-05-16
+> **Used in:** Phase 1.1.7 Clarification QA Drafting · Phase 4.3 UAT clarification
+> **Pre-bid window** (gov): typically 3-5 business days before bid submission
+
+---
+
+## Convention
+
+- ID: `Q-YYYYMMDD-###`
+- Status: `draft` → `sent` → `answered` → `closed` / `escalated`
+- Per Thai e-GP rules: clarification answers ผูกพันสัญญา (binding) → log answer verbatim
+
+---
+
+## Open Queue
+
+| ID | Topic | Source ref | Question | Severity | Owner | Sent date | Status |
+|---|---|---|---|---|---|---|---|
+| Q-YYYYMMDD-001 | Annex D missing | TOR §4.3 | "TOR §4.3 อ้างถึง Annex D ซึ่งไม่ได้ส่งมา กรุณายืนยันว่า Annex D หมายถึงเอกสาร X หรือไม่..." | major | PM | YYYY-MM-DD | sent |
+
+**Severity:**
+- `blocker` — cannot proceed bid without answer
+- `major` — affects scope/cost > 5%
+- `minor` — affects scope/cost < 5% or interpretation only
+
+---
+
+## Answered (move from Open Queue when answered)
+
+### Q-YYYYMMDD-001 · <Topic>
+
+**Asked:** YYYY-MM-DD
+**Channel:** e-GP clarification portal / official letter / email
+**Answer received:** YYYY-MM-DD
+**Answered by:** <agency contact>
+
+**Question (verbatim):**
+> ...
+
+**Answer (verbatim — binding):**
+> ...
+
+**Impact on RTM:**
+- New requirement: REQ-### ...
+- Modified requirement: REQ-### was X, now Y
+- Removed requirement: REQ-### retired
+
+**Impact on bid:**
+- Cost: +/- THB ...
+- Schedule: +/- days
+- Scope: ...
+
+**Status:** closed
+
+---
+
+## Cross-References
+- Source: 1.1.4 Ambiguity Detection · 1.1.2.5 Deliverable Reconciliation (blockers)
+- Channel: e-GP system (preferred) · official letter (formal) · informal email (last resort, not binding)
+- Feeds: RTM revision · Bid pricing · Risk Log (if no answer received before deadline)
+- Compliance: Per พรบ.การจัดซื้อจัดจ้าง 2560 — pre-bid clarifications binding to contract terms

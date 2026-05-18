@@ -1,0 +1,90 @@
+@startuml
+skinparam conditionStyle inside
+skinparam ActivityPadding 10
+skinparam ActivityFontSize 13
+title Phase 5 - Closure and Hypercare (Coach posture)
+
+|#FCE4EC|PM (Coach)|
+start
+:Declare persona shift\nto Coach (Phase 5 entry);
+:Step back from execution\nadvisory only;
+
+|#FFF9C4|Ops Team / Customer|
+:5.1.1 Hypercare Plan\n(duration, escalation);
+:5.1.2 Daily War Room\n(first week incident);
+:5.1.3 Incident Pattern\nAnalysis;
+
+|#FCE4EC|PM (Coach)|
+:Hypercare-Gap-Analysis -\n5-dim coverage check;
+note right
++ Duration
++ Response time SLA
++ On-site visits
++ Spare parts
++ Training refresh
+end note
+
+|#FFF9C4|Ops Team / Customer|
+:5.1.4 SLA Compliance\nMonitoring;
+:5.1.5 Warranty Gap\nAnalysis (2-side contract);
+
+if (Gap found?) then (Yes)
+|#FCE4EC|PM (Coach)|
+:Surface gap to Sponsor\nand Vendor;
+:Re-negotiate or buffer\nor limit scope;
+detach
+else (No)
+endif
+
+|#FFF9C4|Ops Team / Customer|
+:5.1.6 Knowledge Transfer\nto Operations team;
+
+|#FCE4EC|PM (Coach)|
+:Walkthrough-Approval -\nHypercare exit decision;
+note right
+Customer team run alone
+PM observe only
+end note
+
+|#FFF9C4|Ops Team / Customer|
+:5.1.7 Hypercare Exit\nDecision (stabilization);
+:5.1.8 Post-Hypercare Report;
+
+|#FCE4EC|PM (Coach)|
+:5.2.1 Lessons Learned\nworkshop;
+:5.2.2 Cross-engagement\npattern catalog;
+:5.2.3 KB content prep\n(RAG-ready chunks);
+:5.2.4 Vector embedding\n(BGE-M3, 1024 dim);
+:5.2.5 LlamaIndex setup\n(pgvector backend);
+:5.2.6 Hybrid search\n(BM25 + vector);
+
+|#E0E0E0|Future PM (Next Engagement)|
+:5.2.7 Query KB during\nnext engagement Phase 1;
+note right
+RAG loop closes
+Phase 5 -> next Phase 1
+end note
+
+|#FCE4EC|PM (Coach)|
+:Phase 5 Exit Checklist\n(final closure);
+if (All exit criteria met?) then (Yes)
+:Engagement closure\nSign-off final;
+stop
+else (No)
+:Address gap then retry exit;
+detach
+endif
+
+' ==========================================
+' Phase 5 SUMMARY
+' ==========================================
+' Methods active in Phase 5:
+' + Visitor-Pattern - Coach posture (high-trust, hands-off, advisory)
+' + Hypercare-Gap-Analysis - primary home (5-dim coverage check)
+' + Walkthrough-Approval - hypercare exit decision sign-off
+' Components covered:
+' + 5.1 Hypercare Gap Analysis (8 sub-tasks)
+' + 5.2 Lessons Learned AI KB (7 sub-tasks, RAG stack)
+' Lifecycle closure - Phase 5 KB feeds next engagement Phase 1 (continuous learning loop)
+' ==========================================
+@enduml

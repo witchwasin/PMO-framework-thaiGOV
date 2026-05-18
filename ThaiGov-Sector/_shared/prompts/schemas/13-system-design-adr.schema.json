@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/schemas/13-system-design-adr.schema.json",
+  "title": "System Design + ADR Output",
+  "description": "Schema for Phase 2.2.8.5 SA-owned system design package · component + sequence + deployment + ADR set",
+  "type": "object",
+  "required": ["system_design_outline", "adrs", "coverage_gaps"],
+  "properties": {
+    "system_design_outline": {
+      "type": "object",
+      "required": ["components", "sequence_flows", "deployment_topology", "coverage_matrix"],
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "tech", "responsibilities", "adr_ref"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^C-[0-9]{3,}$" },
+              "name": { "type": "string" },
+              "tech": { "type": "string" },
+              "responsibilities": {
+                "type": "array",
+                "items": { "type": "string" },
+                "minItems": 1
+              },
+              "adr_ref": { "type": "string" },
+              "ha_pattern": { "type": "string" },
+              "external": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 5
+        },
+
+        "sequence_flows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "participants", "auth_checkpoint", "audit_event", "error_paths"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^F-[0-9]{3,}$" },
+              "title": { "type": "string" },
+              "participants": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "auth_checkpoint": { "type": "string" },
+              "audit_event": { "type": "string" },
+              "error_paths": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "sla_target": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 3
+        },
+
+        "deployment_topology": {
+          "type": "object",
+          "required": ["primary_dc", "environments", "network_zones"],
+          "properties": {
+            "primary_dc": { "type": "string" },
+            "dr_dc": { "type": "string" },
+            "dr_pattern": { "type": "string" },
+            "environments": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "network_zones": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "additionalProperties": false
+        },
+
+        "coverage_matrix": {
+          "type": "object",
+          "required": [
+            "rtm_total",
+            "rtm_design_element_mapped",
+            "rtm_coverage_pct",
+            "tech_assumption_hard_total",
+            "tech_assumption_hard_addressed",
+            "tech_assumption_coverage_pct",
+            "integration_total",
+            "integration_coverage_pct",
+            "nfr_total",
+            "nfr_coverage_pct"
+          ],
+          "properties": {
+            "rtm_total": { "type": "integer", "minimum": 0 },
+            "rtm_design_element_mapped": { "type": "integer", "minimum": 0 },
+            "rtm_coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+            "tech_assumption_hard_total": { "type": "integer", "minimum": 0 },
+            "tech_assumption_hard_addressed": { "type": "integer", "minimum": 0 },
+            "tech_assumption_coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+            "integration_total": { "type": "integer", "minimum": 0 },
+            "integration_coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+            "nfr_total": { "type": "integer", "minimum": 0 },
+            "nfr_coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "adrs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "status", "date", "decider", "context", "decision", "alternatives", "consequences", "compliance_check"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^ADR-[0-9]{4}$" },
+          "title": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["proposed", "accepted", "superseded", "deprecated"]
+          },
+          "date": { "type": "string", "format": "date" },
+          "decider": { "type": "string" },
+          "context": { "type": "string", "minLength": 50 },
+          "decision": { "type": "string", "minLength": 20 },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "pros", "cons"],
+              "properties": {
+                "name": { "type": "string" },
+                "pros": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "minItems": 1
+                },
+                "cons": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "minItems": 1
+                },
+                "rejected_because": { "type": "string" }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 2
+          },
+          "consequences": {
+            "type": "object",
+            "required": ["positive", "negative"],
+            "properties": {
+              "positive": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "negative": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "neutral": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "mitigation": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "compliance_check": {
+            "type": "object",
+            "properties": {
+              "tor_section": { "type": "string" },
+              "tech_assumption_id": { "type": "string" },
+              "pdpa": { "type": "string" },
+              "ita": { "type": "string" },
+              "nfr_id": { "type": "string" },
+              "rtm_req_ids": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 10
+    },
+
+    "coverage_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dimension", "item", "recommendation"],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "enum": ["rtm", "tech_assumption", "integration", "nfr"]
+          },
+          "item": { "type": "string" },
+          "recommendation": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

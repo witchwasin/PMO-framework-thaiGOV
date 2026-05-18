@@ -1,0 +1,20 @@
+# Expected output for fixture-02 (edge: vendor mentioned only · missing funding+operational signal)
+- id: SH-002
+  name: "Vendor Project Manager"
+  role: "Vendor PM"
+  tier: vendor
+  authority: execution
+  agency: "Synthetic Vendor Co., Ltd."
+  power_interest:
+    power: medium
+    interest: high
+  raci:
+    phase_1: R
+    phase_2: R
+    phase_3: R
+    phase_4: R
+    phase_5: R
+  engagement_pattern: weekly
+  source_doc: D001
+  confidence: 82
+  notes: "Edge case — only vendor tier extractable. Funding tier + operational tier MUST be elicited via Phase 1.1 stakeholder discovery (use wws-stakeholder-discovery skill). 2-tier governance gap = phase-1-exit blocker."

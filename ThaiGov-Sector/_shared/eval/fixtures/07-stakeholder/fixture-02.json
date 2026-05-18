@@ -1,0 +1,14 @@
+{
+  "prompt_id": "07-stakeholder-extraction",
+  "fixture_id": "fixture-02",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — edge case: vendor-only mention (no funding/operational signal)",
+    "tier": "edge"
+  },
+  "description": "Edge: text mentions only vendor side · funding + operational tier must be inferred or marked unknown",
+  "input": {
+    "source_doc": "D001",
+    "excerpt": "ผู้รับเหมาเป็นบริษัทเอกชน ทำหน้าที่พัฒนาและส่งมอบระบบ"
+  }
+}

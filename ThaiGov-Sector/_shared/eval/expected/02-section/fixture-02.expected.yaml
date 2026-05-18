@@ -1,0 +1,21 @@
+extraction_run:
+  framework_version: "v0.6.3"
+  engagement: "SYNTHETIC-002"
+  detected_at: "2026-05-17T10:30:00Z"
+  extracted_by: "eval-harness"
+  method: "ai-prompt"
+documents:
+  - document_id: D001
+    document_type: primary-tor
+    total_sections: 1
+    total_pages: 12
+    sections:
+      - id: S01
+        taxonomy: introduction
+        heading_thai: "บทนำและที่มา"
+        heading_en: "Introduction and Background"
+        start_line: 1
+        end_line: 240
+        contains_requirement: false
+        confidence: 88
+        notes: "Draft TOR — only introduction populated. Scope/criteria/schedule TBD. Phase 1 cannot proceed until TOR finalized."

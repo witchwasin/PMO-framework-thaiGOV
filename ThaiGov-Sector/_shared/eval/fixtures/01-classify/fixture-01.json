@@ -1,0 +1,28 @@
+{
+  "prompt_id": "01-classify-documents",
+  "fixture_id": "fixture-01",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data (no real engagement) — safe for any provider per feedback_test-data-strict-privacy memory"
+  },
+  "description": "Synthetic 3-document set: primary-tor + acceptance-plan + scanned signed-contract",
+  "input": {
+    "documents": [
+      {
+        "filename": "Synthetic_TOR_2026-Q2.pdf",
+        "size_mb": 8.5,
+        "first_2_pages_excerpt": "ข้อกำหนดการจ้างพัฒนาระบบ (synthetic) ฉบับ พ.ศ. 2569 ... ขอบเขตงาน: ระบบจัดการเอกสาร ... เกณฑ์การพิจารณา: คะแนนเทคนิค 70 ราคา 30"
+      },
+      {
+        "filename": "Synthetic_AcceptancePlan_v2.pdf",
+        "size_mb": 0.6,
+        "first_2_pages_excerpt": "แผนการตรวจรับ (synthetic) งวดงานที่ 1: ส่งมอบ FSD ภายใน 60 วัน งวดงานที่ 2: UAT ภายใน 120 วัน งวดงานที่ 3: Go-Live ภายใน 150 วัน"
+      },
+      {
+        "filename": "Synthetic_SignedContract_scanned.pdf",
+        "size_mb": 55.2,
+        "first_2_pages_excerpt": ""
+      }
+    ]
+  }
+}

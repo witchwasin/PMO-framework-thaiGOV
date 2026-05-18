@@ -1,0 +1,16 @@
+{
+  "prompt_id": "02-section-extraction",
+  "fixture_id": "fixture-01",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data (no real engagement) — safe for any provider per feedback_test-data-strict-privacy memory"
+  },
+  "description": "Synthetic primary-tor section extraction",
+  "input": {
+    "document_id": "D001",
+    "document_type": "primary-tor",
+    "total_lines": 1500,
+    "total_pages": 87,
+    "text_excerpt": "1. บทนำ\n...\n2. ขอบเขตงาน\n...\n3. เกณฑ์การพิจารณา\n...\n4. งวดงาน\n...\n5. ภาคผนวก ก"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/schemas/14-detailed-design-review.schema.json",
+  "title": "Detailed Design Review Output",
+  "description": "Schema for Phase 3.1.1.5 SA + Tech Lead joint review · gate before Sprint 1 start",
+  "type": "object",
+  "required": ["detailed_design_review"],
+  "properties": {
+    "detailed_design_review": {
+      "type": "object",
+      "required": [
+        "review_date",
+        "reviewers",
+        "package_verdicts",
+        "sprint_1_readiness",
+        "tech_assumption_coverage",
+        "joint_verdict"
+      ],
+      "properties": {
+        "review_date": { "type": "string", "format": "date" },
+
+        "reviewers": {
+          "type": "object",
+          "required": ["sa", "tech_lead", "pm_facilitator"],
+          "properties": {
+            "sa": { "type": "string" },
+            "tech_lead": { "type": "string" },
+            "pm_facilitator": { "type": "string" },
+            "sprint_master": { "type": "string" },
+            "vendor_lead": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+
+        "package_verdicts": {
+          "type": "object",
+          "required": ["class_module", "sequence_diagrams", "db_schema", "api_contracts", "build_deploy"],
+          "properties": {
+            "class_module": { "$ref": "#/$defs/subSectionVerdict" },
+            "sequence_diagrams": { "$ref": "#/$defs/subSectionVerdict" },
+            "db_schema": { "$ref": "#/$defs/subSectionVerdict" },
+            "api_contracts": { "$ref": "#/$defs/subSectionVerdict" },
+            "build_deploy": { "$ref": "#/$defs/subSectionVerdict" }
+          },
+          "additionalProperties": false
+        },
+
+        "sprint_1_readiness": {
+          "type": "object",
+          "required": ["blockers", "majors", "minors"],
+          "properties": {
+            "blockers": { "type": "integer", "minimum": 0 },
+            "majors": { "type": "integer", "minimum": 0 },
+            "minors": { "type": "integer", "minimum": 0 },
+            "blocker_items": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/readinessItem" }
+            },
+            "major_items": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/readinessItem" }
+            },
+            "minor_items": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/readinessItem" }
+            }
+          },
+          "additionalProperties": false
+        },
+
+        "tech_assumption_coverage": {
+          "type": "object",
+          "required": ["hard_constraints", "integrations", "performance_availability"],
+          "properties": {
+            "hard_constraints": {
+              "type": "object",
+              "required": ["total", "implemented", "uncovered"],
+              "properties": {
+                "total": { "type": "integer", "minimum": 0 },
+                "implemented": { "type": "integer", "minimum": 0 },
+                "uncovered": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["constraint", "recommendation"],
+                    "properties": {
+                      "constraint": { "type": "string" },
+                      "where_in_design": { "type": "string" },
+                      "recommendation": { "type": "string" }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "integrations": {
+              "type": "object",
+              "required": ["total", "api_match", "api_mismatch", "details"],
+              "properties": {
+                "total": { "type": "integer", "minimum": 0 },
+                "api_match": { "type": "integer", "minimum": 0 },
+                "api_mismatch": { "type": "integer", "minimum": 0 },
+                "details": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["partner", "status"],
+                    "properties": {
+                      "partner": { "type": "string" },
+                      "status": {
+                        "type": "string",
+                        "enum": ["api_match", "api_mismatch", "missing"]
+                      },
+                      "gap": { "type": "string" },
+                      "recommendation": { "type": "string" }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "performance_availability": {
+              "type": "object",
+              "required": ["total", "design_reflects", "missing"],
+              "properties": {
+                "total": { "type": "integer", "minimum": 0 },
+                "design_reflects": { "type": "integer", "minimum": 0 },
+                "missing": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["metric", "recommendation"],
+                    "properties": {
+                      "metric": { "type": "string" },
+                      "gap": { "type": "string" },
+                      "recommendation": { "type": "string" }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+
+        "joint_verdict": {
+          "type": "object",
+          "required": ["status", "rationale"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["go", "conditional_go", "no_go"]
+            },
+            "rationale": { "type": "string" },
+            "revisit_date": { "type": "string", "format": "date" },
+            "sprint_1_new_target": { "type": "string", "format": "date" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+
+  "$defs": {
+    "subSectionVerdict": {
+      "type": "object",
+      "required": ["verdict", "open_items"],
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": ["approved", "needs_revision", "reject"]
+        },
+        "open_items": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "readinessItem": {
+      "type": "object",
+      "required": ["id", "item", "status"],
+      "properties": {
+        "id": { "type": ["integer", "string"] },
+        "item": { "type": "string" },
+        "status": { "type": "string" },
+        "owner": { "type": "string" },
+        "due": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

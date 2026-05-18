@@ -1,0 +1,17 @@
+{
+  "prompt_id": "02-section-extraction",
+  "fixture_id": "fixture-02",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — edge case: TOR with intro-only (no scope/criteria sections)",
+    "tier": "edge"
+  },
+  "description": "Edge: TOR draft with introduction only (boundary — minimum viable section count)",
+  "input": {
+    "document_id": "D001",
+    "document_type": "primary-tor",
+    "total_lines": 240,
+    "total_pages": 12,
+    "text_excerpt": "1. บทนำและที่มา\nโครงการนี้เป็นการพัฒนาระบบ ... รายละเอียดอื่นจะกำหนดในภายหลัง"
+  }
+}

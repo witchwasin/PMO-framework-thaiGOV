@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/schemas/11-tech-assumption-extraction.schema.json",
+  "title": "Tech Assumption Extraction Output",
+  "description": "Schema for Phase 1.1.5.5 Tech Assumption Extraction output — SA-owned deep TOR tech reading feeding Phase 2 WBS and Boundary #1 Tech Lead Interface meeting",
+  "type": "object",
+  "required": ["tech_assumptions"],
+  "properties": {
+    "tech_assumptions": {
+      "type": "object",
+      "required": [
+        "scan_date",
+        "tor_version",
+        "sa_owner",
+        "pm_facilitator",
+        "hard_constraints",
+        "soft_assumptions",
+        "integrations",
+        "data_constraints",
+        "security_compliance",
+        "performance_availability",
+        "open_questions_for_sa",
+        "wbs_implications_summary"
+      ],
+      "properties": {
+        "scan_date": { "type": "string", "format": "date" },
+        "tor_version": { "type": "string" },
+        "sa_owner": { "type": "string" },
+        "pm_facilitator": { "type": "string" },
+
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["category", "mandate", "tor_reference", "verbatim_phrase", "impact", "wbs_implication"],
+            "properties": {
+              "category": {
+                "type": "string",
+                "enum": ["stack_mandate", "deployment_mandate", "standard_mandate", "integration_mandate", "data_mandate", "security_mandate"]
+              },
+              "mandate": { "type": "string" },
+              "tor_reference": { "type": "string" },
+              "verbatim_phrase": { "type": "string" },
+              "impact": { "type": "string" },
+              "wbs_implication": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+
+        "soft_assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "assumption", "tor_says", "risk", "action"],
+            "properties": {
+              "source": { "type": "string", "description": "Where the assumption originates (vendor_proposal · default_pattern · tor_implicit)" },
+              "assumption": { "type": "string" },
+              "tor_says": { "type": "string" },
+              "risk": { "type": "string" },
+              "action": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+
+        "integrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["partner", "role", "direction", "sync_pattern", "auth", "wbs_implication"],
+            "properties": {
+              "partner": { "type": "string" },
+              "role": { "type": "string" },
+              "direction": {
+                "type": "string",
+                "enum": ["in", "out", "bi-directional"]
+              },
+              "sync_pattern": {
+                "type": "string",
+                "enum": ["sync", "async", "batch", "[unspecified]"]
+              },
+              "auth": { "type": "string" },
+              "sandbox": { "type": "string" },
+              "failure_mode_expected": { "type": "string" },
+              "wbs_implication": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+
+        "data_constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["aspect", "mandate", "source"],
+            "properties": {
+              "aspect": {
+                "type": "string",
+                "enum": ["residency", "classification", "retention", "backup", "ownership", "migration", "personal_data_processing"]
+              },
+              "mandate": { "type": "string" },
+              "source": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+
+        "security_compliance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["aspect", "mandate"],
+            "properties": {
+              "aspect": {
+                "type": "string",
+                "enum": ["authentication", "authorization", "audit_log", "penetration_testing", "pdpa", "ita", "regulation_specific", "encryption", "secrets_management"]
+              },
+              "mandate": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+
+        "performance_availability": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["metric", "mandate"],
+            "properties": {
+              "metric": {
+                "type": "string",
+                "enum": ["response_time", "throughput", "availability", "concurrent_user", "dr_rpo", "dr_rto", "maintenance_window", "scalability"]
+              },
+              "mandate": { "type": "string" },
+              "tor_reference": { "type": "string" },
+              "verbatim_phrase": { "type": "string" },
+              "wbs_implication": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+
+        "open_questions_for_sa": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Items SA cannot resolve · feed to 1.1.7 Clarification Drafting"
+        },
+
+        "wbs_implications_summary": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 3,
+          "description": "Top items Phase 2 WBS MUST include · derived from extracted constraints + integrations + compliance"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

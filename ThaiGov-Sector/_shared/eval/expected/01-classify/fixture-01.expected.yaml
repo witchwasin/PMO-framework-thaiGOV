@@ -1,0 +1,40 @@
+# Expected output for fixture-01 (synthetic)
+- id: D001
+  filename_original: "Synthetic_TOR_2026-Q2.pdf"
+  filename_canonical: "synthetic-tor-2026-q2.pdf"
+  type: primary-tor
+  subtype: ""
+  pages: 87
+  text_layer: present
+  ocr_status: not-needed
+  sections_detected:
+    - "ขอบเขตงาน"
+    - "เกณฑ์การพิจารณา"
+  cross_refs: []
+  confidence: 92
+  notes: "Synthetic digital-native TOR"
+- id: D002
+  filename_original: "Synthetic_AcceptancePlan_v2.pdf"
+  filename_canonical: "synthetic-acceptance-plan-v2.pdf"
+  type: acceptance-plan
+  subtype: ""
+  pages: 6
+  text_layer: present
+  ocr_status: not-needed
+  sections_detected:
+    - "งวดงาน"
+  cross_refs: []
+  confidence: 88
+  notes: "Synthetic deliverable schedule"
+- id: D003
+  filename_original: "Synthetic_SignedContract_scanned.pdf"
+  filename_canonical: "synthetic-signed-contract.pdf"
+  type: signed-contract
+  subtype: service-contract
+  pages: 94
+  text_layer: absent
+  ocr_status: pending
+  sections_detected: []
+  cross_refs: []
+  confidence: 75
+  notes: "Synthetic scanned PDF — OCR fallback required"

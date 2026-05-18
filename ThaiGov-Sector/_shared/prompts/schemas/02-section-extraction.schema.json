@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/thaigov-sector/02-section-extraction.schema.json",
+  "title": "Section Extraction Output",
+  "description": "Schema for prompt 02-section-extraction.md output — maps to sections.yaml (Phase 1.1.2). Taxonomy S01-S20 + S99-<DESC> fallback.",
+  "type": "object",
+  "required": ["extraction_run", "documents"],
+  "properties": {
+    "extraction_run": {
+      "type": "object",
+      "required": ["framework_version", "engagement"],
+      "properties": {
+        "framework_version": { "type": "string" },
+        "engagement": { "type": "string" },
+        "detected_at": { "type": "string", "format": "date-time" },
+        "extracted_by": { "type": "string" },
+        "method": { "type": "string" }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["document_id", "document_type", "sections"],
+        "properties": {
+          "document_id": { "type": "string", "pattern": "^D[0-9]{3}$" },
+          "document_type": {
+            "type": "string",
+            "enum": ["primary-tor", "bid-response-document", "annex-spec", "annex-criteria", "annex-penalty", "annex-form", "signed-contract", "acceptance-plan", "progress-report"]
+          },
+          "total_sections": { "type": "integer", "minimum": 0 },
+          "total_pages": { "type": "integer", "minimum": 0 },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "taxonomy", "heading_thai", "start_line"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^(S(0[1-9]|1[0-9]|20)|S99-[A-Z_]+)$"
+                },
+                "taxonomy": {
+                  "type": "string",
+                  "enum": [
+                    "introduction", "scope", "deliverable", "schedule", "evaluation-criteria",
+                    "penalty-and-warranty", "form", "evaluation-formula", "bid-submission",
+                    "kpi-and-metric", "annex-spec", "responsible-agency", "bid-submission",
+                    "infosec", "confidentiality", "ip-ownership", "reservations", "amendment",
+                    "cross-ref", "other"
+                  ]
+                },
+                "heading_thai": { "type": "string", "minLength": 1 },
+                "heading_en": { "type": "string" },
+                "start_line": { "type": "integer", "minimum": 1 },
+                "end_line": { "type": "integer", "minimum": 1 },
+                "page_range": {
+                  "type": "array",
+                  "items": { "type": "integer" },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "contains_requirement": { "type": "boolean" },
+                "layers_detected": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["tor-clause", "bidder-acknowledgement", "bidder-response"]
+                  }
+                },
+                "acknowledgement_lines": {
+                  "type": "array",
+                  "items": { "type": "integer" }
+                },
+                "bidder_commitments_extracted": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "confidence": { "type": "integer", "minimum": 0, "maximum": 100 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

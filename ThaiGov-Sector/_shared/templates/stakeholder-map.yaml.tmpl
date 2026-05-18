@@ -1,0 +1,219 @@
+# TEMPLATE: stakeholder-map.yaml
+# VERSION: v1.1 (2026-05-17 · v0.7.0 release)
+# USED IN: Phase 1.1.6 Stakeholder Map
+# SCHEMA SOURCE: _shared/prompts/schemas/07-stakeholder-extraction.schema.json (v1.2 · with activation_condition)
+# DEFAULT ENTRIES:
+#   - SH-AUDIT-001 (latent สตง. auditor) — per I-020 + L-016 from Field Test #1
+#   - SH-SITE-* (site coordinator role · for multi-site/hardware archetype) — per I-038 + L-037 from Field Test #2
+# ---
+# Replace <PLACEHOLDER> values · keep field names · keep mandatory defaults
+
+stakeholder_map_version: v1.0
+engagement: <ENGAGEMENT-CODE>
+generated: <ISO-8601>
+extraction_method: ""                   # ai-prompt-07 / manual / hybrid
+mode: <intake_mode>+<execution_mode>    # per Phase 1 entry mode declaration
+
+stakeholders:
+
+  # === MANDATORY DEFAULT — latent post-PIR auditor (do not remove) ===
+  - id: SH-AUDIT-001
+    name: "TBD"
+    role: "Post-PIR auditor (latent — engages after engagement closes)"
+    tier: operational
+    authority: oversight_only
+    agency: "สำนักงานการตรวจเงินแผ่นดิน (สตง. · State Audit Office)"
+    external_api_dependency: false
+    power_interest:
+      power: high
+      interest: low                     # low during execution · high during audit
+    raci:
+      phase_1: I
+      phase_2: I
+      phase_3: I
+      phase_4: I
+      phase_5: C                        # consulted at PIR audit
+    engagement_pattern: ad-hoc
+    source_doc: "(default entry · all Thai gov projects)"
+    compliance_obligations:
+      - "สตง. audit standards"
+      - "Triggers retroactive document review — emphasizes traceability of decisions"
+    confidence: 100
+    note: "Per v0.5.1 mandatory default · Thai gov projects always carry implicit post-PIR audit risk · framework discipline (Walkthrough + decision-log) produces audit-ready evidence automatically"
+
+  # === Funding tier (SH-FT-* prefix per v0.2.2) — populate if project fund-supported ===
+  - id: SH-FT-001
+    name: "<funding committee name OR 'TBD'>"
+    role: "Funding Authority"
+    tier: funding
+    authority: oversight_only
+    agency: "<กองทุน name · e.g., กองทุนพัฒนาดิจิทัล>"
+    external_api_dependency: false
+    power_interest:
+      power: high
+      interest: medium
+    raci:
+      phase_1: A
+      phase_2: I
+      phase_3: I
+      phase_4: I
+      phase_5: A
+    engagement_pattern: milestone
+    source_doc: <doc-id>
+    source_section: <section-code>
+    compliance_obligations:
+      - "ระเบียบกองทุน (specific fund regulations)"
+    confidence: <0-100>
+    note: "Funding tier triggers ADDITIONAL compliance on top of standard · per L-005 + v0.2.2 2-tier governance"
+
+  # === Operational tier — hiring authority ===
+  - id: SH-001
+    name: "<agency name>"
+    role: "Hiring authority (ผู้ว่าจ้าง)"
+    tier: operational
+    authority: direct_management
+    agency: "<agency>"
+    external_api_dependency: false
+    power_interest:
+      power: high
+      interest: high
+    raci:
+      phase_1: A
+      phase_2: A
+      phase_3: A
+      phase_4: A
+      phase_5: A
+    engagement_pattern: weekly
+    confidence: <0-100>
+
+  # === Operational tier — acceptance committee ===
+  - id: SH-002
+    name: "Acceptance Committee (คณะกรรมการตรวจรับ)"
+    role: "Deliverable Acceptance"
+    tier: operational
+    authority: direct_management
+    external_api_dependency: false
+    power_interest:
+      power: high
+      interest: high
+    raci:
+      phase_1: C
+      phase_2: A
+      phase_3: A
+      phase_4: A
+      phase_5: A
+    engagement_pattern: milestone
+    confidence: <0-100>
+
+  # === Vendor tier — prime contractor ===
+  - id: SH-VENDOR-001
+    name: "<vendor company name OR 'TBD pre-bid'>"
+    role: "Prime contractor (ผู้รับจ้าง)"
+    tier: vendor
+    authority: execution
+    external_api_dependency: false
+    power_interest:
+      power: medium
+      interest: high
+    raci:
+      phase_1: R
+      phase_2: R
+      phase_3: R
+      phase_4: R
+      phase_5: R
+    engagement_pattern: weekly
+    confidence: <0-100>
+
+  # === Site coordinator (v0.7.0 add for multi-site/hardware archetype · per I-038) ===
+  # Uncomment + duplicate per province/site cluster · skip if single-site cloud project
+  # - id: SH-SITE-001
+  #   name: "<province / region name>"
+  #   role: "Site coordinator (per-province)"
+  #   tier: operational
+  #   authority: advisory
+  #   external_api_dependency: false
+  #   activation_condition: "multi-site engagement only"  # v0.7.0 field
+  #   power_interest: {power: low, interest: medium}
+  #   raci:
+  #     phase_1: I
+  #     phase_2: C        # consulted on site survey
+  #     phase_3: C        # consulted on site installation
+  #     phase_4: I
+  #     phase_5: I
+  #   engagement_pattern: ad-hoc
+  #   confidence: <0-100>
+  #   note: "Per v0.7.0 I-038 — multi-site projects need explicit province/region coordinator stakeholder"
+
+  # === Multi-tenant rollout (v0.8.0 add per FT#3 I-047) ===
+  # Uncomment if SaaS / licensing project rolls out across multiple agencies/tenants
+  # Differs from SH-SITE-* (geographic) — this is agency-level not province-level
+  # - id: SH-TENANT-001
+  #   name: "<agency / department name>"
+  #   role: "License consumer agency"
+  #   tier: operational
+  #   authority: advisory                # tenant has user role but no decision over platform
+  #   external_api_dependency: false
+  #   activation_condition: "multi-tenant subscription project"  # v0.7.0 field
+  #   power_interest: {power: low, interest: medium}
+  #   raci:
+  #     phase_1: I
+  #     phase_2: I
+  #     phase_3: C        # consulted on onboarding cohort sequencing
+  #     phase_4: C        # consulted on user training
+  #     phase_5: C        # consulted on annual audit + renewal feedback
+  #   engagement_pattern: milestone
+  #   confidence: <0-100>
+  #   note: "Per v0.8.0 I-047 — multi-tenant SaaS/licensing projects need agency-level stakeholder (vs site-level)"
+
+  # === Conditional gatekeeper (v0.7.0 add per I-037 activation_condition) ===
+  # Uncomment if compliance scan surfaces conditional clearance (e.g., สกมช. for CII)
+  # - id: SH-GATE-CONDITIONAL-001
+  #   name: "<gatekeeper agency>"
+  #   role: "Conditional compliance gatekeeper"
+  #   tier: operational
+  #   authority: oversight_only
+  #   external_api_dependency: false
+  #   activation_condition: "<trigger · e.g., 'if CII classified'>"  # v0.7.0 field
+  #   power_interest: {power: high, interest: low}
+  #   raci: [I, I, I, C, I]
+  #   engagement_pattern: escalation-only
+  #   confidence: <0-100>
+  #   note: "Activates only under specific compliance trigger · cross-ref CMP entry with conditional_on field"
+
+  # === Vendor tier — external API dependencies (v1.1 flag · populate per integration TOR clause) ===
+  # Example template (uncomment + customize per actual integrations):
+  # - id: SH-API-001
+  #   name: "<API provider · e.g., DOPA ThaID, BoT eKYC, marketplace operator>"
+  #   role: "External integration API"
+  #   tier: vendor
+  #   authority: advisory
+  #   external_api_dependency: true     # ← CRITICAL flag · vendor coordinates but has NO authority
+  #   power_interest:
+  #     power: low
+  #     interest: low
+  #   raci:
+  #     phase_1: I
+  #     phase_2: C
+  #     phase_3: R
+  #     phase_4: R
+  #     phase_5: I
+  #   engagement_pattern: escalation-only
+  #   confidence: <0-100>
+  #   note: "Per L-016 — vendor-mediated-but-not-vendor-controlled risk class · API changes outside vendor control · plan defensive integration patterns"
+
+# === Summary (auto-fill from stakeholders[]) ===
+summary:
+  total: <N>
+  by_tier:
+    funding: <N>
+    operational: <N>
+    vendor: <N>
+  with_external_api_dependency: <N>     # how many vendor-tier are uncontrollable APIs · v1.1 metric
+  default_entries: 1                    # SH-AUDIT-001 mandatory
+
+# === Notes ===
+# Required fields per schema 07 v1.1: id · role · tier · external_api_dependency
+# RACI legend: R=Responsible · A=Accountable · C=Consulted · I=Informed
+# Authority enum: oversight_only | direct_management | advisory | execution
+# Tier enum: funding | operational | vendor
+# Engagement pattern enum: weekly | milestone | ad-hoc | escalation-only

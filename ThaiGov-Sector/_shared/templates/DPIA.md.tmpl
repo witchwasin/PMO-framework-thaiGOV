@@ -1,0 +1,246 @@
+# Data Protection Impact Assessment (DPIA) — <ENGAGEMENT-CODE>
+
+> **TEMPLATE:** DPIA · v1.0 · 2026-05-17
+> **License scope:** Commercial (see `../../LICENSE-COMMERCIAL.md`)
+> **Legal basis:** PDPA 2562 § 39 + 41 (cross-border) · GDPR Article 35 (reference)
+> **Used in:** Phase 1 (initial · before TOR sign) · Phase 4 (pre-go-live verify) · whenever processing scope changes
+> **Owner:** PM + DPO (or designated Data Protection Lead)
+> **Reviewed:** Phase exit · DPO sign-off mandatory before go-live
+
+---
+
+## 🎯 When is a DPIA Required?
+
+Per PDPA § 39 + 41 + Thailand PDPC guidelines, a DPIA is **mandatory** when processing involves:
+
+- [ ] **Sensitive personal data** (PDPA § 26) — race · religion · political view · medical · biometric · genetic · sexual life · criminal record
+- [ ] **Large-scale systematic monitoring** (CCTV at public scale · web tracking)
+- [ ] **Automated decision-making with legal effect** (credit · employment · benefits)
+- [ ] **Cross-border transfer** to country without adequate protection (PDPA § 28-29)
+- [ ] **Vulnerable data subjects** (children · employees · patients)
+- [ ] **New tech adoption** (AI · IoT · biometric · location tracking)
+- [ ] **Profiling at scale** (behavioral · predictive)
+
+→ ถ้าทำเครื่องหมาย ≥1 ข้อ = **DPIA mandatory**
+
+---
+
+## 1. Project Description
+
+| Field | Value |
+|---|---|
+| Engagement code | `<P##-XXX>` |
+| Project name | <name> |
+| Data Controller | <organization legal name> |
+| Data Processor (if engagement is processor role) | <Infinity / vendor name> |
+| Joint controllers? | Yes / No · if yes list <names> |
+| Project owner | <name> |
+| DPO contact | <name · email> |
+| DPIA prepared by | <name · role> |
+| Date prepared | YYYY-MM-DD |
+| DPO sign-off date | YYYY-MM-DD |
+
+### Project purpose (in plain Thai)
+<- 2-3 ประโยค บอกว่าโปรเจคทำอะไร · เพื่อใคร · ทำไม ->
+
+### Data flow summary (one diagram or paragraph)
+<- ใครเก็บ → ใครประมวลผล → ใครเข้าถึง → ใครรับ → จัดเก็บไหน → กี่นาน ->
+
+---
+
+## 2. Personal Data Inventory
+
+| ID | Data category | Specific fields | Sensitive (§26)? | Source | Subject category | Volume estimate | Retention |
+|---|---|---|---|---|---|---|---|
+| D-01 | (sample) Identity | Name · ID card · DOB | No | TOR field 4.2 | Citizen end-user | ~100k records | 7 years (tax law) |
+| D-02 | (sample) Health | Lab result · diagnosis | **Yes** | EMR import | Patient | ~50k | 10 years |
+| D-03 | (sample) Biometric | Fingerprint | **Yes** | Onboarding | Employee | ~500 | Until termination + 1 yr |
+
+---
+
+## 3. Lawful Basis (PDPA § 24 / § 26)
+
+For each data category above, identify the lawful basis:
+
+| Data ID | PDPA § 24 basis | Justification · evidence |
+|---|---|---|
+| D-01 | § 24(3) Performance of contract | TOR §X.Y · service delivery |
+| D-02 | § 26(5) Public interest (health) · Explicit consent | Hospital MOU · patient consent form ref |
+| D-03 | § 26(3) Explicit consent | Employee consent form (HR-001) |
+
+### PDPA § 24 bases:
+1. Contract performance
+2. Legal obligation
+3. Vital interest
+4. Public interest / official authority
+5. Legitimate interest (balancing test required)
+6. Consent (last resort)
+
+### PDPA § 26 (sensitive data) requires:
+- Explicit consent, OR
+- One of 8 specific carve-outs (vital interest · public interest · health/labor law · research · ฯลฯ)
+
+---
+
+## 4. Necessity & Proportionality Test
+
+> Required by PDPA § 22 (Data Minimization) + § 21 (Purpose Limitation)
+
+| Question | Answer | Note |
+|---|---|---|
+| Could the purpose be achieved without personal data? | Yes / No | If yes → don't collect |
+| Could fewer fields achieve the purpose? | Yes / No | If yes → minimize |
+| Could anonymized / pseudonymized data work? | Yes / No | Document why if no |
+| Is retention period minimum necessary? | Yes / No | Justify against legal req |
+| Is access limited to need-to-know? | Yes / No | RBAC design ref |
+
+---
+
+## 5. Data Subject Rights (PDPA § 30-37)
+
+Implementation status for each right:
+
+| Right | PDPA § | Implementation | Status | Owner |
+|---|---|---|---|---|
+| Access | § 30 | Self-service portal · request form | <build / done> | |
+| Rectification | § 36 | Edit-in-place + audit log | | |
+| Erasure ("right to be forgotten") | § 33 | Soft-delete · 30-day window | | |
+| Restriction of processing | § 34 | Status flag · processing suspend | | |
+| Portability | § 31 | Export to JSON/CSV | | |
+| Objection | § 32 | Opt-out form · honor immediately | | |
+| Withdraw consent | § 19 | One-click revoke · audit log | | |
+| Lodge complaint to PDPC | § 73 | Notice in privacy policy | | |
+
+### Response SLA
+- Access / portability request: **≤ 30 days** (extendable 60 days with notice)
+- Erasure / objection: **immediate** (≤ 30 days max)
+- Complaint forwarding: **acknowledge within 7 days**
+
+---
+
+## 6. Cross-Border Transfer (PDPA § 28-29)
+
+> Section 12 of LICENSE-COMMERCIAL.md applies to AI/LLM eval harness usage.
+
+| Question | Answer |
+|---|---|
+| Does processing involve transfer outside Thailand? | Yes / No |
+| Destination country / region | <list> |
+| Destination has "adequate protection" per PDPC? | Yes / No / Unknown |
+| Transfer mechanism | Standard Contractual Clauses (SCC) · Binding Corporate Rules · Adequacy · Consent · Necessary for contract · Other |
+| Data subject explicitly informed of transfer? | Yes / No |
+| Cross-border transfer impact assessment done? | Yes / No |
+
+### LLM provider note
+- **Anthropic (Claude API)** → US-based · no adequacy decision · requires SCC + explicit DPO consent for engagement data
+- **OpenAI (GPT API)** → US-based · same as above
+- **Ollama (local)** → no cross-border · default safe path
+
+> If using cloud LLM with TOR/customer data → document explicit acknowledgment in `_decisions/ADR-NNNN-llm-provider-choice.md` and obtain customer DPO sign-off.
+
+---
+
+## 7. Risk Assessment (link to Risk Register)
+
+For each personal-data risk, score per Risk Register convention (L × I):
+
+| ID | Risk to data subject | L | I | Score | Mitigation | Owner |
+|---|---|---|---|---|---|---|
+| PR-001 | (sample) Unauthorized access to sensitive health data | 3 | 5 | 15 | RBAC · audit log · 24h breach detect | InfoSec |
+| PR-002 | (sample) Data retention beyond legal requirement | 4 | 3 | 12 | Automated purge schedule · quarterly audit | DPO |
+| PR-003 | (sample) Cross-border LLM exposure | 3 | 4 | 12 | Local Ollama default · explicit consent for cloud | PM |
+
+→ Cross-reference to main `Risk-Register.md` (Category = REG / SEC)
+
+---
+
+## 8. Security Controls
+
+### 8.1 Technical
+- [ ] Encryption at rest (algorithm: <AES-256 / etc.>)
+- [ ] Encryption in transit (TLS 1.2+)
+- [ ] Access control (RBAC · least privilege)
+- [ ] Audit logging (who · what · when · result)
+- [ ] Backup + tested restore procedure
+- [ ] Anonymization / pseudonymization where feasible
+- [ ] Vulnerability scanning + patching schedule
+
+### 8.2 Organizational
+- [ ] Privacy policy published + accessible
+- [ ] Data subject rights process documented
+- [ ] Staff training (PDPA awareness · cert)
+- [ ] DPO appointed (PDPA § 41 if mandatory)
+- [ ] Records of Processing Activity (ROPA · § 39)
+- [ ] Breach notification procedure (72-hr rule · § 37)
+- [ ] Vendor / processor agreement (§ 40)
+
+### 8.3 Pen-test / audit
+- [ ] OWASP Top 10 covered
+- [ ] 3rd-party PenTest scheduled (Phase 4)
+- [ ] Annual security review committed
+
+---
+
+## 9. Breach Notification Plan
+
+Per PDPA § 37 — breach notification to PDPC within **72 hours** if "likely to result in risk to rights and freedoms".
+
+| Step | Action | Owner | SLA |
+|---|---|---|---|
+| Detect | Monitoring alert · staff report · external notice | InfoSec / SOC | < 1 hr |
+| Assess | Severity · impact · subjects affected | DPO + PM | < 4 hr |
+| Contain | Disable access · isolate system | InfoSec | < 1 hr post-detect |
+| Notify PDPC | If risk likely | DPO | < 72 hr post-detect |
+| Notify subjects | If "high risk" to rights | DPO + Comms | < 72 hr post-detect |
+| Document | Breach register entry | DPO | Same day |
+| Lessons | Post-incident review · update DPIA | DPO + PM | < 30 days |
+
+→ Companion: `Breach-Log.md` (separate template if not present)
+
+---
+
+## 10. Consultation
+
+| Consulted? | Who | Date | Concerns raised | Resolution |
+|---|---|---|---|---|
+| DPO | <name> | YYYY-MM-DD | | |
+| InfoSec lead | | | | |
+| Legal | | | | |
+| Data subjects (sample / focus group) | (if high-risk) | | | |
+| PDPC (prior consultation per § 39) | (if very high-risk) | | | |
+
+---
+
+## 11. Decision
+
+> Final DPO recommendation
+
+- [ ] **Proceed as designed** — risks acceptable
+- [ ] **Proceed with modifications** — implement <list> before go-live
+- [ ] **Cannot proceed** — fundamental incompatibility · escalate
+
+### Conditions to proceed
+1. <required action> · owner · due date
+2. <required action> · owner · due date
+
+### Re-DPIA trigger
+- Scope change (new data category / subject)
+- Technology change (new processor · new cross-border)
+- Incident / breach
+- Annual review
+
+---
+
+## 12. Sign-off
+
+| Role | Name | Date | Signature |
+|---|---|---|---|
+| PM | | | |
+| DPO | | | |
+| InfoSec lead | | | |
+| Legal counsel | | | |
+| Customer DPO (joint controllers / processor case) | | | |
+
+---
+
+**END OF TEMPLATE** · Adapt freely under Commercial license · Reference: PDPA 2562 · PDPC guidelines · GDPR Art 35 (analog).

@@ -1,0 +1,15 @@
+- id: "Q-20260521-001"
+  topic: "Report variety (low-severity follow-up)"
+  source_ref: "TOR § รายงาน"
+  source_doc: D001
+  ambiguity_ref: AMB-010
+  question_text: |
+    TOR ระบุว่าระบบควรมี "รายงานที่หลากหลาย" กรุณายืนยันรายการรายงานเบื้องต้น
+    เช่น (1) Daily activity (2) Monthly summary (3) Compliance audit
+    หรือทีมผู้รับเหมาจะเป็นผู้เสนอใน Phase 2 FSD
+  rationale: "Helpful for sizing Phase 2 FSD effort · not blocking bid"
+  severity: minor
+  owner: "PM"
+  submission_window: "Post-bid, before kickoff"
+  sent_date: "2026-05-21"
+  status: draft

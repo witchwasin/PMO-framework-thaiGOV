@@ -1,0 +1,16 @@
+- id: "Q-20260520-001"
+  topic: "Concurrent user count discrepancy"
+  source_ref: "TOR ข้อ 2.3 vs TOR ข้อ 5.1"
+  source_doc: D001
+  ambiguity_ref: AMB-002
+  question_text: |
+    ตาม TOR ข้อ 2.3 ระบุว่าระบบต้องรองรับผู้ใช้พร้อมกัน 1,000 คน
+    แต่ TOR ข้อ 5.1 ระบุว่าต้องรองรับ 2,000 คน
+    กรุณายืนยันว่าจำนวนผู้ใช้พร้อมกันที่ระบบต้องรองรับคือเท่าใด
+    หรือทั้งสองข้อมีบริบทต่างกัน (เช่น baseline vs peak)
+  rationale: "Sizing, infra cost, and Phase 2 Resource Plan blocked until resolved"
+  severity: blocker
+  owner: "PM"
+  submission_window: "5 business days before bid"
+  sent_date: "2026-05-20"
+  status: draft

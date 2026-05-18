@@ -1,0 +1,14 @@
+{
+  "prompt_id": "03-bid-response-layer-detection",
+  "fixture_id": "fixture-01",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data (no real engagement) — safe for any provider per feedback_test-data-strict-privacy memory"
+  },
+  "description": "Synthetic bid-response with 3-layer pattern + acknowledgement markers",
+  "input": {
+    "document_id": "D001",
+    "marker_regex": "บริษัทฯ\\s+รับทราบ",
+    "excerpt": "TOR clause: ระบบต้องรองรับผู้ใช้ 1000 คน\nบริษัทฯ รับทราบและขอนำเสนอ ...\nบริษัทฯ จะส่งมอบระบบที่รองรับ 1500 คน ...\nTOR clause: ระยะเวลารับประกัน 12 เดือน\nบริษัทฯ รับทราบและจะปฏิบัติตาม ..."
+  }
+}

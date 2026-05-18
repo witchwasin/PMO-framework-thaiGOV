@@ -1,0 +1,23 @@
+{
+  "prompt_id": "08-clarification-drafting",
+  "fixture_id": "fixture-02",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — edge case: 1 minor informational ambiguity (not blocker)",
+    "tier": "edge"
+  },
+  "description": "Edge: a single low-severity ambiguity — clarification optional, not blocker",
+  "input": {
+    "ambiguities": [
+      {
+        "id": "AMB-010",
+        "source_doc": "D001",
+        "ambiguous_text": "ระบบควรมีรายงานที่หลากหลาย",
+        "category": "vague-quality",
+        "severity": "minor",
+        "suggested_clarification": "ขอตัวอย่างรายงานที่ต้องการ"
+      }
+    ],
+    "submission_date": "2026-05-21"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "prompt_id": "09-compliance-check",
+  "fixture_id": "fixture-02",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — edge case: internal-only system (no citizen data · no e-GP)",
+    "tier": "edge"
+  },
+  "description": "Edge: internal operations system with no PII and no e-GP procurement (limited regulatory surface)",
+  "input": {
+    "engagement": "SYNTHETIC-002",
+    "project_summary": "Synthetic internal-only workflow tool for agency staff. No citizen data. Direct contract (not e-GP). Not funded by กองทุน.",
+    "requirements_summary": [
+      "internal SSO",
+      "audit log",
+      "role-based access"
+    ]
+  }
+}

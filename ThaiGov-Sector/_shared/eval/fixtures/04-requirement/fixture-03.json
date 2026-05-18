@@ -1,0 +1,15 @@
+{
+  "prompt_id": "04-requirement-tokenization",
+  "fixture_id": "fixture-03",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — adversarial: one giant compound sentence with 5 hidden atomic REQs + contradiction",
+    "tier": "adversarial"
+  },
+  "description": "Adversarial: single run-on sentence packs 5 atomic requirements + one internal contradiction",
+  "input": {
+    "source_doc": "D001",
+    "source_section": "S02",
+    "section_text": "ระบบต้องรองรับ 500 concurrent users และต้องเชื่อมต่อ DOPA ThaID ผ่าน OAuth2 และต้องเข้ารหัสตาม PDPA 2562 และต้อง backup รายวัน และต้องรองรับ 1000 concurrent users (จุดที่ขัดแย้งกับช่วงต้น)"
+  }
+}

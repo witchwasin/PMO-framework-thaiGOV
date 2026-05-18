@@ -1,0 +1,13 @@
+document_id: D001
+framework_version: "v0.6.3"
+marker_regex_used: "บริษัทฯ\\s+รับทราบ"
+acknowledgement_marker_count: 0
+layers:
+  - layer_type: tor-clause
+    section_refs: [S02, S06]
+    line_ranges:
+      - [1, 3]
+    characteristics: ["original-tor-text", "binding-spec", "no-bidder-overlay"]
+bidder_commitments: []
+confidence: 96
+notes: "Edge case — pre-bid pure-TOR document. No 3-layer split needed. Phase 1.1.2 bid-response extraction skipped per mode matrix."

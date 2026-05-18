@@ -1,0 +1,295 @@
+# System Design — {{engagement-name}}
+
+> **Template version:** v1.0 (2026-05-18 · ships WWS v1.4.0)
+> **Audience:** Dev team · QA · Tech Lead · vendor · auditor
+> **Companion artifacts:** ADRs in `adr/` directory · diagrams in `diagrams/`
+> **Owner:** SA (System Analyst) · **Reviewed by:** Tech Lead · **Approved:** YYYY-MM-DD
+
+---
+
+## 1. Overview
+
+### 1.1 Purpose
+
+<1-2 paragraphs · what this system does · for whom · why it exists>
+
+### 1.2 Scope
+
+**In scope:**
+- <bullet>
+
+**Out of scope:**
+- <bullet · explicit · prevents scope creep>
+
+### 1.3 Architecture style
+
+<1-2 sentences naming the architectural style chosen + ADR ref>
+
+Example: "Modular monolith with async event bus for audit/notification. ADR-0001 explains why monolith vs microservices · ADR-0008 explains async boundaries."
+
+### 1.4 Compliance posture
+
+<Which regulations apply · how design supports compliance>
+
+Example: "PDPA-compliant (DPIA done · DSR process implemented · ADR-0013). ITA criteria addressable · audit log immutable per ADR-0010. PenTest scope = OWASP Top 10."
+
+---
+
+## 2. Component View
+
+### 2.1 Component diagram
+
+→ See `diagrams/component.puml` (rendered in Lark Docs)
+
+### 2.2 Component inventory
+
+| ID | Name | Tech | Responsibility | ADR |
+|---|---|---|---|---|
+| C-001 | Web Frontend | React 18 · TypeScript | Public + officer UI | ADR-0003 |
+| C-002 | Mobile App | React Native | Citizen mobile access | ADR-0003 |
+| C-003 | API Gateway | Kong | Auth · rate limit · routing | ADR-0005 |
+| C-004 | App Server | Spring Boot 3 + Java 17 LTS | Business logic · audit · workflow | ADR-0003 |
+| C-005 | Primary DB | Oracle EE 19c | Transactional data · ACID | ADR-0001 |
+| C-006 | DB Standby | Oracle EE 19c (Data Guard) | HA + DR | ADR-0002 |
+| C-007 | Cache | Redis 7 | Session · token · hot data | ADR-0007 |
+| C-008 | MQ | Kafka 3 | Async events · audit · notification | ADR-0008 |
+| C-009 | Object Storage | MinIO (on-prem S3) | Documents · attachments · backups | ADR-0011 |
+| C-010 | Observability | Datadog APM + ELK | Logs · metrics · traces | ADR-0009 |
+| C-011 | Secrets Vault | HashiCorp Vault | API keys · DB creds · service tokens | ADR-0011 |
+| ... | ... | ... | ... | ... |
+
+### 2.3 Component interaction matrix
+
+| From / To | C-001 | C-003 | C-004 | C-005 | C-007 | C-008 | C-010 |
+|---|---|---|---|---|---|---|---|
+| C-001 | — | HTTPS+JWT | — | — | — | — | OTLP |
+| C-003 | — | — | HTTP | — | — | — | OTLP |
+| C-004 | — | — | — | JDBC | Redis proto | Kafka | OTLP |
+| ... | | | | | | | |
+
+---
+
+## 3. Key Flows (Sequence Diagrams)
+
+→ See `diagrams/sequence-*.puml` (one per flow · rendered in Lark Docs)
+
+### 3.1 Flow inventory
+
+| ID | Flow | Type | Critical SLA | ADR | Audit event |
+|---|---|---|---|---|---|
+| F-001 | Citizen registration via ThaID | Sync external | p95 ≤ 2s | ADR-0005 | user.register |
+| F-002 | Officer login + key action | Sync internal | p95 ≤ 500ms | ADR-0005 | user.login + action.<x> |
+| F-003 | e-GP submission | Sync external | p95 ≤ 5s (partner SLA) | ADR-0006 | integration.egp.submit |
+| F-004 | Async audit pipeline | Async | event lag ≤ 1 min | ADR-0008 | audit.<various> |
+| F-005 | Error path: ThaID unavailable | Sync fallback | n/a | ADR-0005 | integration.thaid.fail |
+| ... | ... | ... | ... | ... | ... |
+
+### 3.2 Per-flow narrative (top 3)
+
+#### F-001 Citizen registration via ThaID
+
+**Trigger:** Citizen clicks "Register" on web/mobile
+
+**Actors:** Citizen · Web/Mobile · API Gateway · App Server · ThaID · DB · Kafka
+
+**Happy path:** [See diagram]
+
+**Error paths handled:**
+- ThaID unavailable → fallback to internal auth (citizen guided to alt route) · ADR-0005
+- DB timeout on user insert → 5xx response · idempotent retry · audit log entry
+- Duplicate national_id → return existing user + JWT (no INSERT)
+- Token exchange fails → error page + retry CTA
+
+**SLA validation:** p95 ≤ 2s end-to-end · load test plan in `<engagement>/03-Execution/load-test-plan.md`
+
+**Audit events:** `user.register` + `user.register_fail` (per `tech-assumptions.security_compliance audit_log`)
+
+#### F-002 ...
+
+#### F-003 ...
+
+---
+
+## 4. Data View
+
+### 4.1 Data model
+
+→ See `diagrams/data-model.puml` (ER diagram)
+
+### 4.2 Entity inventory (top entities)
+
+| Entity | PDPA classification | Audit columns | Retention | ADR |
+|---|---|---|---|---|
+| users | Personal (national_id · email · phone) | created_at · updated_at · soft_delete | 10 yr | ADR-0013 |
+| transactions | Sensitive (financial) | full audit | 10 yr | ADR-0013 + ADR-0014 |
+| audit_log | n/a (audit itself) | immutable · WORM | 5 yr | ADR-0010 |
+| ... | ... | ... | ... | ... |
+
+### 4.3 Migration strategy
+
+<If legacy data exists · describe migration approach · validation · cutover>
+
+---
+
+## 5. Deployment View
+
+### 5.1 Deployment diagram
+
+→ See `diagrams/deployment.puml`
+
+### 5.2 Environment topology
+
+| Env | Purpose | Hardware | Network zone | Access |
+|---|---|---|---|---|
+| DEV | Developer sandbox | 1× VM | Internal | Dev team |
+| UAT | User acceptance | 2× VM | DMZ-internal | UAT users + dev |
+| PROD-Primary | Live production | HA cluster · DC Bangkok | DMZ + App + Data tiers | Ops only |
+| PROD-DR | Warm standby | DR cluster · DC Saraburi | Same as Primary | Ops only |
+
+### 5.3 Network zones
+
+| Zone | Components | Ingress | Egress |
+|---|---|---|---|
+| DMZ | LB · WAF · API Gateway | HTTPS public | App tier only |
+| App tier | App Server · Cache · MQ | API Gateway · Internal users | Data tier · External partners |
+| Data tier | DB · Object Storage · Vault | App tier only | None public |
+| Restricted | DBA bastion · backup server | Ops VPN only | Data tier (read-only for backup) |
+
+---
+
+## 6. Cross-Cutting Concerns
+
+### 6.1 Authentication
+
+<Per `tech-assumptions.security_compliance` · per ADRs · summarize approach>
+
+### 6.2 Authorization
+
+<RBAC/ABAC model · role list · permission catalog · ADR ref>
+
+### 6.3 Audit logging
+
+<Scope · format · immutability · retention · ADR ref>
+
+### 6.4 Caching
+
+<Strategy · TTL · invalidation · ADR ref>
+
+### 6.5 Error handling
+
+<Standard error codes · client-facing vs internal · alerting>
+
+### 6.6 Internationalization
+
+<Locale strategy · resource bundles · timezone handling>
+
+### 6.7 Observability
+
+<Logs · metrics · traces · alert thresholds · ADR ref>
+
+### 6.8 Secrets management
+
+<Vault strategy · rotation · ADR ref>
+
+---
+
+## 7. ADR Index
+
+→ See `adr/README.md` (full index) · key ADRs summarized below
+
+| ADR | Title | Status |
+|---|---|---|
+| ADR-0001 | Adopt Oracle EE 19c | Accepted |
+| ADR-0002 | HA via Data Guard physical standby | Accepted |
+| ADR-0003 | Application stack (Spring Boot 3 + Java 17) | Accepted |
+| ADR-0004 | API style: REST + OpenAPI 3.0 | Accepted |
+| ADR-0005 | Authentication: OAuth 2.0 + JWT (ThaID citizen · LDAP staff) | Accepted |
+| ADR-0006 | Authorization: RBAC | Accepted |
+| ADR-0007 | Caching: Redis 7 · 5-min TTL · LRU | Accepted |
+| ADR-0008 | Async: Kafka 3 for audit + notification | Accepted |
+| ADR-0009 | Observability: Datadog APM + ELK + Prometheus | Accepted |
+| ADR-0010 | Audit log: append-only · WORM · 5 yr retention | Accepted |
+| ADR-0011 | Secrets: HashiCorp Vault | Accepted |
+| ADR-0012 | CI/CD: GitLab CI · 4-stage pipeline | Accepted |
+| ADR-0013 | PDPA: cell-level encryption + DSR process | Accepted |
+| ADR-0014 | DR: warm standby · RPO 1hr / RTO 4hr | Accepted |
+| ADR-0015 | Localization: Thai primary · English secondary | Accepted |
+| ... | ... | ... |
+
+---
+
+## 8. Coverage Matrix
+
+### 8.1 RTM REQ coverage
+
+| REQ ID | Design element(s) | Status |
+|---|---|---|
+| REQ-001 | C-004 + F-001 | ✅ |
+| REQ-002 | C-004 + ADR-0006 | ✅ |
+| ... | ... | ... |
+
+**Total coverage:** <X / Y> = <Z%> (target 100%)
+
+### 8.2 tech-assumptions hard_constraint coverage
+
+| Constraint | Implemented by | ADR |
+|---|---|---|
+| Oracle EE 19c | C-005 + C-006 | ADR-0001 |
+| On-prem | Deployment topology | (deployment) |
+| ThaID OAuth 2.0 | C-003 + F-001 | ADR-0005 |
+| OWASP Top 10 PenTest | (Phase 4.2 scope) | (PenTest plan) |
+| PDPA DPIA | C-005 schema + 6.3 audit | ADR-0013 |
+| ... | ... | ... |
+
+**Total coverage:** <X / Y> = <Z%> (target 100%)
+
+### 8.3 Integration coverage
+
+| Partner | Component + Flow + ADR |
+|---|---|
+| ThaID | C-003 + F-001 + ADR-0005 |
+| e-GP | C-004 + F-003 + ADR-0006 |
+| ... | ... |
+
+### 8.4 NFR coverage
+
+| NFR | Design element |
+|---|---|
+| SLA 99.5% | ADR-0002 HA + ADR-0014 DR |
+| p95 ≤ 2s auth | F-001 + ADR-0007 cache |
+| 1K concurrent | ADR-0007 + load test plan |
+| ... | ... |
+
+---
+
+## 9. Open Questions / Risks
+
+<Things that need to be resolved post-Phase 2 · OR known risks · OR things waiting on vendor commit>
+
+| # | Item | Owner | Target resolution |
+|---|---|---|---|
+| 1 | Vendor commit on DR failover SLA exact value | PM | Phase 3 kickoff |
+| 2 | DGA ThaID API spec v2 final draft (pending DGA) | PM | 2026-06-15 |
+| ... | ... | ... | ... |
+
+---
+
+## 10. Revision History
+
+| Version | Date | Change | By |
+|---|---|---|---|
+| 0.1 | YYYY-MM-DD | Initial draft | SA |
+| 0.2 | YYYY-MM-DD | TL review feedback incorporated | SA |
+| 1.0 | YYYY-MM-DD | Approved (SA + TL + PM sign-off) | SA + TL + PM |
+
+---
+
+## 11. References
+
+- `<engagement>/01-TOR-Decode/tech-assumptions.yaml`
+- `<engagement>/01-TOR-Decode/RTM.yaml`
+- `<engagement>/02-Planning/wbs-baseline.xlsx`
+- `<engagement>/02-Planning/adr/`
+- FSD baseline: `<engagement>/02-Planning/fsd.docx`
+- TOR original: `<engagement>/_input/TOR-vN.pdf`
+- WWS Framework reference: `02-WWSFramework/ThaiGov-Sector/`

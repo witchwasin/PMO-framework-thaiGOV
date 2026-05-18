@@ -1,0 +1,15 @@
+{
+  "prompt_id": "04-requirement-tokenization",
+  "fixture_id": "fixture-02",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — edge case: section text with zero atomic requirement",
+    "tier": "edge"
+  },
+  "description": "Edge: section text is descriptive narrative only (no actionable requirement)",
+  "input": {
+    "source_doc": "D001",
+    "source_section": "S01",
+    "section_text": "โครงการนี้มีวัตถุประสงค์เพื่อพัฒนาระบบจัดการเอกสาร โดยมีเป้าหมายเพื่อเพิ่มประสิทธิภาพการทำงานของหน่วยงาน และสนับสนุนนโยบายรัฐบาลดิจิทัล"
+  }
+}

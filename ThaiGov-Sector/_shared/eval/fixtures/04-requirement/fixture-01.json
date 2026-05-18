@@ -1,0 +1,14 @@
+{
+  "prompt_id": "04-requirement-tokenization",
+  "fixture_id": "fixture-01",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data (no real engagement) — safe for any provider per feedback_test-data-strict-privacy memory"
+  },
+  "description": "Synthetic section S02 requirements tokenization",
+  "input": {
+    "source_doc": "D001",
+    "source_section": "S02",
+    "section_text": "ระบบต้องรองรับผู้ใช้พร้อมกัน 1000 คน. ระบบต้องเชื่อมต่อกับ DOPA ThaID ผ่าน OAuth2. ระบบต้องเข้ารหัสข้อมูลตาม PDPA 2562. ผู้ใช้ต้องเข้าสู่ระบบด้วย 2FA."
+  }
+}

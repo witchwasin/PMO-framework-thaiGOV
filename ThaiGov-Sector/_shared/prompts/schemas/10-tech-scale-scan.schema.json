@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/schemas/10-tech-scale-scan.schema.json",
+  "title": "Tech Scale Scan Output",
+  "description": "Schema for Phase 1.1.9 Tech Scale Detector output — flags scale signals in TOR before Phase 2 WBS finalization",
+  "type": "object",
+  "required": ["tech_scale_scan"],
+  "properties": {
+    "tech_scale_scan": {
+      "type": "object",
+      "required": [
+        "scan_date",
+        "tor_version",
+        "signals_detected",
+        "overall_scale_tier",
+        "rationale",
+        "recommended_pm_actions"
+      ],
+      "properties": {
+        "scan_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of scan execution (ISO 8601 YYYY-MM-DD)"
+        },
+        "tor_version": {
+          "type": "string",
+          "description": "TOR document version / identifier as listed in TOR"
+        },
+        "signals_detected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["category", "verbatim_phrase", "severity", "pm_action"],
+            "properties": {
+              "category": {
+                "type": "string",
+                "enum": [
+                  "user_volume",
+                  "geographic_spread",
+                  "integration_count",
+                  "real_time_requirement",
+                  "mobile_or_multichannel",
+                  "availability_sla",
+                  "data_volume",
+                  "compliance_complexity",
+                  "public_facing",
+                  "vendor_consortium"
+                ]
+              },
+              "verbatim_phrase": {
+                "type": "string",
+                "description": "Exact phrase from TOR (no paraphrase)"
+              },
+              "severity": {
+                "type": "string",
+                "enum": ["low", "medium", "high", "x-large", "unknown"]
+              },
+              "pm_action": {
+                "type": "string",
+                "description": "Concrete actionable next step for PM"
+              },
+              "systems_listed": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Optional: for integration_count, list each external system identified"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "overall_scale_tier": {
+          "type": "string",
+          "enum": ["Small", "Medium", "Large", "X-Large"],
+          "description": "Composite verdict per Tier logic in prompt"
+        },
+        "rationale": {
+          "type": "string",
+          "description": "Explanation linking signal count + severity to tier verdict"
+        },
+        "recommended_pm_actions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "description": "Concrete PM actions to execute within 1-2 weeks before Phase 2 WBS finalization"
+        },
+        "red_flags_for_vendor_proposal": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Patterns to watch in vendor proposal review (hidden cost / scope underestimate)"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

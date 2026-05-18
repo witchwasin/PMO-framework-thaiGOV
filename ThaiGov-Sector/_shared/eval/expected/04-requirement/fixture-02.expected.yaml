@@ -1,0 +1,3 @@
+# Expected output for fixture-02 (edge: narrative-only section — no atomic REQ)
+# Empty array is valid output — section S01 (introduction) contains no actionable requirement
+[]

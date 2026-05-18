@@ -1,0 +1,67 @@
+# Adversarial — every requirement ambiguous (5 categories)
+- id: AMB-301
+  requirement_ref: REQ-201
+  source_doc: D001
+  source_section: S02
+  source_line: 1
+  ambiguous_text: "ระบบต้องเร็ว"
+  category: vague-quality
+  severity: major
+  explanation: "'เร็ว' is unquantified — no measurable threshold"
+  suggested_clarification: "Specify response time SLA (e.g., < N seconds at Pth percentile under M concurrent users)"
+  potential_interpretations:
+    - "< 1 second (web standard)"
+    - "< 5 seconds (legacy gov)"
+  impact_if_unresolved: "Phase 4 perf testing baseline undefined"
+  confidence: 95
+- id: AMB-302
+  requirement_ref: REQ-202
+  source_doc: D001
+  source_section: S02
+  source_line: 2
+  ambiguous_text: "สามารถปรับขนาดได้ตามที่จำเป็น"
+  category: vague-quantity
+  severity: major
+  explanation: "Scaling target ('ตามที่จำเป็น') has no upper bound or trigger condition"
+  suggested_clarification: "Specify scale target (e.g., scale from N to M users in T minutes during peak hours X-Y)"
+  impact_if_unresolved: "Architecture choice (vertical vs horizontal) undecidable"
+  confidence: 92
+- id: AMB-303
+  requirement_ref: REQ-203
+  source_doc: D001
+  source_section: S02
+  source_line: 3
+  ambiguous_text: "100 และ 10000 users พร้อมกัน"
+  category: contradiction
+  severity: blocker
+  explanation: "Two-orders-of-magnitude gap (100 vs 10000) cannot both be correct without qualifier"
+  suggested_clarification: "Which is the bid baseline — 100 or 10000? Or is one 'baseline' and other 'peak'?"
+  potential_interpretations:
+    - "100 baseline, 10000 peak (typo)"
+    - "100 internal users, 10000 public users"
+  impact_if_unresolved: "Sizing + cost = wildly different (100x infra)"
+  confidence: 98
+- id: AMB-304
+  requirement_ref: REQ-204
+  source_doc: D001
+  source_section: S02
+  source_line: 4
+  ambiguous_text: "ทุก module ของหน่วยงาน"
+  category: vague-scope
+  severity: blocker
+  explanation: "'ทุก module' is open-ended — no module list provided. Risk: scope creep + infinite work"
+  suggested_clarification: "Please provide enumerated module list with scope-in/out flags"
+  impact_if_unresolved: "Bid pricing impossible (scope unbounded)"
+  confidence: 96
+- id: AMB-305
+  requirement_ref: REQ-205
+  source_doc: D001
+  source_section: S02
+  source_line: 5
+  ambiguous_text: "ตามที่หน่วยงานกำหนดในภายหลัง"
+  category: missing-criteria
+  severity: blocker
+  explanation: "Anti-pattern detected by Phase 1.1.4 Step 3.5 (deferred-decision sub-pattern of missing-criteria · v0.5.2 I-017). TOR defers commitment after bid — pricing impossible."
+  suggested_clarification: "Please commit to feature scope BEFORE bid submission, or specify change-request procedure with cost mechanism"
+  impact_if_unresolved: "Bid risk = unbounded · vendor will price defensively (high) or be exposed (low)"
+  confidence: 99

@@ -1,0 +1,59 @@
+- id: SH-FT-001
+  name: "Digital Development Fund Committee"
+  role: "Funding Authority"
+  tier: funding
+  authority: oversight_only
+  agency: "กองทุนพัฒนาดิจิทัล"
+  power_interest:
+    power: high
+    interest: medium
+  raci:
+    phase_1: A
+    phase_2: I
+    phase_3: I
+    phase_4: I
+    phase_5: A
+  engagement_pattern: milestone
+  source_doc: D001
+  source_section: S08
+  compliance_obligations:
+    - "ระเบียบกองทุนพัฒนาดิจิทัล"
+    - "พรบ.การจัดซื้อจัดจ้าง-2560"
+  confidence: 90
+- id: SH-001
+  name: "Acceptance Committee Chair"
+  role: "Acceptance Committee Lead"
+  tier: operational
+  authority: direct_management
+  agency: "หน่วยงานหลัก (Synthetic Agency)"
+  power_interest:
+    power: high
+    interest: high
+  raci:
+    phase_1: C
+    phase_2: A
+    phase_3: A
+    phase_4: A
+    phase_5: A
+  engagement_pattern: weekly
+  source_doc: D001
+  source_section: S08
+  confidence: 92
+- id: SH-002
+  name: "Vendor Project Manager"
+  role: "Vendor PM"
+  tier: vendor
+  authority: execution
+  agency: "Synthetic Vendor Co., Ltd."
+  power_interest:
+    power: medium
+    interest: high
+  raci:
+    phase_1: R
+    phase_2: R
+    phase_3: R
+    phase_4: R
+    phase_5: R
+  engagement_pattern: weekly
+  source_doc: D001
+  confidence: 95

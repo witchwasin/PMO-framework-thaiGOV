@@ -1,0 +1,50 @@
+# TEMPLATE: sections.yaml
+# VERSION: v1.0 (2026-05-16)
+# USED IN: Phase 1.1.2 Section Extraction
+# SCHEMA SOURCE: 1.1.2-Section-Extraction.md (v0.2.2)
+# Taxonomy: S01-S20 + S99-<DESC> fallback
+
+extraction_run:
+  framework_version: "v0.2.2"
+  engagement: <ENGAGEMENT-CODE>
+  detected_at: <ISO-8601>
+  extracted_by: ""
+  method: ""                            # grep regex / AI prompt / hybrid
+  notes: ""
+
+documents:
+  - document_id: D001
+    document_type: primary-tor          # or bid-response-document (per v0.2.2)
+    total_sections: <N>
+    total_lines: <N>
+    total_pages: <N>
+    sections:
+      - id: S01                         # S01-S20 standard, S99-<DESC> custom
+        taxonomy: introduction          # see taxonomy table in 1.1.2 Step 1
+        heading_thai: ""
+        heading_en: ""
+        start_line: <N>
+        end_line: <N>
+        line_count: <N>
+        page_range: [<from>, <to>]      # optional, requires page-aware extraction
+        contains_requirement: false     # bool — drives 1.1.3 tokenization scope
+        # === Layer detection (v0.2.2 — for bid-response-document) ===
+        layers_detected: []             # tor-clause | bidder-acknowledgement | bidder-response
+        acknowledgement_lines: []       # line numbers where "บริษัทฯ รับทราบ" appears
+        bidder_commitments_extracted: []  # vendor promises for Phase 4-5 audit
+        subsections: []
+        embedded_annexes: []            # if annex inline within section
+        cross_refs: []
+        word_count: <N>
+        confidence: <0-100>
+        notes: ""
+
+# === Cross-document relationships ===
+cross_references:
+  - from: ""
+    to: ""
+    relationship: ""
+
+unresolved_refs:
+  - description: ""
+    status: "historical-mode-accept | clarification-queue | external-standard"

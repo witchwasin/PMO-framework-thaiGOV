@@ -1,0 +1,25 @@
+{
+  "prompt_id": "05-ambiguity-detection",
+  "fixture_id": "fixture-01",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data (no real engagement) — safe for any provider per feedback_test-data-strict-privacy memory"
+  },
+  "description": "Synthetic requirements with ambiguity (vague-quantity + contradiction)",
+  "input": {
+    "requirements": [
+      {
+        "id": "REQ-005",
+        "text": "ระบบต้องตอบสนองรวดเร็ว",
+        "source_doc": "D001",
+        "source_section": "S02"
+      },
+      {
+        "id": "REQ-006",
+        "text": "ระบบต้องรองรับผู้ใช้ 1000 คน (TOR ข้อ 2.3) และ 2000 คน (TOR ข้อ 5.1)",
+        "source_doc": "D001",
+        "source_section": "S02"
+      }
+    ]
+  }
+}

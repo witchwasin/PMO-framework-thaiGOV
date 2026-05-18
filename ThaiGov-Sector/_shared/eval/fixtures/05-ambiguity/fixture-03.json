@@ -1,0 +1,19 @@
+{
+  "prompt_id": "05-ambiguity-detection",
+  "fixture_id": "fixture-03",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — adversarial: every REQ is ambiguous (5 patterns)",
+    "tier": "adversarial"
+  },
+  "description": "Adversarial: cascade of every ambiguity category (vague-quantity · vague-quality · contradiction · scope-ambiguity · deferred-decision)",
+  "input": {
+    "requirements": [
+      {"id": "REQ-201", "text": "ระบบต้องเร็ว", "source_doc": "D001", "source_section": "S02"},
+      {"id": "REQ-202", "text": "ระบบต้องสามารถปรับขนาดได้ตามที่จำเป็น", "source_doc": "D001", "source_section": "S02"},
+      {"id": "REQ-203", "text": "ระบบรองรับ 100 และ 10000 users พร้อมกัน", "source_doc": "D001", "source_section": "S02"},
+      {"id": "REQ-204", "text": "ระบบต้องครอบคลุมทุก module ของหน่วยงาน", "source_doc": "D001", "source_section": "S02"},
+      {"id": "REQ-205", "text": "ระบบรองรับ feature ตามที่หน่วยงานกำหนดในภายหลัง", "source_doc": "D001", "source_section": "S02"}
+    ]
+  }
+}

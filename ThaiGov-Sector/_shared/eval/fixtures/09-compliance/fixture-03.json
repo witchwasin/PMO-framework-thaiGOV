@@ -1,0 +1,21 @@
+{
+  "prompt_id": "09-compliance-check",
+  "fixture_id": "fixture-03",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — adversarial: full-PII + multi-regulation overlap (worst-case scope)",
+    "tier": "adversarial"
+  },
+  "description": "Adversarial: high-sensitivity project triggering 6+ regulations simultaneously (PDPA + cyber + e-GP + กองทุน + ITA + Cloud First)",
+  "input": {
+    "engagement": "SYNTHETIC-003",
+    "project_summary": "Synthetic citizen-facing portal handling full PII (ID + biometric + financial + medical) · classified Tier 3 per DGA Cloud First · procured via e-GP · funded by กองทุน · subject to ITA · cross-border data transfer involved",
+    "requirements_summary": [
+      "biometric matching",
+      "cross-border SDK call (US-based vendor)",
+      "ML model training on PII",
+      "API to private bank",
+      "audit-log retention 10 years"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+extraction_run:
+  framework_version: "v0.6.3"
+  engagement: "SYNTHETIC-003"
+  detected_at: "2026-05-17T11:00:00Z"
+  extracted_by: "eval-harness"
+  method: "ai-prompt"
+documents:
+  - document_id: D001
+    document_type: primary-tor
+    total_sections: 5
+    total_pages: 50
+    sections:
+      - id: S01
+        taxonomy: introduction
+        heading_thai: "บทนำ"
+        heading_en: "Introduction"
+        start_line: 1
+        end_line: 100
+        contains_requirement: false
+        confidence: 92
+      - id: S02
+        taxonomy: scope
+        heading_thai: "ขอบเขตงาน"
+        heading_en: "Scope of Work"
+        start_line: 101
+        end_line: 400
+        contains_requirement: true
+        confidence: 90
+      - id: S05
+        taxonomy: evaluation-criteria
+        heading_thai: "เกณฑ์การพิจารณา"
+        heading_en: "Evaluation Criteria"
+        start_line: 401
+        end_line: 600
+        contains_requirement: false
+        confidence: 88
+        notes: "Numbered '3.' in source"
+      - id: S04
+        taxonomy: schedule
+        heading_thai: "งวดงาน"
+        heading_en: "Payment Milestones"
+        start_line: 601
+        end_line: 750
+        contains_requirement: true
+        confidence: 75
+        notes: "Adversarial — duplicate '3.' numbering in source. Classifier disambiguated by taxonomy (งวดงาน → schedule). Flag for TOR-author correction in Phase 1.1.7 clarification queue."
+      - id: S11
+        taxonomy: annex-spec
+        heading_thai: "ภาคผนวก"
+        heading_en: "Annex"
+        start_line: 751
+        end_line: 800
+        contains_requirement: false
+        confidence: 70
+        notes: "Adversarial — source numbered '2.5' (out-of-sequence). Logical position is end. Document is non-standard structure."

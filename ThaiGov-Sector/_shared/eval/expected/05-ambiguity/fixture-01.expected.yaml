@@ -1,0 +1,31 @@
+- id: AMB-001
+  requirement_ref: REQ-005
+  source_doc: D001
+  source_section: S02
+  source_line: 130
+  ambiguous_text: "ระบบต้องตอบสนองรวดเร็ว"
+  category: vague-quality
+  severity: major
+  explanation: "Word 'รวดเร็ว' is not quantified — no measurable threshold"
+  suggested_clarification: "Please specify response time threshold (e.g., < 2 seconds for 95th percentile)"
+  potential_interpretations:
+    - "< 1 second (web app standard)"
+    - "< 5 seconds (legacy gov standard)"
+  impact_if_unresolved: "Phase 4 PenTest + Performance baseline undefined"
+  confidence: 90
+- id: AMB-002
+  requirement_ref: REQ-006
+  source_doc: D001
+  source_section: S02
+  source_line: 135
+  ambiguous_text: "1000 คน (TOR ข้อ 2.3) และ 2000 คน (TOR ข้อ 5.1)"
+  category: contradiction
+  severity: blocker
+  explanation: "TOR cites two different concurrent user counts in different clauses"
+  suggested_clarification: "Which user count is correct — 1000 or 2000? Please clarify which TOR clause prevails"
+  potential_interpretations:
+    - "1000 baseline, 2000 peak"
+    - "TOR 2.3 superseded by TOR 5.1"
+    - "Different system modules"
+  impact_if_unresolved: "Sizing, infra cost, and Phase 2 Resource Plan blocked"
+  confidence: 95

@@ -1,0 +1,14 @@
+{
+  "prompt_id": "06-glossary-extraction",
+  "fixture_id": "fixture-03",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — adversarial: acronym soup with collisions + fictitious acronyms",
+    "tier": "adversarial"
+  },
+  "description": "Adversarial: dense acronym text with collision (DGA = 2 meanings) + made-up acronyms",
+  "input": {
+    "source_doc": "D001",
+    "text_excerpt": "ระบบต้องเชื่อม DGA (Digital Government Agency) เพื่อใช้ DGA (Digital Gateway API). ผ่าน OAuth2 + JWT + TLS 1.3. ใช้ API ของ XYZQ (made-up acronym) และต้องสอดคล้องกับ FOO-2024 (fictitious standard)"
+  }
+}

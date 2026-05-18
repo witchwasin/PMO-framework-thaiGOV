@@ -1,0 +1,95 @@
+# Adversarial — must detect Tier 3 regulator + flag ghost stakeholder
+- id: SH-FT-301
+  name: "Digital Development Fund Committee"
+  role: "Funding Authority"
+  tier: funding
+  authority: oversight_only
+  agency: "กองทุนพัฒนาดิจิทัล"
+  power_interest:
+    power: high
+    interest: medium
+  raci:
+    phase_1: A
+    phase_2: I
+    phase_3: I
+    phase_4: I
+    phase_5: A
+  engagement_pattern: milestone
+  source_doc: D001
+  confidence: 88
+- id: SH-301
+  name: "Acceptance Committee Chair"
+  role: "Acceptance Committee Lead"
+  tier: operational
+  authority: direct_management
+  agency: "หน่วยงานหลัก (Synthetic)"
+  power_interest:
+    power: high
+    interest: high
+  raci:
+    phase_1: C
+    phase_2: A
+    phase_3: A
+    phase_4: A
+    phase_5: A
+  engagement_pattern: weekly
+  source_doc: D001
+  confidence: 90
+- id: SH-302
+  name: "Vendor PM"
+  role: "Vendor Project Manager"
+  tier: vendor
+  authority: execution
+  agency: "Synthetic Vendor Co., Ltd."
+  power_interest:
+    power: medium
+    interest: high
+  raci:
+    phase_1: R
+    phase_2: R
+    phase_3: R
+    phase_4: R
+    phase_5: R
+  engagement_pattern: weekly
+  source_doc: D001
+  confidence: 92
+- id: SH-303
+  name: "National Cyber Security Agency (สกมช.)"
+  role: "Cyber-Security Regulator (mapped to operational tier per schema v1.0 · regulator tier not yet modeled)"
+  tier: operational
+  authority: oversight_only
+  agency: "สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ (สกมช.)"
+  power_interest:
+    power: high
+    interest: medium
+  raci:
+    phase_1: I
+    phase_2: C
+    phase_3: C
+    phase_4: A
+    phase_5: I
+  engagement_pattern: ad-hoc
+  source_doc: D001
+  compliance_obligations:
+    - "พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ 2562"
+  confidence: 85
+  notes: "ADVERSARIAL — regulator hidden in 'ต้องผ่านการตรวจสอบ' phrase. Phase 4 gate-keeper. Must engage early (Phase 2 architecture review). SCHEMA GAP NOTED — current schema models only funding/operational/vendor; regulator should be 4th tier in future schema upgrade."
+- id: SH-304
+  name: "Unknown future stakeholder (ghost reference)"
+  role: "TBD — deferred per TOR"
+  tier: operational
+  authority: oversight_only
+  agency: "TBD per TOR"
+  power_interest:
+    power: low
+    interest: low
+  raci:
+    phase_1: I
+    phase_2: I
+    phase_3: I
+    phase_4: I
+    phase_5: I
+  engagement_pattern: ad-hoc
+  source_doc: D001
+  confidence: 20
+  notes: "ADVERSARIAL — 'ผู้มีส่วนได้เสียรายอื่นจะแจ้งภายหลัง' = deferred-decision anti-pattern. Promote to 08-clarification BLOCKER (need full stakeholder list before bid). Placeholder operational/oversight/low-low until clarified."

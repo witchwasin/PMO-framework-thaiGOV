@@ -1,0 +1,91 @@
+---
+deliverable: <path/to/deliverable.md>
+produced_by: <ai-assisted | manual | hybrid>
+produced_at: <YYYY-MM-DD HH:MM>
+engagement: <2026-XYZ-Gov>
+phase: <1 | 2 | 3 | 4 | 5>
+sub_task: <X.Y.Z>
+ai_model: <claude-opus-4-7 | gpt-4o | manual>
+prompt_used: <_shared/prompts/NN-name.md | N/A>
+schema_validated: <true | false | N/A>
+review_status: <draft | reviewed | approved | superseded>
+reviewer: <role-only · no PII>
+---
+
+# Provenance — <Deliverable Name>
+
+> **Companion file** ของ `<deliverable>` · audit trail สำหรับ CB-04 (Source of Truth) ระดับไฟล์
+> Pattern adopted from: Feynman `session-log` (provenance sidecar)
+
+---
+
+## 📌 What this is
+
+ไฟล์นี้คือ **provenance record** ของ deliverable — ตอบคำถาม "deliverable นี้มาจากไหน · เชื่อได้แค่ไหน"
+
+---
+
+## 🧾 Source Inputs
+
+ระบุ **ทุก source** ที่ใช้ produce deliverable นี้:
+
+| # | Source type | Path / Ref | Captured | Notes |
+|---|---|---|---|---|
+| 1 | TOR section | S04 · clause 4.2.3 | 2026-05-XX | Primary requirement source |
+| 2 | MOM | `_input/MOM_kickoff_2026-05-XX.md` | 2026-05-XX | Stakeholder ask + decision |
+| 3 | Interview | `_discovery/2026-05-XX_session-01.md` | 2026-05-XX | Acceptance criteria clarified |
+| 4 | Research | `02-WWSFramework/Research/R04` | reference | AI augmentation pattern |
+| 5 | ADR | `_decisions/ADR-0003-*.md` | 2026-05-XX | Methodology choice |
+| 6 | Findings | `_findings.md` · F-007 + I-012 | 2026-05-XX | Driven re-work |
+
+---
+
+## 🤖 AI Processing (ถ้ามี)
+
+ถ้า deliverable มี AI involvement — ระบุ:
+
+- **Model:** `<claude-opus-4-7>`
+- **Prompt template:** `_shared/prompts/NN-name.md` (version)
+- **Input passed to AI:** (list raw inputs — TOR section text, etc.)
+- **Output transformed:** (list manual edit / structural change after AI output)
+- **Schema validated:** `_shared/prompts/schemas/NN-name.schema.json` → result: ✅ pass / ❌ failed
+- **Eval fixture compared:** `_shared/eval/NN-name/fixture-NN/expected.yaml` → match level
+
+---
+
+## ✏️ Manual edit log (chronological)
+
+| Date | Editor | Section | Change | Reason |
+|---|---|---|---|---|
+| 2026-05-XX | PM | All | AI draft generated | Initial |
+| 2026-05-XX | PM | Acceptance criteria | Re-worded 3 items | TOR S04.2 alignment |
+| 2026-05-XX | Architect | Risk | Add R-005 | Walkthrough finding |
+| 2026-05-XX | PM | Cost section | Re-quantify | Sponsor pushback |
+
+---
+
+## ⚠️ Caveats / Known Limitations
+
+- Limitations of source data (ถ้า incomplete TOR / outdated MOM)
+- Assumptions made (ถ้ามี — link ADR ถ้า formally decided)
+- Confidence level: [high · medium · low] · per section
+
+---
+
+## 🔗 Cross-References
+
+- **Companion deliverable:** `<path>`
+- **Related provenance:** other `.provenance.md` files (chain หรือ supersede)
+- **Findings derived:** F-### · L-### · I-### (จาก `_findings.md`)
+- **Decisions invoked:** ADR-NNNN (จาก `_decisions/`)
+- **Schema:** `_shared/prompts/schemas/NN-name.schema.json` (ถ้า AI-validated)
+
+---
+
+## 📜 Version
+
+- **v1.0** — initial provenance record
+- **v1.1** — manual edit batch · YYYY-MM-DD
+- ...
+
+> เก็บ provenance file คู่กับ deliverable ตลอด life ของ engagement · ห้ามลบหลังส่งมอบ — เป็น audit trail

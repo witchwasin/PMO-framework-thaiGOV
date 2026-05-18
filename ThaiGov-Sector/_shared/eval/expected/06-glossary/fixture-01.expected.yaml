@@ -1,0 +1,44 @@
+- id: GL-001
+  term_thai: "DOPA"
+  term_en: "Department of Provincial Administration"
+  abbreviation: "DOPA"
+  category: agency
+  definition: "Thai national agency responsible for civil registration and identity (กรมการปกครอง)"
+  source_doc: D001
+  source_section: S02
+  frequency: 3
+  related_terms: ["ThaID", "OAuth2"]
+  external_ref: "https://www.dopa.go.th"
+  confidence: 95
+- id: GL-002
+  term_thai: "ThaID"
+  term_en: "Thailand Digital ID"
+  abbreviation: "ThaID"
+  category: technology
+  definition: "Digital ID platform operated by DOPA, used for citizen authentication"
+  source_doc: D001
+  source_section: S02
+  frequency: 2
+  related_terms: ["DOPA", "OAuth2", "NDID"]
+  confidence: 92
+- id: GL-003
+  term_thai: "ETDA"
+  term_en: "Electronic Transactions Development Agency"
+  abbreviation: "ETDA"
+  category: agency
+  definition: "Thai agency setting standards for electronic transactions"
+  source_doc: D001
+  source_section: S02
+  frequency: 1
+  external_ref: "https://www.etda.or.th"
+  confidence: 90
+- id: GL-004
+  term_thai: "สกมช."
+  term_en: "National Cyber Security Agency"
+  abbreviation: "สกมช."
+  category: agency
+  definition: "Thai national cyber security agency — clears systems before Go-Live in gov projects"
+  source_doc: D001
+  source_section: S02
+  frequency: 1
+  confidence: 88

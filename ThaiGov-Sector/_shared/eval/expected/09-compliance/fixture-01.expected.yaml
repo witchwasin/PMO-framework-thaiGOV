@@ -1,0 +1,47 @@
+engagement: "SYNTHETIC-001"
+scan_date: "2026-05-17"
+framework_version: "v0.5.0"
+scope_summary: "Document management system handling citizen PII, procured via e-GP, funded via กองทุน"
+items:
+  - id: CMP-001
+    regulation: PDPA-2562
+    regulation_clause: "PDPA §24 + §27"
+    applicability: mandatory
+    applicability_reason: "System stores citizen ID + name + address — sensitive personal data"
+    requirement_summary: "Lawful basis for processing + data subject consent + breach notification within 72 hr"
+    current_state: "Not yet assessed — design phase"
+    gap: "Need explicit consent flow + audit log of consent changes"
+    status: pending-evidence
+    severity: blocker
+    remediation_action: "Design consent module in Phase 2 FSD"
+    remediation_owner: "Architect"
+    phase_affected: [phase-2, phase-3, phase-4]
+  - id: CMP-002
+    regulation: e-GP
+    regulation_clause: "e-GP bid submission procedure"
+    applicability: mandatory
+    applicability_reason: "Project procured via e-GP system"
+    requirement_summary: "All bid submission + clarification queue must follow e-GP rules. Answers are binding."
+    current_state: "Following e-GP submission window"
+    status: compliant
+    severity: informational
+    phase_affected: [phase-1]
+  - id: CMP-003
+    regulation: "ระเบียบ-กองทุน"
+    regulation_clause: "Fund-specific reporting requirements"
+    applicability: mandatory
+    applicability_reason: "Project funded by กองทุน — fund regulations apply on top of standard"
+    requirement_summary: "Quarterly progress report to fund committee + financial audit"
+    current_state: "Not yet planned"
+    gap: "Report cadence and template not yet defined"
+    status: pending-evidence
+    severity: major
+    remediation_action: "Add fund-specific reporting to Phase 5.2 Lessons KB section"
+    remediation_owner: "PM"
+    phase_affected: [phase-5]
+summary:
+  total_items: 3
+  compliant_count: 1
+  non_compliant_count: 0
+  blocker_count: 1
+  overall_status: yellow

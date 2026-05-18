@@ -1,0 +1,13 @@
+{
+  "prompt_id": "07-stakeholder-extraction",
+  "fixture_id": "fixture-01",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data (no real engagement) — safe for any provider per feedback_test-data-strict-privacy memory"
+  },
+  "description": "Synthetic stakeholder map with funding + operational tier",
+  "input": {
+    "source_doc": "D001",
+    "excerpt": "โครงการได้รับงบประมาณจากกองทุนพัฒนาดิจิทัล โดยมีคณะกรรมการตรวจรับจากหน่วยงานหลัก และผู้รับเหมาเป็นบริษัทเอกชน"
+  }
+}

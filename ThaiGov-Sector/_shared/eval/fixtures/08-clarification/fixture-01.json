@@ -1,0 +1,22 @@
+{
+  "prompt_id": "08-clarification-drafting",
+  "fixture_id": "fixture-01",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data (no real engagement) — safe for any provider per feedback_test-data-strict-privacy memory"
+  },
+  "description": "Synthetic clarification drafting from ambiguity records",
+  "input": {
+    "ambiguities": [
+      {
+        "id": "AMB-002",
+        "source_doc": "D001",
+        "ambiguous_text": "1000 คน (TOR ข้อ 2.3) และ 2000 คน (TOR ข้อ 5.1)",
+        "category": "contradiction",
+        "severity": "blocker",
+        "suggested_clarification": "Which user count is correct?"
+      }
+    ],
+    "submission_date": "2026-05-20"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "prompt_id": "01-classify-documents",
+  "fixture_id": "fixture-02",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — edge case: single unknown-type document",
+    "tier": "edge"
+  },
+  "description": "Edge: 1 document, no clear type from excerpt (boundary case for classifier)",
+  "input": {
+    "documents": [
+      {
+        "filename": "Synthetic_Annex_unlabeled_2026.pdf",
+        "size_mb": 1.2,
+        "first_2_pages_excerpt": "เอกสารแนบ ฉบับลงวันที่ ... รายการประกอบที่เกี่ยวข้อง ... กรุณาดูประกอบกับเอกสารหลัก"
+      }
+    ]
+  }
+}

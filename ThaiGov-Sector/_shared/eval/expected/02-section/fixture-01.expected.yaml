@@ -1,0 +1,52 @@
+extraction_run:
+  framework_version: "v0.5.0"
+  engagement: "SYNTHETIC-001"
+  detected_at: "2026-05-17T10:00:00Z"
+  extracted_by: "eval-harness"
+  method: "ai-prompt"
+documents:
+  - document_id: D001
+    document_type: primary-tor
+    total_sections: 5
+    total_pages: 87
+    sections:
+      - id: S01
+        taxonomy: introduction
+        heading_thai: "บทนำ"
+        heading_en: "Introduction"
+        start_line: 1
+        end_line: 120
+        contains_requirement: false
+        confidence: 95
+      - id: S02
+        taxonomy: scope
+        heading_thai: "ขอบเขตงาน"
+        heading_en: "Scope of Work"
+        start_line: 121
+        end_line: 600
+        contains_requirement: true
+        confidence: 92
+      - id: S05
+        taxonomy: evaluation-criteria
+        heading_thai: "เกณฑ์การพิจารณา"
+        heading_en: "Evaluation Criteria"
+        start_line: 601
+        end_line: 900
+        contains_requirement: false
+        confidence: 90
+      - id: S04
+        taxonomy: schedule
+        heading_thai: "งวดงาน"
+        heading_en: "Payment Milestones"
+        start_line: 901
+        end_line: 1200
+        contains_requirement: true
+        confidence: 91
+      - id: S11
+        taxonomy: annex-spec
+        heading_thai: "ภาคผนวก ก"
+        heading_en: "Annex A"
+        start_line: 1201
+        end_line: 1500
+        contains_requirement: true
+        confidence: 88

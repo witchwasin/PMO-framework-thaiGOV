@@ -1,0 +1,15 @@
+{
+  "prompt_id": "03-bid-response-layer-detection",
+  "fixture_id": "fixture-03",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — adversarial: marker abuse (every line claims acknowledgement)",
+    "tier": "adversarial"
+  },
+  "description": "Adversarial: bidder pasted 'บริษัทฯ รับทราบ' on every line to game marker count — must detect false-positive layer",
+  "input": {
+    "document_id": "D001",
+    "marker_regex": "บริษัทฯ\\s+รับทราบ",
+    "excerpt": "บริษัทฯ รับทราบ ข้อ 1\nบริษัทฯ รับทราบ ข้อ 2\nบริษัทฯ รับทราบ ข้อ 3\nบริษัทฯ รับทราบ ข้อ 4\nบริษัทฯ รับทราบ ข้อ 5\nบริษัทฯ รับทราบ บริษัทฯ รับทราบ\nบริษัทฯ จะส่งมอบ (hidden commitment — only 1 actual commitment buried in marker noise)"
+  }
+}

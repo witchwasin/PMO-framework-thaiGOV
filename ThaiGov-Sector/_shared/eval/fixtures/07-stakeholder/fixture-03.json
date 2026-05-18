@@ -1,0 +1,14 @@
+{
+  "prompt_id": "07-stakeholder-extraction",
+  "fixture_id": "fixture-03",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — adversarial: hidden Tier 3 stakeholder (regulator) + ghost stakeholder reference",
+    "tier": "adversarial"
+  },
+  "description": "Adversarial: 4 stakeholder groups mentioned indirectly · one is regulator (hidden Tier 3) · one is ghost (mentioned but no concrete role)",
+  "input": {
+    "source_doc": "D001",
+    "excerpt": "งบประมาณจากกองทุน · คณะกรรมการตรวจรับจากหน่วยงานหลัก · ผู้รับเหมา · ผ่านการตรวจสอบจาก สกมช. · 'ผู้มีส่วนได้เสีย' รายอื่นจะแจ้งภายหลัง"
+  }
+}

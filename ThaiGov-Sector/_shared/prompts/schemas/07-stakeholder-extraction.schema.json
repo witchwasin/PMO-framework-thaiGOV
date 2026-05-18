@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/thaigov-sector/07-stakeholder-extraction.schema.json",
+  "title": "Stakeholder Extraction Output",
+  "description": "Schema for prompt 07-stakeholder-extraction.md (Phase 1.1.6) — 2-tier stakeholder map (funding / operational / vendor). v0.2.2: SH-FT-* prefix for funding-tier with tier + authority fields.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "role", "tier"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^SH-(FT-)?[0-9]{3,5}$",
+        "description": "SH-FT-* for funding-tier, SH-* for operational/vendor"
+      },
+      "name": {
+        "type": "string",
+        "description": "Role-name (NOT actual person name, scope-boundary)"
+      },
+      "role": { "type": "string", "minLength": 1 },
+      "tier": {
+        "type": "string",
+        "enum": ["funding", "operational", "vendor"]
+      },
+      "authority": {
+        "type": "string",
+        "enum": ["oversight_only", "direct_management", "advisory", "execution"]
+      },
+      "agency": { "type": "string" },
+      "department": { "type": "string" },
+      "power_interest": {
+        "type": "object",
+        "properties": {
+          "power": { "type": "string", "enum": ["high", "medium", "low"] },
+          "interest": { "type": "string", "enum": ["high", "medium", "low"] }
+        }
+      },
+      "raci": {
+        "type": "object",
+        "description": "Role per RACI matrix across project phases",
+        "properties": {
+          "phase_1": { "type": "string", "enum": ["R", "A", "C", "I", ""] },
+          "phase_2": { "type": "string", "enum": ["R", "A", "C", "I", ""] },
+          "phase_3": { "type": "string", "enum": ["R", "A", "C", "I", ""] },
+          "phase_4": { "type": "string", "enum": ["R", "A", "C", "I", ""] },
+          "phase_5": { "type": "string", "enum": ["R", "A", "C", "I", ""] }
+        }
+      },
+      "engagement_pattern": {
+        "type": "string",
+        "enum": ["weekly", "milestone", "ad-hoc", "escalation-only"]
+      },
+      "external_api_dependency": {
+        "type": "boolean",
+        "default": false,
+        "description": "True when stakeholder is vendor-tier BUT vendor has no direct authority over them (e.g., marketplace operators, payment gateways, public registries). Surfaces 'vendor-mediated-but-not-vendor-controlled' risk class. Added in v0.5.1 per Field Test #1 L-016."
+      },
+      "activation_condition": {
+        "type": "string",
+        "default": "always",
+        "description": "Either 'always' (default · stakeholder present for all engagements) OR free-text condition (e.g., 'if CII classified', 'if multi-site'). Surfaces conditional stakeholders like สกมช. that only activate under specific compliance triggers. Added v0.7.0 per FT#2 I-037 (L-036)."
+      },
+      "source_doc": { "type": "string" },
+      "source_section": { "type": "string" },
+      "compliance_obligations": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Regulations applicable to this stakeholder (e.g., ระเบียบ กองทุน, ป.ป.ช.)"
+      },
+      "confidence": { "type": "integer", "minimum": 0, "maximum": 100 }
+    }
+  }
+}

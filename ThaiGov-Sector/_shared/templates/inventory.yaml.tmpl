@@ -1,0 +1,72 @@
+# TEMPLATE: inventory.yaml
+# VERSION: v1.0 (2026-05-16)
+# USED IN: Phase 1.1.1 RAW Intake
+# SCHEMA SOURCE: 1.1.1-RAW-Intake.md (v0.2.2)
+# ---
+# Replace <PLACEHOLDER> values · keep field names
+
+engagement: <ENGAGEMENT-CODE>           # e.g., "2026-XYZ-Gov-Project"
+engagement_full_name: "<full Thai name>"
+agency: "<หน่วยงาน>"
+agency_en: "<Agency EN name>"
+contract_no: "<TOR-or-contract-number>"
+ministry_fund: "<กองทุน / กระทรวง / สำนัก>" # if applicable
+
+# === Mode declaration (v0.2.2) — see Phase 1 README matrix ===
+intake_mode: live                       # live | historical | retrospective
+execution_mode: bid                     # bid | audit | learning
+mode_rationale: "<1-2 sentence why>"
+phase_2_5_strategy: full                # full | truncated | skip
+
+intake_date: <YYYY-MM-DD>
+intake_by: <PM-name>
+total_documents: <N>
+total_pages: <N>
+total_bytes: <N>
+
+documents:
+  - id: D001
+    filename_original: "<as-received-filename>"
+    filename_canonical: "<logical-name>"
+    type: primary-tor                   # primary-tor | bid-response-document | annex-spec | annex-criteria | annex-penalty | annex-form | annex-inline | reference | qa-clarification | mid-price | signed-contract | acceptance-plan | progress-report
+    subtype: ""                         # for signed-contract: grant-agreement | service-contract
+    pages: <N>
+    bytes: <N>
+    sha256: "<hash>"
+    received_from: "<source>"
+    received_at: <ISO-8601>
+    text_layer: present                 # present | absent
+    ocr_status: not-needed              # not-needed | pending | done | failed
+    ocr_command: ""                     # populated if OCR'd
+    contains: []                        # scope / deliverable / schedule / evaluation / penalty / ...
+    sections_detected: []
+    embedded_annexes: []                # if annex-inline present:
+      # - id: AnnexA
+      #   heading_thai: "ภาคผนวก ก"
+      #   start_line: 132
+    cross_refs: []
+    confidence: <0-100>
+    notes: ""
+
+# Repeat for D002, D003, ...
+
+missing_documents:                      # docs referenced in primary-tor but not received
+  - referenced_in: ""
+    expected: ""
+    status: ""
+    action: ""
+
+cross_reference_check:
+  primary_to_annex_internal: ""
+  primary_to_annex_external: ""
+  primary_to_contract: ""
+  primary_to_acceptance_plan: ""
+
+# === Deliverable source-of-truth (populated by 1.1.2.5, v0.2.2) ===
+deliverable_source_of_truth:
+  schedule: ""                          # which document is authoritative for schedule
+  payment: ""                           # which doc for payment terms
+  scope: ""                             # which doc for scope
+  declared_at: <YYYY-MM-DD>
+  declared_by: <PM-name>
+  rationale: ""

@@ -1,0 +1,142 @@
+# ADR-{{NNNN}}: {{Decision title (verb + object · e.g., "Adopt Oracle EE 19c", "Use Data Guard physical standby")}}
+
+> **Template version:** v1.0 (2026-05-18 · ships WWS v1.4.0)
+> **How to use:** Copy → fill in each section · NNNN = zero-padded 4-digit sequence (0001, 0002, ...) · keep title imperative + short
+
+**Status:** Proposed | Accepted | Superseded by ADR-XXXX | Deprecated
+**Date:** YYYY-MM-DD
+**Decider:** SA + Tech Lead (+ PM facilitator) | SA solo (low-risk) | Joint review (high-risk)
+**Engagement phase:** Phase 2.2.8.5 (typical · System Design phase)
+
+---
+
+## Context
+
+<2-4 paragraphs · describe the situation forcing decision:
+- What problem are we solving?
+- What forces / constraints are in play?
+- What's the stake? (cost · risk · compliance · technical debt)
+- Reference TOR section · tech-assumption · NFR if applicable>
+
+Example:
+"TOR section 4.2.3 mandates Oracle Database Enterprise Edition 19c+
+(per `tech-assumptions.yaml` hard_constraint `stack_mandate`). We need
+to decide HA pattern for the production database. The SLA commits 99.5%
+uptime measured monthly (NFR-007). Options range from RAC (active-active)
+to Data Guard (active-passive) to no HA. Cost differential between
+options is significant (Oracle RAC license = 3× base EE). Decision must
+be made before Phase 3 procurement to avoid budget overrun."
+
+---
+
+## Decision
+
+<Single statement · imperative · what was decided · 1-3 sentences>
+
+Example:
+"Adopt Oracle Data Guard physical standby in active-passive configuration.
+Primary in agency Bangkok DC · standby in agency Saraburi DC. Failover
+requires manual approval to satisfy change control (DBA + ops manager
+sign-off · target 1-min RTO impact)."
+
+---
+
+## Alternatives Considered
+
+<List 2-4 genuinely considered options · with real tradeoffs · not strawmen>
+
+### Option A: <name>
+
+**Description:** <what this option is>
+
+**Pros:**
+- <real benefit 1>
+- <real benefit 2>
+
+**Cons:**
+- <real cost 1>
+- <real cost 2>
+
+**Rejected because:** <specific reason · e.g., cost · complexity · TOR mismatch>
+
+### Option B: <name>
+
+**Description:** <what this option is>
+
+**Pros:**
+- ...
+
+**Cons:**
+- ...
+
+**Rejected because:** ...
+
+### Option C (Selected): <name>
+
+**Description:** <what this option is · matches Decision above>
+
+**Pros:**
+- <why this won>
+
+**Cons:**
+- <costs accepted · tech debt incurred>
+
+---
+
+## Consequences
+
+### Positive
+- <what becomes easier / what risk decreases>
+- ...
+
+### Negative
+- <what becomes harder / what tech debt is accepted>
+- <what we'll need to revisit in N months>
+
+### Neutral
+- <implications without value judgment>
+
+### Mitigation for accepted negatives
+- <if negative is significant · how do we mitigate>
+- Example: "Failover requires manual approval = 1-min downtime impact. Mitigate via runbook + monthly failover drill (per `phase-5-exit.md` checklist)."
+
+---
+
+## Compliance / Constraints Check
+
+| Constraint | How this decision honors it |
+|---|---|
+| **TOR hard constraint:** <reference> | <traceability> |
+| **PDPA implication** | <if applicable · how PII handled> |
+| **ITA / สตง. audit trail** | <how this decision is auditable> |
+| **Vendor commitment** | <reference to SOW item if applicable> |
+
+---
+
+## References
+
+- TOR section(s): <ref>
+- `1.1.5.5 tech-assumptions.yaml`: <constraint id>
+- RTM REQ(s) affected: <list>
+- NFR(s) affected: <list>
+- Related ADRs: <list e.g., ADR-0001 dependency · ADR-0007 conflict resolved>
+- External standards: <ISO · NIST · Thai gov regulation · etc.>
+
+---
+
+## Notes (optional)
+
+<Free-form section for:
+- Discussion that didn't fit above
+- Pointers to design review meeting MOM
+- Open questions deferred to later ADR
+- Implementation hints for dev team>
+
+---
+
+## Revision History
+
+| Version | Date | Change | By |
+|---|---|---|---|
+| 0.1 | YYYY-MM-DD | Initial draft | SA name |
+| 1.0 | YYYY-MM-DD | Accepted after joint review | SA + TL |

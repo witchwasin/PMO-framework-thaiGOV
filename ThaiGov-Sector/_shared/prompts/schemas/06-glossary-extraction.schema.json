@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/thaigov-sector/06-glossary-extraction.schema.json",
+  "title": "Glossary Extraction Output",
+  "description": "Schema for prompt 06-glossary-extraction.md (Phase 1.1.5) — Thai-EN term mapping for engagement glossary",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "term_thai", "category"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^GL-[0-9]{3,5}$"
+      },
+      "term_thai": { "type": "string", "minLength": 1 },
+      "term_en": { "type": "string" },
+      "abbreviation": { "type": "string" },
+      "category": {
+        "type": "string",
+        "enum": [
+          "agency",
+          "regulation",
+          "process",
+          "role",
+          "deliverable",
+          "metric",
+          "technology",
+          "compliance",
+          "internal-codename",
+          "other"
+        ]
+      },
+      "definition": { "type": "string", "minLength": 1 },
+      "source_doc": { "type": "string", "pattern": "^D[0-9]{3}$" },
+      "source_section": { "type": "string" },
+      "source_line": { "type": "integer" },
+      "first_occurrence_page": { "type": "integer", "minimum": 1 },
+      "frequency": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Occurrence count across all documents"
+      },
+      "related_terms": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "external_ref": {
+        "type": "string",
+        "description": "Link to authoritative source (DGA, ETDA, พรบ.)"
+      },
+      "confidence": { "type": "integer", "minimum": 0, "maximum": 100 }
+    }
+  }
+}

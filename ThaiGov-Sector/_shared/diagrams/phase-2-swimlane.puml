@@ -1,0 +1,81 @@
+@startuml
+skinparam conditionStyle inside
+skinparam ActivityPadding 10
+skinparam ActivityFontSize 13
+title Phase 2 - Master Planning (Co-Designer persona)
+
+|#FCE4EC|PM (Co-Designer)|
+start
+:Declare persona in kickoff\n(Phase 2 entry);
+:Time-Box-Method -\nset workshop cadence;
+
+|#E8F5E9|Architect|
+:2.1.1 Work Breakdown\nStructure (WBS);
+:2.1.2 Activity Dependency;
+:2.1.3 Duration Estimation;
+:2.1.4 Forward and Backward\nPass calculation;
+:2.1.5 Critical Path\nidentification;
+:2.1.6 CPM 7-activity\nworked example;
+:2.1.7 Payment milestone\n(งวดงาน trigger);
+
+|#FCE4EC|PM (Co-Designer)|
+:Walkthrough-Approval -\nCPM review with sponsor;
+note right
+90-min time-box
+Black-Box framing
+Sign-off in room
+end note
+
+|#FFF3E0|Customer Sponsor|
+:Review CPM and sign-off;
+
+if (CPM approved?) then (Yes)
+|#E8F5E9|Architect|
+:2.2 FSD and SOW Templates\n(co-author with BA);
+:2.2.1 FSD Outline;
+:2.2.2 Section by section\ncontent;
+:2.2.3 Integration spec\n(DOPA ThaID, BoT eKYC);
+:2.2.4 Acceptance criteria\nlinkage to RTM;
+else (No)
+:Loop back to 2.1;
+detach
+endif
+
+|#FCE4EC|PM (Co-Designer)|
+:50-Reports-Method -\nscope trade-off discussion;
+note right
+Data backing before
+scope discussion
+end note
+
+|#D7CCC8|Resource Manager|
+:2.3 Resource Plan\n(role x mandays);
+:2.3.1 Team composition;
+:2.3.2 Skill matrix;
+:2.3.3 Procurement schedule;
+
+|#FCE4EC|PM (Co-Designer)|
+:Phase 2 Exit Checklist\n(per `_shared/checklists`);
+if (All exit criteria met?) then (Yes)
+:Sign-off Phase 2\nPersona shift planned;
+stop
+else (No)
+:Address gap then retry exit;
+detach
+endif
+
+' ==========================================
+' Phase 2 SUMMARY
+' ==========================================
+' Methods active in Phase 2:
+' + Visitor-Pattern - Co-Designer posture (equal-power, collaborative)
+' + Time-Box-Method - workshop cadence (CPM, FSD sessions)
+' + 50-Reports-Method - scope trade-off with data backing
+' + Walkthrough-Approval - CPM and FSD review sign-off
+' Components covered:
+' + 2.1 Master Schedule CPM (7 sub-tasks)
+' + 2.2 FSD and SOW Templates (8 sub-tasks)
+' + 2.3 Resource Plan (3 sub-tasks)
+' Persona transition - Co-Designer -> User Proxy (Phase 4 entry, adoption seq 2->4)
+' ==========================================
+@enduml

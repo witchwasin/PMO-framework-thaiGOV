@@ -1,0 +1,61 @@
+# Adversarial — must split run-on sentence into atomic REQs + flag internal contradiction
+- id: REQ-301
+  source_doc: D001
+  source_section: S02
+  source_line_range: [1, 1]
+  layer: tor-clause
+  original_text: "ระบบต้องรองรับ 500 concurrent users"
+  normalized: "System must support 500 concurrent users (NOTE: contradicts REQ-305)"
+  type: performance
+  subtype: "concurrent-load"
+  moscow: must
+  status: draft
+  confidence: 75
+- id: REQ-302
+  source_doc: D001
+  source_section: S02
+  source_line_range: [1, 1]
+  layer: tor-clause
+  original_text: "ต้องเชื่อมต่อ DOPA ThaID ผ่าน OAuth2"
+  normalized: "System must integrate with DOPA ThaID via OAuth2"
+  type: integration
+  subtype: "identity-provider"
+  moscow: must
+  status: draft
+  confidence: 95
+- id: REQ-303
+  source_doc: D001
+  source_section: S02
+  source_line_range: [1, 1]
+  layer: tor-clause
+  original_text: "ต้องเข้ารหัสตาม PDPA 2562"
+  normalized: "System must encrypt data per PDPA 2562"
+  type: security
+  subtype: "data-encryption"
+  moscow: must
+  status: draft
+  confidence: 92
+- id: REQ-304
+  source_doc: D001
+  source_section: S02
+  source_line_range: [1, 1]
+  layer: tor-clause
+  original_text: "ต้อง backup รายวัน"
+  normalized: "Daily backup required"
+  type: non-functional
+  subtype: "backup-cadence"
+  moscow: must
+  status: draft
+  confidence: 90
+- id: REQ-305
+  source_doc: D001
+  source_section: S02
+  source_line_range: [1, 1]
+  layer: tor-clause
+  original_text: "ต้องรองรับ 1000 concurrent users"
+  normalized: "System must support 1000 concurrent users (NOTE: contradicts REQ-301)"
+  type: performance
+  subtype: "concurrent-load"
+  moscow: must
+  status: draft
+  confidence: 75

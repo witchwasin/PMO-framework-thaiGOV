@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wws-framework/thaigov-sector/01-classify-documents.schema.json",
+  "title": "Document Classification Output",
+  "description": "Schema for prompt 01-classify-documents.md output — maps to inventory.yaml documents[] entry (Phase 1.1.1)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "filename_original", "type", "confidence", "text_layer"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^D[0-9]{3}$",
+        "description": "Document ID in format D001-D999"
+      },
+      "filename_original": { "type": "string", "minLength": 1 },
+      "filename_canonical": { "type": "string" },
+      "type": {
+        "type": "string",
+        "enum": [
+          "primary-tor",
+          "bid-response-document",
+          "annex-spec",
+          "annex-criteria",
+          "annex-penalty",
+          "annex-form",
+          "annex-inline",
+          "reference",
+          "qa-clarification",
+          "mid-price",
+          "signed-contract",
+          "acceptance-plan",
+          "progress-report"
+        ]
+      },
+      "subtype": {
+        "type": "string",
+        "enum": ["", "grant-agreement", "service-contract"],
+        "description": "Only populated when type=signed-contract"
+      },
+      "pages": { "type": "integer", "minimum": 1 },
+      "bytes": { "type": "integer", "minimum": 0 },
+      "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+      "text_layer": {
+        "type": "string",
+        "enum": ["present", "absent"]
+      },
+      "ocr_status": {
+        "type": "string",
+        "enum": ["not-needed", "pending", "done", "failed"]
+      },
+      "sections_detected": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "cross_refs": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "embedded_annexes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "heading_thai"],
+          "properties": {
+            "id": { "type": "string" },
+            "heading_thai": { "type": "string" },
+            "start_line": { "type": "integer" }
+          }
+        }
+      },
+      "layers_expected": {
+        "type": "array",
+        "description": "For bid-response-document — expected layers in 1.1.2 Step 2.5",
+        "items": {
+          "type": "string",
+          "enum": ["tor-clause", "bidder-acknowledgement", "bidder-response"]
+        }
+      },
+      "confidence": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "notes": { "type": "string" }
+    },
+    "additionalProperties": true
+  }
+}

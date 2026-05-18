@@ -1,0 +1,48 @@
+- id: REQ-001
+  source_doc: D001
+  source_section: S02
+  source_line_range: [121, 122]
+  layer: tor-clause
+  original_text: "ระบบต้องรองรับผู้ใช้พร้อมกัน 1000 คน"
+  normalized: "System must support 1000 concurrent users"
+  type: performance
+  subtype: "concurrent-load"
+  moscow: must
+  status: draft
+  confidence: 95
+- id: REQ-002
+  source_doc: D001
+  source_section: S02
+  source_line_range: [123, 124]
+  layer: tor-clause
+  original_text: "ระบบต้องเชื่อมต่อกับ DOPA ThaID ผ่าน OAuth2"
+  normalized: "System must integrate with DOPA ThaID via OAuth2"
+  type: integration
+  subtype: "identity-provider"
+  moscow: must
+  status: draft
+  confidence: 95
+- id: REQ-003
+  source_doc: D001
+  source_section: S02
+  source_line_range: [125, 126]
+  layer: tor-clause
+  original_text: "ระบบต้องเข้ารหัสข้อมูลตาม PDPA 2562"
+  normalized: "System must encrypt data per PDPA 2562 requirements"
+  type: security
+  subtype: "data-encryption"
+  moscow: must
+  status: draft
+  confidence: 92
+- id: REQ-004
+  source_doc: D001
+  source_section: S02
+  source_line_range: [127, 128]
+  layer: tor-clause
+  original_text: "ผู้ใช้ต้องเข้าสู่ระบบด้วย 2FA"
+  normalized: "User login must use 2FA"
+  type: security
+  subtype: "authentication"
+  moscow: must
+  status: draft
+  confidence: 95

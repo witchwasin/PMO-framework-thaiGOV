@@ -1,0 +1,45 @@
+# TEMPLATE: RTM.yaml (Requirement Traceability Matrix)
+# VERSION: v1.0 (2026-05-16)
+# USED IN: Phase 1.2 RTM (1.2.1-1.2.8)
+# Each requirement: ID + source + normalized text + deliverable + test + owner + MoSCoW + status
+
+rtm_version: v1.0
+engagement: <ENGAGEMENT-CODE>
+generated: <ISO-8601>
+source_of_truth_ref: "<see inventory.yaml deliverable_source_of_truth>"
+
+requirements:
+  - id: REQ-001                         # REQ-### format
+    source_doc: D001
+    source_section: S03                 # taxonomy code from sections.yaml
+    source_line_range: [145, 158]
+    layer: tor-clause                   # tor-clause | bidder-acknowledgement | bidder-response (v0.2.2)
+    original_text: ""                   # verbatim Thai
+    normalized: ""                      # English summary, 1 sentence, testable
+    type: functional                    # functional | non-functional | constraint | data | integration | security | performance
+    subtype: ""                         # e.g., "auth", "audit-log", "load"
+
+    # === Deliverable mapping (1.2.3) ===
+    deliverable_id: ""                  # งวด-N / artifact-id
+
+    # === Test mapping (1.2.4) ===
+    test_id: ""                         # TC-### from test plan
+    acceptance_criteria: ""
+
+    # === Owner (1.2.5) ===
+    owner_internal: ""                  # PM / Tech Lead / QA Lead
+    owner_external: ""                  # Customer-side counterpart
+
+    # === MoSCoW (1.2.6) ===
+    moscow: must-have                   # must-have | should-have | could-have | wont-have
+
+    # === Conflict log (1.2.7) ===
+    conflicts_with: []                  # other REQ-IDs that contradict
+    conflict_resolution: ""
+
+    # === Status (1.2.8 baseline) ===
+    baseline_status: pending            # pending | baselined | revised | retired
+    baselined_at: ""
+    baselined_by: ""
+
+    notes: ""

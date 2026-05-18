@@ -1,0 +1,64 @@
+# TEMPLATE: deliverable-diff.yaml
+# VERSION: v1.0 (2026-05-16)
+# USED IN: Phase 1.1.2.5 Cross-Document Deliverable Reconciliation
+# SCHEMA SOURCE: 1.1.2.5-Deliverable-Reconciliation.md (v0.2.2 — NEW)
+
+generated: <ISO-8601>
+documents_compared: [D001, D004]        # at minimum: TOR + (Acceptance Plan OR Signed Contract)
+
+# === Per-document deliverable structures ===
+tor_deliverable_structure:
+  source_doc: D001
+  source_section: "S05 (§9 การส่งมอบงาน)"
+  total_phases: <N>
+  total_value_pct: 100
+  phases:
+    - phase: 1
+      payment_pct: 30
+      due_days_after_signing: 30
+      deliverables: []
+
+acceptance_plan_structure:
+  source_doc: D004
+  document_version: "draft v7"
+  total_phases: <N>
+  phases:
+    - phase: 1
+      milestones:
+        document_submit: <YYYY-MM-DD>
+        official_handover: <YYYY-MM-DD>
+        acceptance_meeting: <YYYY-MM-DD>
+      deliverables: []
+
+contract_structure:                     # if signed-contract present
+  source_doc: D003
+  contract_no: ""
+  payment_terms_summary: ""
+
+# === Structural diff ===
+structural_diffs:
+  - dimension: total_phases             # total_phases | payment_pct | timing | deliverable_items
+    tor: <value>
+    acceptance_plan: <value>
+    contract: <value>
+    severity: minor                     # blocker | major | minor | informational
+    hypothesis: ""
+
+deliverable_mapping:
+  - tor_phase: 1
+    acceptance_plan_phase: 1
+    match: exact                        # exact | partial | merged | missing
+    deliverables_match: true
+    note: ""
+
+# === Source-of-truth declaration ===
+source_of_truth:
+  schedule: ""                          # which doc-id is authoritative
+  payment: ""
+  scope: ""
+  declared_at: <YYYY-MM-DD>
+  declared_by: <PM-name>
+  rationale: ""
+
+# === Blockers (escalate if any) ===
+blockers: []                            # if non-empty → pause 1.2, queue clarification

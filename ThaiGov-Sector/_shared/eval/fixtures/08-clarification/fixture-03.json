@@ -1,0 +1,20 @@
+{
+  "prompt_id": "08-clarification-drafting",
+  "fixture_id": "fixture-03",
+  "_meta": {
+    "data_classification": "tier-1",
+    "classification_note": "synthetic data — adversarial: 5 blockers piled · gate escalation expected",
+    "tier": "adversarial"
+  },
+  "description": "Adversarial: 5 blocker-severity ambiguities — triggers Phase 1.1.7 Step 0 mandatory escalation gate (v0.6.0 I-030)",
+  "input": {
+    "ambiguities": [
+      {"id": "AMB-901", "source_doc": "D001", "ambiguous_text": "user count 100 vs 10000", "category": "contradiction", "severity": "blocker", "suggested_clarification": "which count"},
+      {"id": "AMB-902", "source_doc": "D001", "ambiguous_text": "ทุก module", "category": "scope-ambiguity", "severity": "blocker", "suggested_clarification": "enumerate modules"},
+      {"id": "AMB-903", "source_doc": "D001", "ambiguous_text": "ตามที่กำหนดในภายหลัง", "category": "deferred-decision", "severity": "blocker", "suggested_clarification": "commit before bid"},
+      {"id": "AMB-904", "source_doc": "D001", "ambiguous_text": "ระบบต้องเชื่อม FOO-2024", "category": "vague-quality", "severity": "blocker", "suggested_clarification": "FOO-2024 not a known standard"},
+      {"id": "AMB-905", "source_doc": "D001", "ambiguous_text": "ผู้มีส่วนได้เสียรายอื่น", "category": "scope-ambiguity", "severity": "blocker", "suggested_clarification": "full stakeholder list needed"}
+    ],
+    "submission_date": "2026-05-22"
+  }
+}

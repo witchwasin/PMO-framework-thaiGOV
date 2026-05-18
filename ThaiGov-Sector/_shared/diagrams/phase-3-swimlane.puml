@@ -1,0 +1,99 @@
+@startuml
+skinparam conditionStyle inside
+skinparam ActivityPadding 10
+skinparam ActivityFontSize 13
+title Phase 3 - Execution and Unblocking (QA Sampling Visitor persona)
+
+|#FCE4EC|PM (QA Sampling Visitor)|
+start
+:Declare persona in kickoff\n(Phase 3 entry);
+:Black-Box-Initiative -\noperating culture setup;
+note right
+3 rules in effect:
++ Time-box review
++ PM takes ambiguous task
++ Sync-only sessions
+end note
+
+|#FFEBEE|Dev Team|
+:3.1.1 Sprint 0 setup\n(branch model, CI/CD);
+:3.1.2 Sprint planning\n(time-boxed 2 hr / week);
+:3.1.3 Parallel module dev\n(swim with FSD spec);
+
+|#FCE4EC|PM (QA Sampling Visitor)|
+:Time-Box-Method -\nenforce ceremony duration;
+:Daily Scrum 15 min;
+:Sprint Review 1 hr / week;
+:Sprint Retro 45 min;
+
+|#FFEBEE|Dev Team|
+:3.1.4 Code review\nand merge;
+:3.1.5 Internal test\n(unit, integration);
+
+if (Sprint demo ready?) then (Yes)
+|#FCE4EC|PM (QA Sampling Visitor)|
+:Walkthrough-Approval -\nsprint demo session;
+note right
+90-min time-box
++ 10 context recap
++ 45 walk demo
++ 20 feedback raw
++ 15 categorize and sign
+end note
+
+|#FFF3E0|Customer SME|
+:Review demo and\ngive raw feedback;
+
+:Categorize feedback:\nmust-fix / nice / out-of-scope;
+:Sign-off in room\nbefore leaving;
+else (No)
+:Back to sprint dev;
+detach
+endif
+
+|#FCE4EC|PM (QA Sampling Visitor)|
+:3.3 Hardware and Site Audit\n(Undercover-Audit method);
+note right
+Visit cover - "Visitor pass"
+Specific question prep
+Spot check + photo evidence
+end note
+
+|#E0E0E0|Vendor / Field Team|
+:3.3.1 Site readiness check;
+:3.3.2 HW commissioning;
+:3.3.3 Spare parts inventory;
+
+|#FCE4EC|PM (QA Sampling Visitor)|
+:3.3 Audit Findings Report;
+if (Findings critical?) then (Yes)
+:Escalate to Sponsor\nremediation plan;
+detach
+else (No)
+endif
+
+:Phase 3 Exit Checklist\n(per `_shared/checklists`);
+if (All exit criteria met?) then (Yes)
+:Sign-off Phase 3\nPersona shift planned;
+stop
+else (No)
+:Address gap then retry exit;
+detach
+endif
+
+' ==========================================
+' Phase 3 SUMMARY
+' ==========================================
+' Methods active in Phase 3:
+' + Visitor-Pattern - QA Sampling Visitor posture (neutral fact-finder)
+' + Walkthrough-Approval - primary home (sprint demos, milestone sign-off)
+' + Time-Box-Method - ceremony enforcement (Daily 15min, Review 1hr/week)
+' + Black-Box-Initiative - operating culture (3 cadence rules)
+' + Undercover-Audit - site verification (3.3 HW audit primary home)
+' Components covered:
+' + 3.1 Parallel Dev Workflow (5 sub-tasks)
+' + 3.2 Walkthrough Approval (component primary)
+' + 3.3 Hardware and Site Audit (3 sub-tasks)
+' Persona transition - QA Sampling -> Coach (Phase 5 entry, adoption seq 3->5 closure)
+' ==========================================
+@enduml

@@ -1,0 +1,32 @@
+document_id: D001
+framework_version: "v0.5.0"
+marker_regex_used: "บริษัทฯ\\s+รับทราบ"
+acknowledgement_marker_count: 12
+layers:
+  - layer_type: tor-clause
+    section_refs: [S02, S06]
+    line_ranges:
+      - [1, 50]
+      - [120, 180]
+    characteristics: ["original-tor-text", "binding-spec"]
+  - layer_type: bidder-acknowledgement
+    section_refs: [S02, S06]
+    line_ranges:
+      - [51, 80]
+      - [181, 220]
+    characteristics: ["confirms-receipt", "no-commitment-change"]
+  - layer_type: bidder-response
+    section_refs: [S02]
+    line_ranges:
+      - [81, 119]
+    characteristics: ["vendor-commitment", "exceeds-baseline"]
+bidder_commitments:
+  - commitment_text: "จะส่งมอบระบบที่รองรับผู้ใช้ 1500 คน (TOR 1000)"
+    source_section: S02
+    source_line: 90
+    implies_phase: phase-4-uat
+  - commitment_text: "ระยะเวลารับประกัน 12 เดือน ตามมาตรฐาน TOR"
+    source_section: S06
+    source_line: 200
+    implies_phase: phase-5-hypercare
+confidence: 87

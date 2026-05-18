@@ -1,0 +1,88 @@
+engagement: "SYNTHETIC-003"
+scan_date: "2026-05-17"
+framework_version: "v0.6.3"
+scope_summary: "Citizen-facing portal · full PII (ID+biometric+financial+medical) · Tier 3 · e-GP · กองทุน · ITA · cross-border"
+items:
+  - id: CMP-301
+    regulation: PDPA-2562
+    regulation_clause: "PDPA §27 + §28 + §41 (sensitive personal data + cross-border)"
+    applicability: mandatory
+    applicability_reason: "Biometric + medical = special-category sensitive personal data · cross-border SDK = §41 trigger"
+    requirement_summary: "Explicit opt-in consent · DPIA · cross-border adequacy decision · breach notification 72 hr"
+    current_state: "Cross-border SDK present — adequacy decision NOT documented"
+    gap: "DPIA required · cross-border legal basis missing · vendor DPA missing"
+    status: non-compliant
+    severity: blocker
+    remediation_action: "Halt cross-border SDK integration until DPIA + adequacy + DPA in place. Consider on-prem alternative."
+    remediation_owner: "DPO + Legal"
+    phase_affected: [phase-2, phase-3, phase-4]
+  - id: CMP-302
+    regulation: "ไซเบอร์-2562"
+    regulation_clause: "พ.ร.บ.มั่นคงไซเบอร์ §6 (critical info infrastructure)"
+    applicability: mandatory
+    applicability_reason: "Citizen-facing PII at scale + Tier 3 = likely CII designation"
+    requirement_summary: "สกมช. registration · annual security audit · incident report 24 hr"
+    current_state: "Not yet registered"
+    gap: "สกมช. CII assessment + registration · security operations center capability"
+    status: pending-evidence
+    severity: blocker
+    remediation_action: "Coordinate with สกมช. before Phase 4 PenTest"
+    remediation_owner: "Security Architect"
+    phase_affected: [phase-1, phase-2, phase-4]
+  - id: CMP-303
+    regulation: Cloud-First-Policy
+    regulation_clause: "DGA Cloud First Tier 3 restriction"
+    applicability: mandatory
+    applicability_reason: "DGA classified system as Tier 3 — off-shore data transfer PROHIBITED"
+    requirement_summary: "All data + ML training + storage MUST be in-country"
+    current_state: "ML model training on PII + cross-border SDK = VIOLATIONS"
+    gap: "Architecture redesign · in-country ML platform · in-country biometric vendor"
+    status: non-compliant
+    severity: blocker
+    remediation_action: "Major redesign of architecture in Phase 2 · drop foreign SDK · use local cloud (e.g., NT Cloud / TrueIDC) · local biometric vendor"
+    remediation_owner: "Architect + Legal"
+    phase_affected: [phase-2, phase-3]
+  - id: CMP-304
+    regulation: e-GP
+    regulation_clause: "e-GP procurement procedure"
+    applicability: mandatory
+    applicability_reason: "Procured via e-GP"
+    requirement_summary: "Bid submission window + clarification queue rules"
+    current_state: "Compliant procedurally — but architectural rework (CMP-303) may invalidate original bid scope"
+    status: pending-evidence
+    severity: major
+    remediation_action: "If CMP-303 redesign changes scope → re-bid or formal change request"
+    remediation_owner: "PM"
+    phase_affected: [phase-1]
+  - id: CMP-305
+    regulation: "ระเบียบ-กองทุน"
+    regulation_clause: "Fund-specific reporting + cost ceiling"
+    applicability: mandatory
+    applicability_reason: "Funded by กองทุน"
+    requirement_summary: "Quarterly fund reports + cost-overrun pre-approval"
+    current_state: "Reports not designed yet"
+    gap: "Add report cadence"
+    status: pending-evidence
+    severity: major
+    remediation_action: "Build into Phase 5.2 plan"
+    remediation_owner: "PM"
+    phase_affected: [phase-5]
+  - id: CMP-306
+    regulation: ITA
+    regulation_clause: "ITA transparency criteria"
+    applicability: mandatory
+    applicability_reason: "Gov agency project — ITA assessor inspection likely"
+    requirement_summary: "Public transparency on procurement + budget + outcome"
+    current_state: "Standard ITA-eligible artifacts not yet planned"
+    gap: "Add transparency artifacts to Phase 5 closure"
+    status: pending-evidence
+    severity: major
+    remediation_action: "Standard ITA package in Phase 5.1"
+    remediation_owner: "PM"
+    phase_affected: [phase-5]
+summary:
+  total_items: 6
+  compliant_count: 0
+  non_compliant_count: 2
+  blocker_count: 3
+  overall_status: red
