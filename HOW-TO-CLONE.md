@@ -14,7 +14,7 @@
 
 ```bash
 # 1. Clone framework
-git clone https://github.com/witchwasin/wws-framework-thaiGOV.git my-engagement
+git clone https://github.com/witchwasin/PMO-framework-thaiGOV.git my-engagement
 cd my-engagement
 
 # 2. Reset git history (your engagement starts fresh)
@@ -72,7 +72,7 @@ mkdir "$ENGAGEMENT" && cd "$ENGAGEMENT"
 ### Step 2 — Clone framework
 
 ```bash
-git clone https://github.com/witchwasin/wws-framework-thaiGOV.git .
+git clone https://github.com/witchwasin/PMO-framework-thaiGOV.git .
 
 # Verify
 ls -la
@@ -159,7 +159,7 @@ claude
 Each Thai gov engagement gets its own git repo cloned from this framework:
 
 ```
-~/projects/2026-DITP-OMS/         (clone of wws-framework-thaiGOV)
+~/projects/2026-DITP-OMS/         (clone of PMO-framework-thaiGOV)
 ~/projects/2026-MOPH-EHR/         (another clone)
 ~/projects/2027-MOI-License/      (yet another)
 ```
@@ -173,7 +173,7 @@ If you run a consultancy with 2+ engagements simultaneously, keep one parent rep
 
 ```
 ~/projects/wws-engagements/
-├── ThaiGov-Sector/      (symlink or submodule of wws-framework-thaiGOV)
+├── ThaiGov-Sector/      (symlink or submodule of PMO-framework-thaiGOV)
 ├── 2026-DITP-OMS/
 │   └── _engagement/
 ├── 2026-MOPH-EHR/
@@ -185,15 +185,15 @@ If you run a consultancy with 2+ engagements simultaneously, keep one parent rep
 ```bash
 # Symlink approach
 mkdir wws-engagements && cd wws-engagements
-git clone https://github.com/witchwasin/wws-framework-thaiGOV.git
-ln -s wws-framework-thaiGOV/ThaiGov-Sector framework
+git clone https://github.com/witchwasin/PMO-framework-thaiGOV.git
+ln -s PMO-framework-thaiGOV/ThaiGov-Sector framework
 mkdir -p 2026-DITP-OMS/_engagement/{_input,_output,_findings}
 ```
 
 ```bash
 # Submodule approach (better for sync)
 git init wws-engagements && cd wws-engagements
-git submodule add https://github.com/witchwasin/wws-framework-thaiGOV.git framework
+git submodule add https://github.com/witchwasin/PMO-framework-thaiGOV.git framework
 mkdir -p 2026-DITP-OMS/_engagement
 ```
 
@@ -208,7 +208,7 @@ When the framework releases a new version:
 cd ~/projects/2026-DITP-OMS
 
 # Add the framework as a remote (one time)
-git remote add upstream https://github.com/witchwasin/wws-framework-thaiGOV.git
+git remote add upstream https://github.com/witchwasin/PMO-framework-thaiGOV.git
 
 # Pull framework updates (review before merge)
 git fetch upstream

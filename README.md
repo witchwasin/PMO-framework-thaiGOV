@@ -27,8 +27,8 @@ WWS Framework — **ThaiGov Edition** is a project management framework specific
 
 ```bash
 # Clone the framework
-git clone https://github.com/witchwasin/wws-framework-thaiGOV.git
-cd wws-framework-thaiGOV
+git clone https://github.com/witchwasin/PMO-framework-thaiGOV.git
+cd PMO-framework-thaiGOV
 
 # Read the entry guide (25-30 min)
 open GUIDEBOOK.md

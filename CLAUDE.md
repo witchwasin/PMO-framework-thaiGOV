@@ -87,7 +87,7 @@ When users interact with this repo, they expect AI agents to:
 ## 🗺 Repository Structure
 
 ```
-wws-framework-thaiGOV/
+PMO-framework-thaiGOV/
 ├── README.md                  Public-facing landing
 ├── CLAUDE.md                  This file
 ├── LICENSE.md                 Dual-license router
