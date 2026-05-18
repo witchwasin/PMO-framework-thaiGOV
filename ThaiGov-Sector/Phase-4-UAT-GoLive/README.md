@@ -76,7 +76,6 @@ OUTPUT: Go-Live sign-off + accepted production system → Phase 5 hypercare entr
 ## 🔗 Related
 
 - Customer success = Phase 4 success — Phase 4 ผิดพลาด = pay big penalty (gov contract)
-- [`../Research/Quality-Risk-Reference.md`](../../Research/Quality-Risk-Reference.md) — risk management for go-live
 
 ## 🚧 Status
 

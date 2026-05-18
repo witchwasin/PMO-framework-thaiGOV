@@ -20,7 +20,6 @@ triggers:
   - "stuck lesson"
 related_skills:
   - wws-tor-decode
-  - wws-compliance-check
   - wws-method-pick
   - wws-findings
 ---
@@ -29,7 +28,7 @@ related_skills:
 
 > **Domain:** Onboarding Course orchestration · ~3-3.5 hr · 7 lessons (0 · 0.5 · 1-5 · Lesson 0 = Setup Gate · Lesson 0.5 = Prelude scene-setting)
 > **Pedagogy:** ltd-ai-101 (artifact-driven · checkpoint-driven · peer voice · progressive scaffolding · storytelling narrative arc)
-> **Course location:** `02-WWSFramework/Onboarding-Course/`
+> **Course location:** `Onboarding-Course/`
 > **Progress tracking:** ถามผู้เรียนทุก session (no file) ตั้งแต่ instructor frame v1.3.0
 
 ---
@@ -51,7 +50,7 @@ related_skills:
 ## 📋 Course Files Map
 
 ```
-02-WWSFramework/Onboarding-Course/
+Onboarding-Course/
 ├── README.md                              ← course entry point
 ├── CLAUDE.md                              ← instructor frame (read first!)
 ├── _assets/course-flow.md                 ← visual flow
@@ -240,3 +239,4 @@ If no match found:
 | 1.0.0 | 2026-05-17 | Initial · ships with WWS v1.2.0 · ltd-ai-101 pedagogy |
 | 1.1.0 | 2026-05-18 | Storytelling restructure · 7-lesson flow (added Lesson 0.5 Prelude) · per-sub-task walkthroughs |
 | 1.2.0 | 2026-05-18 | **Deprecate `.progress.md`** — replace file-based progress tracking with verbal-Q resume pattern at session start · ไม่มี subcommand `status`/`reset` แล้ว · instructor ถามผู้เรียนแทน |
+| 1.3.0 | 2026-05-19 | **Sr PM Patch Pack support** — pair กับ Course README v1.3.0 · 10 fixes across 3 tiers (T1 material gaps · T2 refinements · T3 polish) · mock artifacts in `_assets/mock-artifacts/` · POST-COURSE-MENTOR-PAIRING.md added · time estimates recalibrated 3.5-4 hr standard · ships with WWS v1.4.5+ |

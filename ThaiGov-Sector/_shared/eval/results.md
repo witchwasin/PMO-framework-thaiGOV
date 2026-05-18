@@ -30,12 +30,12 @@ After running `python3 runner.py --smoke` or `--all`:
 on:
   pull_request:
     paths:
-      - '02-WWSFramework/ThaiGov-Sector/_shared/prompts/**'
+      - 'ThaiGov-Sector/_shared/prompts/**'
 jobs:
   eval:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 02-WWSFramework/ThaiGov-Sector/_shared/eval/runner.py --smoke
-      - run: python3 02-WWSFramework/ThaiGov-Sector/_shared/eval/runner.py --all
+      - run: python3 ThaiGov-Sector/_shared/eval/runner.py --smoke
+      - run: python3 ThaiGov-Sector/_shared/eval/runner.py --all
 ```

@@ -32,7 +32,7 @@ related_skills:
 # WWS Method Pick Skill
 
 > **Domain:** Method recommender — situation → method match
-> **Source of Truth:** `02-WWSFramework/ThaiGov-Sector/_methods/`
+> **Source of Truth:** `ThaiGov-Sector/_methods/`
 > **Catalog:** 10 named methods (signature IP ของ WWS Framework · Committee De-risking added v1.1.0 · Tech Lead Interface added v1.3.2 per D-PCC08)
 
 ---
@@ -138,7 +138,7 @@ related_skills:
 
 ## 🔗 Cross-References
 
-- Method files: `02-WWSFramework/ThaiGov-Sector/_methods/`
-- README catalog: `02-WWSFramework/ThaiGov-Sector/_methods/README.md`
+- Method files: `ThaiGov-Sector/_methods/`
+- README catalog: `ThaiGov-Sector/_methods/README.md`
 - Used by: [`wws-tor-decode`](../wws-tor-decode/SKILL.md) · [`wws-phase-exit`](../wws-phase-exit/SKILL.md)
 - Effectiveness log: [`wws-findings`](../wws-findings/SKILL.md)

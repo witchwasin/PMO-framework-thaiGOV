@@ -103,7 +103,7 @@ Ready for Lesson N+1? พิมพ์ "Start Lesson N+1" หรือพัก�
 
 ## See Also
 
-- `02-WWSFramework/Onboarding-Course/README.md` — course entry
-- `02-WWSFramework/Onboarding-Course/CLAUDE.md` — instructor frame (v1.3.0 + verbal-Q resume)
-- `02-WWSFramework/Onboarding-Course/_assets/course-flow.md` — visual flow
+- `Onboarding-Course/README.md` — course entry
+- `Onboarding-Course/CLAUDE.md` — instructor frame (v1.3.0 + verbal-Q resume)
+- `Onboarding-Course/_assets/course-flow.md` — visual flow
 - `/wws onboard` — shortcut alias from main wws router (same skill)

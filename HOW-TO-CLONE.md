@@ -48,7 +48,7 @@ When you clone this repo, you get:
 - ✅ **Phase exit checklists** — mode-aware (live+bid · live+audit · historical+audit · historical+learning)
 - ✅ **Onboarding Course** — interactive 7-lesson course (3-3.5 hr)
 - ✅ **Step-by-step operational manual** ([`ThaiGov-Sector/ThaiGOV_GuidBook-StepByStep.md`](ThaiGov-Sector/ThaiGOV_GuidBook-StepByStep.md))
-- ✅ **Claude Code skills** — `/wws tor`, `/wws compliance-check`, `/wws phase-exit`, etc.
+- ✅ **Claude Code skills** — `/wws tor`, `/wws phase-exit`, `/wws method`, etc.
 - ✅ **License model** — Open Core (Apache 2.0) + Commercial routing
 
 What's NOT in this repo (deliberately):

@@ -52,7 +52,7 @@
     │   │  🛠 Lesson 3 · Methods & Skills        ~25 min       │      │
     │   │                                                      │      │
     │   │  • Match scenario → method (9 methods)               │      │
-    │   │  • Run /wws compliance-check on SLIS TOR             │      │
+    │   │  • Run prompt 05-ambiguity-detection on SLIS TOR     │      │
     │   │  • Identify 37 keyword traps                         │      │
     │   │  • Severity rating (High/Med/Low)                    │      │
     │   │                                                      │      │

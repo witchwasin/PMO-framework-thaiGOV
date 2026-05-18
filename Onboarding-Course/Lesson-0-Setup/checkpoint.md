@@ -17,7 +17,7 @@
 
 ## ✅ 2. Workspace accessible
 
-- `ls ~/Documents/GitHub/witchwasin/02-WWSFramework/Onboarding-Course/` แสดง 6 Lesson folders + README + CLAUDE.md + _assets + _case-study ไหม? → _____ (yes/no)
+- `ls Onboarding-Course/` แสดง 6 Lesson folders + README + CLAUDE.md + _assets + _case-study ไหม? → _____ (yes/no)
 
 → ถ้า no · ยังไม่ clone หรือ path ผิด (ดู ACTION 2)
 

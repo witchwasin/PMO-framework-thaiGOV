@@ -8,7 +8,7 @@
 
 | Folder | Content | Status |
 |---|---|---|
-| [`prompts/`](prompts/) | AI prompt library (9 prompts · curated subset of [R10 ChatGPT Prompt List](../../Research/ChatGPT-Prompt-List.md)) | ✅ v0.3.0 populated |
+| [`prompts/`](prompts/) | AI prompt library (9 prompts · curated for Thai gov context) | ✅ v0.3.0 populated |
 | [`prompts/schemas/`](prompts/schemas/) | JSON Schema (Draft 2020-12) — 1 schema per prompt | ✅ v0.4.1 populated (9 schemas) |
 | [`templates/`](templates/) | Reusable document templates (RAID, Status, MOM, Decision log · 8 templates) | ✅ v0.2.3 populated |
 | [`checklists/`](checklists/) | Phase-exit + sub-task verification (6 checklists) | ✅ v0.3.0 populated |

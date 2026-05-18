@@ -38,8 +38,6 @@ model: opus
 - `_methods/` references match actual file names (8 methods)
 - `_shared/prompts/<NN>-<name>.md` references match
 - `_shared/checklists/phase-N-exit.md` references match
-- Rosetta-Stone references match Research/ files
-- R01-R12 references resolve
 
 ### 3. Schema Drift (AI augmentation layer)
 - ทุก `_shared/prompts/<NN>-*.md` มี matching `schemas/<NN>-*.schema.json`
@@ -74,7 +72,7 @@ model: opus
 
 ### Step 1 — Run health-check script
 ```bash
-bash 02-WWSFramework/scripts/health-check.sh
+bash scripts/health-check.sh
 # → output: health-report-YYYY-MM-DD.md
 ```
 
@@ -130,7 +128,7 @@ bash 02-WWSFramework/scripts/health-check.sh
 - Tier 3: never auto · always ask first
 
 ### Step 7 — Capture in findings + memory
-- Health report → `02-WWSFramework/health-reports/YYYY-MM-DD.md`
+- Health report → `health-reports/YYYY-MM-DD.md`
 - Recurring issues → I-### in nearest engagement `_findings.md`
 - Pattern detected → memory note (generalizable insight)
 
@@ -197,7 +195,7 @@ Health Score = (
 
 ## 🔗 Cross-References
 
-- Script: `02-WWSFramework/scripts/health-check.sh` (auto-runs all categories)
+- Script: `scripts/health-check.sh` (auto-runs all categories)
 - Skills: [`wws-findings`](../skills/wws-findings/SKILL.md) — log F-/L-/I-
 - Coordinator: [`wws-pm-coach`](wws-pm-coach.md) — calls doctor in Diagnostic Mode
 - Privacy memory: `feedback_test-data-strict-privacy.md`

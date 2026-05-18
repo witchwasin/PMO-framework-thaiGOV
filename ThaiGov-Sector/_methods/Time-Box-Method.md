@@ -82,7 +82,6 @@
 
 ## 🔗 Cross-References
 
-- **Theory background:** `../Research/Agile-Reference.md` §7.9 (Scrum Events Time Box reference table)
 - **Pair tactics:**
   - `_methods/Walkthrough-Approval.md` (time box ใน walkthrough = 90 min)
   - `_methods/Black-Box-Initiative.md` (time box + sync-only = anti-bottleneck)
@@ -91,4 +90,4 @@
   - Phase 3 — `3.1-Parallel-Dev-Workflow/` (ceremony cadence)
   - Phase 3 — `3.2-Walkthrough-Approval/` (primary enforcement)
 
-> **Evidence ref:** Practitioner pattern observed across multi-engagement archetypes (B2B manufacturing ERP turnaround 2022-2023) — Time Box used to break async review loops that previously stalled discovery cycles by 2-4 months. Theory backing from `Research/Agile-Reference.md` Scrum digest. Owner workspace `01-Portfolio/Case-Studies/` retains full narrative (private).
+> **Evidence ref:** Practitioner pattern observed across multi-engagement archetypes (B2B manufacturing ERP turnaround 2022-2023) — Time Box used to break async review loops that previously stalled discovery cycles by 2-4 months. Theory backing from Scrum / Agile cadence patterns.

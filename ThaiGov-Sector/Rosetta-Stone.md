@@ -102,9 +102,8 @@ WWS เพิ่มสิ่งเหล่านี้ที่ PMBOK / PRINCE2
 
 ## 🔗 References
 
-- PMBOK 7 mapping basis: `../Research/PMBOK-Overview.md` · `../Research/2026-05-16_GovTech-PMO-Repo-5Phase-Structure-Research.md`
+- PMBOK 7 reference: PMI PMBOK® Guide — Seventh Edition (2021)
 - PRINCE2 reference: AXELOS PRINCE2® 7th Edition (2023)
-- Adoption sequence rationale: `../Research/R04-Thai-Gov-Lifecycle-Mapping.md`
 - WWS Framework methodology: this folder · `_methods/` · `_shared/`
 
 ---

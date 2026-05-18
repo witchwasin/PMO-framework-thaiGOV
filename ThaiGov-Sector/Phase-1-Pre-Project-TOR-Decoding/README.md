@@ -116,8 +116,6 @@ Historical/archive intake **cannot produce valid Phase 2-5 deliverables** — CP
 
 ## 🔗 Related
 
-- [`../Research/2026-05-12_AI-PMO-Gov-Traditional-Research.md`](../../Research/2026-05-12_AI-PMO-Gov-Traditional-Research.md) — AI patterns
-- [`../Research/Thai-Gov-IT-Project-Lifecycle.md`](../../Research/Thai-Gov-IT-Project-Lifecycle.md) — operational view
 
 ## 🚧 Status
 

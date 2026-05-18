@@ -6,7 +6,7 @@
 
 ## 📚 Source
 
-Prompts ที่นี่ adapt มาจาก [R10 ChatGPT Prompt List](../../../Research/ChatGPT-Prompt-List.md) (177 prompts) — เลือกเฉพาะที่ relevant กับ Thai gov context + customize
+Prompts ที่นี่ curated สำหรับ Thai gov context — เลือกเฉพาะที่ relevant + customize
 
 ---
 

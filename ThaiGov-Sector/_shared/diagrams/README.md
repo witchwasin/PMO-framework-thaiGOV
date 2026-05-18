@@ -66,7 +66,7 @@ plantuml *.puml -tsvg
 **Re-run verification after any edit:**
 
 ```bash
-cd 02-WWSFramework/ThaiGov-Sector/_shared/diagrams
+cd ThaiGov-Sector/_shared/diagrams
 for f in *.puml; do
   echo "=== $f ==="
   echo "R1:" $(grep -c '^[[:space:]]' "$f")

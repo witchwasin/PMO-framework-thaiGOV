@@ -20,7 +20,7 @@ description: Auto-apply Tier 1/2 fixes ที่ wws-doctor flag — broken link
 
 ## 📋 Pre-flight Checklist
 
-- [ ] Health report ล่าสุดมีอยู่ (`02-WWSFramework/health-reports/YYYY-MM-DD_*.md`)
+- [ ] Health report ล่าสุดมีอยู่ (`health-reports/YYYY-MM-DD_*.md`)
 - [ ] อ่าน report — เห็น findings ทั้งหมด
 - [ ] Classify Tier (1/2/3) ของแต่ละ finding
 - [ ] Confirm scope: ต้องการ fix แค่ Tier 1, Tier 1+2, หรือ all (with escalation)
@@ -68,7 +68,7 @@ description: Auto-apply Tier 1/2 fixes ที่ wws-doctor flag — broken link
 
 ### Step 1 — Load latest health report
 ```bash
-REPORT=$(ls -t 02-WWSFramework/health-reports/*.md | head -1)
+REPORT=$(ls -t health-reports/*.md | head -1)
 echo "Using report: $REPORT"
 ```
 
@@ -116,8 +116,8 @@ for issue in tier3:
 
 ### Step 6 — Re-run doctor + diff
 ```bash
-bash 02-WWSFramework/scripts/health-check.sh
-bash 02-WWSFramework/scripts/health-diff.sh
+bash scripts/health-check.sh
+bash scripts/health-diff.sh
 # → verify fixes improved score
 ```
 
@@ -194,6 +194,6 @@ AI proposes options:
 
 - Doctor: [`wws-doctor`](../../agents/wws-doctor.md)
 - Findings: [`wws-findings`](../wws-findings/SKILL.md)
-- Diff tool: `02-WWSFramework/scripts/health-diff.sh`
+- Diff tool: `scripts/health-diff.sh`
 - Decisions log: `04-Memory/memory/decisions.md`
 - Inspiration: ecc `skill-comply` · omc `self-improve`

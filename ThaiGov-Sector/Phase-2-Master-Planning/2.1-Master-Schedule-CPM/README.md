@@ -34,7 +34,7 @@
 
 ## ✅ Sub-tasks (detailed)
 
-1. **2.1.1 WBS Decomposition** — Project → phases → work packages (per [R06 WBS Reference](../../../Research/WBS-Reference.md))
+1. **2.1.1 WBS Decomposition** — Project → phases → work packages (per PMBOK WBS practice)
 2. **2.1.2 Activity Definition** — แต่ละ work package → activities (assignable)
 3. **2.1.3 Dependency Mapping** — FS / SS / FF / SF + leads/lags
 4. **2.1.4 Duration Estimation** — Three-point (PERT) / parametric / analogous

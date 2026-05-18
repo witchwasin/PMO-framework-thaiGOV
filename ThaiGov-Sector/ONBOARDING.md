@@ -117,7 +117,7 @@ PM (และทีม) ปรับ **posture** ต่างกันทุก 
 ถ้า role ของคุณเกี่ยวกับ prompt engineering / quality gate:
 
 ```bash
-cd 02-WWSFramework/ThaiGov-Sector/_shared/eval/
+cd ThaiGov-Sector/_shared/eval/
 
 # Schema + fixture check (no LLM call)
 python3 runner.py --smoke
@@ -179,7 +179,6 @@ python3 runner.py --prompt 01-classify --fixture fixture-01
 | Eval harness / AI quality gate | `_shared/eval/README.md` + [`HALLUCINATION-GUARDRAILS.md`](_shared/eval/HALLUCINATION-GUARDRAILS.md) |
 | License / commercial use | [`LICENSE.md`](LICENSE.md) (router) · [`LICENSE-OPEN.md`](LICENSE-OPEN.md) · [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) |
 | Quick 30-min orientation | [`QUICK-REFERENCE.md`](QUICK-REFERENCE.md) |
-| ระเบียบ / พรบ. (PDPA · e-GP · พรบ.คอมฯ ฯลฯ) | `../Research/` (parent repo) |
 
 > ยังหาไม่เจอ — ถาม Lead PM
 
@@ -324,6 +323,6 @@ Phase 5 🤖🤖 High         — Lessons Learned RAG · knowledge synthesis
 | **License Section 13 — Employer Carve-out** | v0.6.2 | IP ownership clarified · pending legal counsel review |
 | 🎉 **v1.0.0 PRODUCTION RELEASE** | v1.0.0 | 3-archetype portability proven · 47 patches across 8 cycles · ready for team rollout |
 | LICENSE correction (Section 13 employer carve-out removed) | v1.0.1 | CB-17 scope-boundary fix |
-| **9 methods (was 8) + AI-Output Human-Verification checklist + wws-compliance-check skill** | v1.1.0 | Global-PM Robustness Sprint — Committee De-risking (พรบ.จัดซื้อ 2560 acceptance committee) · Thai gov legal-risk keyword scanner · per-prompt verify protocol |
+| **9 methods (was 8) + AI-Output Human-Verification checklist** | v1.1.0 | Global-PM Robustness Sprint — Committee De-risking (พรบ.จัดซื้อ 2560 acceptance committee) · per-prompt verify protocol |
 
 > **Single source of truth for version:** [`VERSION`](VERSION) file at edition root (this doc may lag by 1 patch — defer to VERSION + CHANGELOG.md)

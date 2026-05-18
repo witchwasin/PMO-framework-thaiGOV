@@ -2,7 +2,7 @@
 
 > **For:** PM คนใหม่ที่จะใช้ WWS Framework บริหารโครงการ
 > **Goal:** จาก zero → ทำงาน engagement จริงได้ภายใน 3-4 วัน
-> **Version:** v1.2.3 (2026-05-18 · aligned with ThaiGov-Sector v1.2.3 · Dual-license Open Core + Onboarding Course v1.1 hardened)
+> **Version:** v1.4.5 (aligned with ThaiGov-Sector VERSION · Dual-license Open Core + Onboarding Course)
 
 ---
 
@@ -64,15 +64,14 @@
 | # | ไฟล์ | เวลา | ทำไม |
 |---|---|---|---|
 | 1 | 📘 [`GUIDEBOOK.md`](GUIDEBOOK.md) | 25-30 นาที | ภาพรวมทั้งระบบ · Why + Problems + Solutions · 5-Phase Executive Summary table หน้าแรก |
-| 2 | 📄 [`_summary/v1.2.0-onboarding-course.md`](_summary/v1.2.0-onboarding-course.md) (หรือ build PDF) | 25-30 นาที | สรุปภาษาไทยล่าสุด · เน้น Interactive Onboarding Course · ltd-ai-101 pedagogy |
-| 3 | 📋 [`ThaiGov-Sector/ONBOARDING.md`](ThaiGov-Sector/ONBOARDING.md) | 20 นาที | Operational onboarding · Day 1-7 progression · 5-doc read order |
-| 4 | 🗺 [`ThaiGov-Sector/IO-REFERENCE.md`](ThaiGov-Sector/IO-REFERENCE.md) | 5 นาที skim | Phase IO + Gantt visualization · เห็น scope ทั้งหมด |
+| 2 | 📋 [`ThaiGov-Sector/ONBOARDING.md`](ThaiGov-Sector/ONBOARDING.md) | 20 นาที | Operational onboarding · Day 1-7 progression · 5-doc read order |
+| 3 | 🗺 [`ThaiGov-Sector/IO-REFERENCE.md`](ThaiGov-Sector/IO-REFERENCE.md) | 5 นาที skim | Phase IO + Gantt visualization · เห็น scope ทั้งหมด |
 | 5 | 🛠 [`ThaiGov-Sector/_methods/README.md`](ThaiGov-Sector/_methods/) | 15 นาที | 10 methods overview · Visitor Pattern (5 personas) · Tech Lead Interface (10th · v1.3.2) · ทำไมต้องแยก method จาก phase |
 | 6 | 📜 [`ThaiGov-Sector/LICENSE.md`](ThaiGov-Sector/LICENSE.md) | 5 นาที | รู้ว่าทำอะไรได้/ไม่ได้ · ห้าม redistribute/rebrand |
 
 **Build PDF (optional · ถ้าอยากอ่าน offline):**
 ```bash
-python3 02-WWSFramework/_summary/build-pdf.py
+python3 _summary/build-pdf.py
 # → WWS-Framework-v<version>-สรุป.pdf (~700-960 KB · Sarabun font · A4)
 ```
 
@@ -97,7 +96,7 @@ python3 02-WWSFramework/_summary/build-pdf.py
 | ถ้าเจอ... | เปิด... |
 |---|---|
 | TOR ไม่ชัดเจน · stakeholder vague | [`_methods/Stealth-Discovery.md`](ThaiGov-Sector/_methods/Stealth-Discovery.md) + `wws-stakeholder-discovery` skill |
-| มีคำ "เทียบเท่า" · "ไม่น้อยกว่า" · "ตามมาตรฐาน" | Skill **`wws-compliance-check`** · scan keyword traps (8 categories) |
+| มีคำ "เทียบเท่า" · "ไม่น้อยกว่า" · "ตามมาตรฐาน" | AI prompt `05-ambiguity-detection` · scan keyword traps |
 | กรรมการตรวจรับลังเล · ไม่กล้าเซ็น | [`_methods/Committee-De-risking.md`](ThaiGov-Sector/_methods/Committee-De-risking.md) ⭐ |
 | Vendor บอก "เสร็จแล้ว" แต่ไม่แน่ใจ | [`_methods/Undercover-Audit.md`](ThaiGov-Sector/_methods/Undercover-Audit.md) + [`_methods/50-Reports-Method.md`](ThaiGov-Sector/_methods/50-Reports-Method.md) |
 | Walkthrough ติด · feedback ไม่จบ | [`_methods/Walkthrough-Approval.md`](ThaiGov-Sector/_methods/Walkthrough-Approval.md) + [`_methods/Time-Box-Method.md`](ThaiGov-Sector/_methods/Time-Box-Method.md) |
@@ -154,10 +153,7 @@ v1.2.0 PDF ─┼──► ONBOARDING ─► IO-REFERENCE ─► HOW-TO-CLONE �
 # 3. มี TOR แล้ว — decode 9 sub-tasks
 /wws tor
 
-# 4. Scan legal-risk keywords (Thai gov-specific · 8 categories)
-/wws compliance-check _engagement/_input/TOR.pdf
-
-# 5. Capture findings ระหว่างทาง (continuous learning loop)
+# 4. Capture findings ระหว่างทาง (continuous learning loop)
 /wws findings F   # Friction (สิ่งที่ขัดข้อง)
 /wws findings L   # Learning (สิ่งใหม่ที่เจอ)
 /wws findings I   # Improvement (proposal ปรับ framework)
@@ -195,7 +191,7 @@ Day 1 reading = build mental model · ไม่ใช่ memorize ทุก fiel
 
 ## 🗂 Document Map (อ้างอิงเร็ว)
 
-### Root level (this folder · `02-WWSFramework/`)
+### Root level (this folder · ``)
 
 | Doc | Type | Audience |
 |---|---|---|
@@ -241,7 +237,7 @@ Day 1 reading = build mental model · ไม่ใช่ memorize ทุก fiel
 
 | Type | Available |
 |---|---|
-| **Skills** (11) | wws-init · wws-tor-decode · wws-findings · wws-phase-exit · wws-method-pick · wws-rosetta · wws-fix · wws-stakeholder-discovery · wws-decision-log · wws-pre-handoff-review · **wws-compliance-check** 🆕 v1.1.0 |
+| **Skills** (11) | wws-init · wws-tor-decode · wws-findings · wws-phase-exit · wws-method-pick · wws-rosetta · wws-fix · wws-stakeholder-discovery · wws-decision-log · wws-pre-handoff-review · wws-course-runner |
 | **Agents** (2) | wws-pm-coach (orchestrator) · wws-doctor (health auditor) |
 | **Commands** (1) | `/wws <subcommand>` router |
 

@@ -330,4 +330,4 @@ ThaiGov-Sector/
 
 **END · 1 page == enough to start · for depth, go to source files.**
 
-*WWS Framework © 2026 Witchwasin · Apache 2.0 (Open Core) · Generated for v1.2.3*
+*WWS Framework © 2026 Witchwasin · Apache 2.0 (Open Core) · See `VERSION` for current version*

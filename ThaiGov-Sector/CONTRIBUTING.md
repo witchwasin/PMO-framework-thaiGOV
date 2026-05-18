@@ -141,7 +141,7 @@ For contributions ≥ 50 LOC, methods/prompts/schema additions, or corporate con
 Before PR:
 
 ```bash
-cd 02-WWSFramework/ThaiGov-Sector/_shared/eval/
+cd ThaiGov-Sector/_shared/eval/
 
 # Smoke test (no LLM)
 python3 runner.py --smoke
@@ -157,7 +157,7 @@ Field-test runs (real LLM) are **optional** (LLM costs · provider config requir
 
 For framework-content changes:
 ```bash
-cd 02-WWSFramework/
+cd 
 ./scripts/health-check.sh ThaiGov-Sector
 # (if wws-doctor agent runs) — must close all Tier 1 + Tier 2 findings before PR
 ```
@@ -231,15 +231,15 @@ After merge:
 
 Any contribution touching prompts / methods / checklists / phase content **must** consider:
 
-| Regulation | Relevance | Source |
-|---|---|---|
-| **พ.ร.บ.การจัดซื้อจัดจ้าง 2560** | Procurement process integrity | Research/ |
-| **PDPA 2562** § 28-29 § 41 | Personal data + cross-border | Research/ R04 |
-| **ITA (สำนักงาน ป.ป.ช.)** | Transparency / integrity | Research/ |
-| **ระเบียบกระทรวงการคลัง** | Government accounting + procurement | Research/ |
-| **DGA Cloud First** | Data classification (Tier 1-3) | Research/ R12 |
-| **พ.ร.บ.มั่นคงไซเบอร์ 2562** | Critical info infrastructure | Research/ R15 |
-| **พ.ร.บ.การรักษาความมั่นคงปลอดภัยฯ (มติ ครม.)** | Government info security | Research/ |
+| Regulation | Relevance |
+|---|---|
+| **พ.ร.บ.การจัดซื้อจัดจ้าง 2560** | Procurement process integrity |
+| **PDPA 2562** § 28-29 § 41 | Personal data + cross-border |
+| **ITA (สำนักงาน ป.ป.ช.)** | Transparency / integrity |
+| **ระเบียบกระทรวงการคลัง** | Government accounting + procurement |
+| **DGA Cloud First** | Data classification (Tier 1-3) |
+| **พ.ร.บ.มั่นคงไซเบอร์ 2562** | Critical info infrastructure |
+| **พ.ร.บ.การรักษาความมั่นคงปลอดภัยฯ (มติ ครม.)** | Government info security |
 
 PRs that **could** affect compliance → tag `compliance-review` label + cite relevant regulation in PR body.
 

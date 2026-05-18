@@ -24,7 +24,7 @@ related_skills:
 
 > **Domain:** Phase boundary verification (Phase 1 → 2, 2 → 3, ...)
 > **Inspired by:** PRINCE2 Stage Boundary (SB) · oh-my-claudecode `verify` skill
-> **Source of Truth:** `02-WWSFramework/ThaiGov-Sector/_shared/checklists/phase-{1-5}-exit.md`
+> **Source of Truth:** `ThaiGov-Sector/_shared/checklists/phase-{1-5}-exit.md`
 
 ---
 
@@ -56,7 +56,7 @@ cat <engagement>/engagement.yaml
 
 ### Step 2 — Load checklist for current phase + mode (10 วินาที)
 ```bash
-CHECKLIST=02-WWSFramework/ThaiGov-Sector/_shared/checklists/phase-${PHASE}-exit.md
+CHECKLIST=ThaiGov-Sector/_shared/checklists/phase-${PHASE}-exit.md
 # → find section matching (intake_mode, archetype)
 ```
 
@@ -142,7 +142,7 @@ phases:
 
 ## 🔗 Cross-References
 
-- Checklists: `02-WWSFramework/ThaiGov-Sector/_shared/checklists/`
+- Checklists: `ThaiGov-Sector/_shared/checklists/`
 - Mode source: `engagement.yaml` (set by [`wws-init`](../wws-init/SKILL.md))
 - Findings: [`wws-findings`](../wws-findings/SKILL.md)
 - TOR decode: [`wws-tor-decode`](../wws-tor-decode/SKILL.md)

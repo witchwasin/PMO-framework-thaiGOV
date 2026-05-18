@@ -28,7 +28,7 @@ Derivative Works of the Open Core scope must preserve this NOTICE per Apache 2.0
 
 Recommended attribution format:
 
-> "Built with / Adapted from **WWS Framework — Witchwasin's PMO Framework** (ThaiGov-Sector Open Core) © 2026 Witchwasin · Licensed under Apache 2.0 · `https://github.com/witchwasin` (placeholder)"
+> "Built with / Adapted from **WWS Framework — Witchwasin's PMO Framework** (ThaiGov-Sector Open Core) © 2026 Witchwasin · Licensed under Apache 2.0 · `https://github.com/witchwasin/PMO-framework-thaiGOV`"
 
 ## Trademarks
 

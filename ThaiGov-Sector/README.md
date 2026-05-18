@@ -126,17 +126,14 @@ cd Phase-1-Pre-Project-TOR-Decoding/1.1-TOR-Ingestion
 
 ## 📚 Foundation
 
-Framework นี้ build บน research ใน `../Research/`:
+Framework นี้ build บนความรู้จาก:
 
 | Reference | Use |
 |---|---|
-| R01 PM-Capability-Catalog | Capability checklist (20 PM artifacts) |
-| R02 PMBOK-Overview | Governance backbone (12 principles, 8 domains, 5 PG) |
-| R03 Thai-Gov-IT-Project-Lifecycle | Operational 17-phase view (mapped to 5-phase here) |
-| R04 AI-PMO-Gov-Traditional | AI augmentation patterns + Thai law landscape |
-| R05 GovTech-PMO-Repo-5-Phase | Source of 5-phase structure (validated 2026 evidence) |
-| R06-R09 PMBOK Deep Dives | Per-KA techniques (WBS, EVM, Quality/Risk, Agile) |
-| R10 ChatGPT-Prompt-List | Prompt building blocks (subset → `_shared/prompts/`) |
+| PMI PMBOK® Guide (7th Edition) | Governance backbone (12 principles, 8 domains, 5 PG) |
+| AXELOS PRINCE2® 7th Edition | Process model + management products |
+| Thai gov IT project lifecycle | Operational 17-phase view (mapped to 5-phase here) |
+| AI-PMO augmentation patterns | AI augmentation + Thai law landscape (PDPA, จัดซื้อ 2560, ITA) |
 
 
 ---
@@ -155,7 +152,7 @@ Framework นี้ build บน research ใน `../Research/`:
 - ✅ v0.2.2 — Field-test driven upgrade (mode matrix · OCR fallback · bid-response 3-layer split · extended taxonomy S01-S20 · 2-tier stakeholder · 1.1.2.5 deliverable reconciliation)
 - ✅ v0.2.3 — `_shared/templates/` (8 templates) + scripts (`generate-section-md.sh`)
 - ✅ v0.3.0 — `_shared/` fully populated (9 prompts + 6 checklists on top of v0.2.3 templates)
-- ✅ v0.3.1 — Clean-pass: scope boundary locked (engagement names stripped · framework self-contained within `02-WWSFramework/`)
+- ✅ v0.3.1 — Clean-pass: scope boundary locked (engagement names stripped · framework self-contained within ``)
 - ✅ v0.3.2 — Folder rename (Public-Sector → ThaiGov-Sector · clearer Thai scope)
 - ✅ v0.3.3 — `_methods/` restored (5 methods + README · scope-boundary compliant · Visitor Pattern meta-method authored fresh)
 - ✅ v0.3.4 — Bonus methods (Time Box · Hypercare Gap · Black Box — `_methods/` library 5 → 8)
@@ -171,7 +168,7 @@ Framework นี้ build บน research ใน `../Research/`:
 - ✅ v0.8.0 — Field Test #3 patches (4 patches · subscription archetype)
 - 🎉 **v1.0.0 — PRODUCTION RELEASE** (3-archetype portability proven · VERSION file = single source of truth · ready for team rollout / commercial license / pitch)
 - ✅ v1.0.1 — LICENSE correction (Section 13 employer carve-out removed · CB-17 scope-boundary fix)
-- ✅ **v1.1.0 — Global-PM Robustness Sprint** (Method #9 `Committee-De-risking` · skill #11 `wws-compliance-check` · checklist `AI-Output-Human-Verification` · GUIDEBOOK Executive Summary — post-v1.0.1 critique 80%→92% pass for Global PM)
+- ✅ **v1.1.0 — Global-PM Robustness Sprint** (Method #9 `Committee-De-risking` · checklist `AI-Output-Human-Verification` · GUIDEBOOK Executive Summary — post-v1.0.1 critique 80%→92% pass for Global PM)
 
 ---
 

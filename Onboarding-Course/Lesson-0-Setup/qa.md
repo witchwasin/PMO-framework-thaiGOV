@@ -84,12 +84,12 @@
 ผมอยู่ folder ไหน · ใช้ pwd
 ```
 
-ควรเห็น path ลงท้ายด้วย `02-WWSFramework/Onboarding-Course/Lesson-0-Setup` หรือลึกกว่า
+ควรเห็น path ลงท้ายด้วย `Onboarding-Course/Lesson-0-Setup` หรือลึกกว่า
 
 **ถ้าผิด · exit Claude Code · cd · เปิดใหม่:**
 ```bash
 exit
-cd ~/Documents/GitHub/witchwasin/02-WWSFramework/Onboarding-Course/Lesson-0-Setup
+cd Onboarding-Course/Lesson-0-Setup
 claude
 ```
 

@@ -168,7 +168,7 @@ Warranty period **ไม่น้อยกว่า** 12 เดือน · ค�
 | IP / Data (ทรัพย์สินทางปัญญา + เครื่องมือ undefined) | 2 จุด |
 | Acceptance (ผ่านการพิจารณา · ได้รับการยอมรับ · ใช้งานได้จริง · ครบถ้วนสมบูรณ์) | 4 จุด |
 
-**Total:** ~37 keyword traps · ผู้เรียนจะใช้ `/wws compliance-check` หา + พบเอง
+**Total:** ~37 keyword traps · ผู้เรียนจะใช้ AI prompt `05-ambiguity-detection` หา + พบเอง
 
 ---
 

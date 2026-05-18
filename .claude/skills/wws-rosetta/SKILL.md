@@ -22,7 +22,7 @@ related_skills:
 # WWS Rosetta Skill
 
 > **Domain:** Bidirectional mapping WWS ↔ PMBOK 7 ↔ PRINCE2
-> **Source of Truth:** `02-WWSFramework/ThaiGov-Sector/Rosetta-Stone.md`
+> **Source of Truth:** `ThaiGov-Sector/Rosetta-Stone.md`
 
 ---
 
@@ -131,8 +131,8 @@ AI: → Open Rosetta-Stone.md
 
 ## 🔗 Cross-References
 
-- Source doc: `02-WWSFramework/ThaiGov-Sector/Rosetta-Stone.md`
+- Source doc: `ThaiGov-Sector/Rosetta-Stone.md`
 - Used by: All phase work (audit defense layer)
 - Complement: [`wws-method-pick`](../wws-method-pick/SKILL.md) — Thai-specific methods ที่ไม่มี mapping
-- PMBOK ref: `Research/PMBOK-Overview.md` · `Research/WBS-Reference.md`
-- PRINCE2 ref: (TBD — เพิ่ม Research/PRINCE2-Reference.md ใน v0.6)
+- PMBOK ref: PMI PMBOK® Guide — Seventh Edition (2021)
+- PRINCE2 ref: AXELOS PRINCE2® 7th Edition (2023)

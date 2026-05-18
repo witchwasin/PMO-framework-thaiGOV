@@ -76,7 +76,7 @@ Method files **เก็บได้**:
 - ✅ Engagement **archetype** (B2B manufacturing ERP, national EV fleet, etc.) — generic descriptor only
 - ✅ "Evidence ref" pointer → owner workspace `01-Portfolio/Case-Studies/` (private)
 
-→ ตาม `02-WWSFramework/CLAUDE.md` scope-boundary lock · v0.3.1 cleanup intent
+→ ตาม `CLAUDE.md` scope-boundary lock · v0.3.1 cleanup intent
 
 ---
 
@@ -89,7 +89,7 @@ Method files **เก็บได้**:
 | **deleted** | 2026-05-16 | Folder removed in v0.3.0 over-correction during scope-boundary cleanup |
 | **v0.3.3** | 2026-05-16 | **Restored** — 4 methods rewritten generic + scope-boundary compliant · 5th method (Visitor Pattern · meta-method) authored fresh |
 | **v0.3.4** | 2026-05-17 | **Bonus methods** — Time Box (Scrum theory + practitioner pattern) · Hypercare Gap Analysis (lifted from Phase 5.1 to cross-phase) · Black Box Initiative (operating culture · pair with Walkthrough) |
-| **v1.1.0** | 2026-05-17 | **Committee De-risking** added (Method #9) — Thai gov acceptance committee fear/liability framework · pairs with `wws-compliance-check` skill · post-v1.0.1 critique fix |
+| **v1.1.0** | 2026-05-17 | **Committee De-risking** added (Method #9) — Thai gov acceptance committee fear/liability framework · post-v1.0.1 critique fix |
 | **v1.2.0** | 2026-05-18 | **Tech Lead Interface** added (Method #10) — non-tech PM handoff discipline · 4 phase-boundary structured Q+A meetings + sign-off form · ships with WWS v1.3.2 · advisor-suggested at v1.3.0 design · per D-PCC08 |
 
 ### Roadmap

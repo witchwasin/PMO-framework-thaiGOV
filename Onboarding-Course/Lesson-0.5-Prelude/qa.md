@@ -147,7 +147,7 @@
 
 ```bash
 # จาก workspace root
-ls 02-WWSFramework/Onboarding-Course/_case-study/
+ls Onboarding-Course/_case-study/
 # ควรเห็น: engagement-brief.md · TOR-excerpt.md · stakeholder-list.md · bid-response-snippet.md · acceptance-scenario.md
 ```
 

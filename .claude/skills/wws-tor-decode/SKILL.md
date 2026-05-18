@@ -26,7 +26,7 @@ related_skills:
 
 > **Domain:** Phase 1.1 Pre-Project TOR Ingestion (guided workflow)
 > **Prerequisites:** `wws-init` done · engagement folder exists · TOR PDF/DOCX ใน `_input/`
-> **Source of Truth:** `02-WWSFramework/ThaiGov-Sector/Phase-1-Pre-Project-TOR-Decoding/1.1-TOR-Ingestion/`
+> **Source of Truth:** `ThaiGov-Sector/Phase-1-Pre-Project-TOR-Decoding/1.1-TOR-Ingestion/`
 
 ---
 
@@ -67,14 +67,14 @@ For each 1.1.X:
 
 ### Step A — Load prompt + schema (1 นาที)
 ```bash
-PROMPT=02-WWSFramework/ThaiGov-Sector/_shared/prompts/<XX>-<name>.md
-SCHEMA=02-WWSFramework/ThaiGov-Sector/_shared/prompts/schemas/<XX>-<name>.schema.json
+PROMPT=ThaiGov-Sector/_shared/prompts/<XX>-<name>.md
+SCHEMA=ThaiGov-Sector/_shared/prompts/schemas/<XX>-<name>.schema.json
 ```
 
 ### Step B — Run via eval harness OR inline (5-30 นาที)
 ```bash
 # Option 1: Production via eval harness
-cd 02-WWSFramework/ThaiGov-Sector/_shared/eval
+cd ThaiGov-Sector/_shared/eval
 python runner.py --prompt 01-classify-documents --fixture <engagement-input>
 
 # Option 2: Inline (Claude Code direct)

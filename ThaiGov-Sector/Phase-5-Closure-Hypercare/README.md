@@ -74,8 +74,6 @@ OUTPUT: Project closed · audit-ready · KB seeded for next engagement (continuo
 
 ## 🔗 Related
 
-- [R04 AI-PMO research](../../Research/2026-05-12_AI-PMO-Gov-Traditional-Research.md) — RAG architecture patterns
-- [R05 GovTech 5-phase](../../Research/2026-05-16_GovTech-PMO-Repo-5Phase-Structure-Research.md) — Phase 5 validation
 
 ## 🚧 Status
 

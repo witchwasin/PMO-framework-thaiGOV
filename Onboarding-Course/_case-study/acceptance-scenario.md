@@ -84,7 +84,7 @@
 3. **Design** Evidence Pack ที่ address ทุก fear profile
 4. **Decide** ว่าควรใช้ Option A (full accept) · B (accept with ข้อสังเกต) · C (reject)
 5. **Draft** ข้อสังเกต list (ถ้า Option B) ที่กรรมการ 5 ท่านยอมรับได้
-6. **Run** `/wws compliance-check` บน acceptance MOM draft เพื่อ scan keyword traps
+6. **Run** AI prompt `05-ambiguity-detection` บน acceptance MOM draft เพื่อ scan keyword traps
 
 ---
 
@@ -108,7 +108,7 @@
 - ✅ Apply 3-Option Frame (A · B · C) ในการเสนอ committee
 - ✅ Cite ระเบียบฯ ข้อ 175 (5) ใน MOM อย่างถูกต้อง
 - ✅ Design "ข้อสังเกต" list ที่ specific · measurable · time-bound
-- ✅ Run `/wws compliance-check` บน MOM draft
+- ✅ Run AI prompt `05-ambiguity-detection` บน MOM draft
 
 ---
 

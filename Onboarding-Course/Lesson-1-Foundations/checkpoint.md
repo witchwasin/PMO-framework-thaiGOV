@@ -33,7 +33,7 @@
 ลองตอบ:
 
 - R-004 (committee fear) ใช้ **method** ไหน? → _____ <details><summary>เฉลย</summary>**Committee De-risking** method · Lesson 4 จะลงลึก</details>
-- R-005 (TOR keyword traps) ใช้ **skill** ไหน? → _____ <details><summary>เฉลย</summary>**`/wws compliance-check`** skill · ไม่ใช่ method เพราะเป็น automated scanner</details>
+- R-005 (TOR keyword traps) ใช้ **AI prompt** ไหน? → _____ <details><summary>เฉลย</summary>**`05-ambiguity-detection`** prompt · automated keyword scan</details>
 
 > Hint สำหรับ self-check: ดู "Method vs Skill vs Sub-task — 3 layers" ใน README.md · methods มี "regulatory armor" tagline · skills เป็น slash commands
 

@@ -26,7 +26,7 @@ Lesson 0 เลยเกิดมาเป็น **safety gate** ครับ �
 
 WWS Framework ตั้งแต่ v1.4.2 เป็นต้นมา ออกแบบให้ทำงานเต็มประสิทธิภาพกับ Claude Code โดยเฉพาะครับ เหตุผลคือ 3 ระบบที่เป็นหัวใจ:
 
-1. **Skills system** — คำสั่งอย่าง `/wws tor`, `/wws compliance-check`, `/start-onboarding` ต้องใช้ runtime ที่อ่าน SKILL.md เป็น
+1. **Skills system** — คำสั่งอย่าง `/wws tor`, `/wws phase-exit`, `/start-onboarding` ต้องใช้ runtime ที่อ่าน SKILL.md เป็น
 2. **Hooks system** — ใน workspace มี `.claude/hooks/scope-check.sh` คอย enforce HARD RULES (กัน leak ข้อมูลลูกค้าออก public) ซึ่ง Claude Code จะรันให้อัตโนมัติ
 3. **Memory system** — `~/.claude/.../memory/` เก็บ context ข้าม session ให้ AI จำได้ว่าโปรเจคทำมาถึงไหน
 
@@ -77,7 +77,7 @@ claude --version
 ใน terminal เดิม พิมพ์:
 
 ```bash
-ls ~/Documents/GitHub/witchwasin/02-WWSFramework/Onboarding-Course/
+ls Onboarding-Course/
 ```
 
 **STOP — ดูผลลัพธ์**
@@ -125,7 +125,7 @@ claude
 
 Claude ต้องอ่านไฟล์ได้ และสรุปออกมาแล้วมีคำพวก "SLIS", "220 ห้องสมุด", "80 ลบ.", "18 เดือน" ปรากฏอยู่ในนั้น
 
-- ❌ ถ้า Claude บอก "file not found": working directory ไม่ตรง ลอง `cd 02-WWSFramework/Onboarding-Course/Lesson-0-Setup/` ก่อนเปิด Claude Code ใหม่
+- ❌ ถ้า Claude บอก "file not found": working directory ไม่ตรง ลอง `cd Onboarding-Course/Lesson-0-Setup/` ก่อนเปิด Claude Code ใหม่
 - ✅ ถ้าสรุปได้: environment พร้อมแล้ว ไปทำ Checkpoint ปิดท้ายเลยครับ
 
 ### ACTION 5 · บอก instructor หน่อย ว่า background คุณเป็นยังไง

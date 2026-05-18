@@ -116,7 +116,7 @@ WWS เป็น **personal IP** (own IP · own copyright · travels with คุ
 - **2026-05-16** — Sprint: v0.1 → v0.3.3 (5 phases · 13 components · methods restored)
 - **2026-05-17** — Sprint cont.: v0.3.4 → **v1.0.0 PRODUCTION RELEASE** · 3 archetype field tests · 47 framework patches · 100% conversion rate
 - **2026-05-17 (later)** — v1.0.1 LICENSE scope-boundary correction · HOW-TO-CLONE + Guidebook authored
-- **2026-05-17 (final)** — v1.1.0 Global-PM Robustness Sprint · Method #9 Committee De-risking · skill #11 wws-compliance-check · AI-Output Human-Verification checklist
+- **2026-05-17 (final)** — v1.1.0 Global-PM Robustness Sprint · Method #9 Committee De-risking · AI-Output Human-Verification checklist
 - **2026-05-17 (epilogue)** — v1.2.0 Interactive Onboarding Course (5 lessons · ~2 hr · ltd-ai-101 pedagogy · synthetic SLIS case study)
 
 **Total focused work to v1.0.0:** ~25-30 hours across 3 days (AI-assisted) · would've been ~6-9 months solo without AI
@@ -609,13 +609,12 @@ Framework เป็น personal IP · ค้ำคอ value proposition คื�
 
 ## 18. Where to Find Things
 
-### Root level (this folder · `02-WWSFramework/`)
+### Root level (this folder · ``)
 | File | Purpose |
 |---|---|
 | `GUIDEBOOK.md` | **This file** · one-source narrative + how-to |
 | `HOW-TO-CLONE.md` | Engagement bootstrap procedure (3 scenarios) |
 | `README.md` | Folder index + status table |
-| `Research/` | Shared knowledge base (R01-R19) |
 | `My_project/` | Test bed (synthetic engagements) |
 
 ### Edition root (`ThaiGov-Sector/` หรือ `ThaiGeneral-Sector/`)
@@ -685,7 +684,7 @@ Framework เป็น personal IP · ค้ำคอ value proposition คื�
 
 **Contact:**
 - Email: witchwasin@gmail.com
-- Workspace: `~/Documents/GitHub/witchwasin/02-WWSFramework/`
+- Workspace: ``
 - Commercial license inquiry: subject "WWS Framework Commercial License"
 
 ---

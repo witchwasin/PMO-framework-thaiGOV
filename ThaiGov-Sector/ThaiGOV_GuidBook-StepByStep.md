@@ -132,7 +132,7 @@
 
 - ใช้ checklist `_shared/checklists/AI-Output-Human-Verification.md` กับ TOR
 - หา keyword พวก "ไม่น้อยกว่า / เทียบเท่า / ตามที่กำหนด / ตามมาตรฐาน" — เป็น blocker สำหรับ scope dispute หลัง award
-- 🛠 ใช้ `/wws compliance-check` skill scan keyword traps
+- 🛠 ใช้ AI prompt `05-ambiguity-detection` scan keyword traps
 
 **Step A.1.2 — ตั้งคำถาม clarification ก่อนหมดเวลาขอชี้แจง**
 
@@ -377,7 +377,7 @@
 ### Step E.1.5 — Ambiguity Detection (Day 3) 🇹🇭 Crown Jewel
 
 - **Action:** สแกนคำกำกวม keyword-triggered: **"รายงาน", "ทดสอบ", "รับประกัน", "ค่าปรับ", "ฝึกอบรม", "เข้ารหัส"** ที่ไม่มี pass criteria เชิงปริมาณ + flag `ตามที่[หน่วยงาน]กำหนด` = circular reference
-- **Tool:** 🛠 AI prompt `05-ambiguity-detection` + `/wws compliance-check` skill
+- **Tool:** 🛠 AI prompt `05-ambiguity-detection`
 - 📤 **Output:** `ambiguity-queue.yaml` — typical ~37 จุด (12 blocker, 18 major, 7 minor)
 
 ### Step E.1.6 — Glossary Extraction (Day 3)

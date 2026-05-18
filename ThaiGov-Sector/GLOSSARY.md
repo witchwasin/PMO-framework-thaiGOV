@@ -76,7 +76,7 @@
 
 | Term | ขยายความ |
 |---|---|
-| **AI-PMO Layer** | Set of AI prompts/agents ที่ฝังใน framework ([R04 reference](../Research/2026-05-12_AI-PMO-Gov-Traditional-Research.md)) |
+| **AI-PMO Layer** | Set of AI prompts/agents ที่ฝังใน framework |
 | **WWS Framework** | Witchwasin's PMO Framework — brand name of this framework (adopted v0.3.0) |
 | **Rosetta Stone** | Cross-walk mapping WWS ↔ PMBOK 7 ↔ PRINCE2 ([`Rosetta-Stone.md`](Rosetta-Stone.md)) |
 | **Scope-Boundary Lock** | Discipline rule (v0.3.1) — no engagement names / customer references in framework body |

@@ -43,7 +43,7 @@
 | `/wws tor` | ___ |
 | 1.1.5 Glossary Extraction | ___ |
 | Stealth Discovery | ___ |
-| `/wws compliance-check` | ___ |
+| `/wws phase-exit` | ___ |
 | 2.1.7.5 WBS Tech Review | ___ |
 
 <details><summary>เฉลย</summary>
@@ -54,7 +54,7 @@
 | `/wws tor` | **Skill** (slash command · automated) |
 | 1.1.5 Glossary Extraction | **Sub-task** (per-phase action) |
 | Stealth Discovery | **Method** |
-| `/wws compliance-check` | **Skill** |
+| `/wws phase-exit` | **Skill** |
 | 2.1.7.5 WBS Tech Review | **Sub-task** (Phase 2.1) |
 
 </details>

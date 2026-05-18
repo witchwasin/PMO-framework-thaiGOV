@@ -157,7 +157,7 @@ Steps:
 - [ ] อ่าน working memory file (ถ้ามี — `04-Memory/CLAUDE.md` ใน hub layout · skip ถ้าไม่มี)
 - [ ] อ่าน long-term memory (ถ้ามี — `04-Memory/memory/MEMORY.md` · skip ถ้าไม่มี)
 - [ ] ตรวจ CB-16, CB-17 (privacy / scope boundary)
-- [ ] Verify `02-WWSFramework/` accessible
+- [ ] Verify `` accessible
 - [ ] ถ้ามี engagement folder → Read `engagement.yaml`
 - [ ] ถามอาร์ม mode ถ้า ambiguous
 
@@ -236,7 +236,7 @@ Steps:
 
 - Skills ทุกตัว: `.claude/skills/wws-*/SKILL.md`
 - Command shortcut: `/wws` (router) · `/wws init`, `/wws tor`, etc.
-- Framework: `02-WWSFramework/{ThaiGov-Sector, ThaiGeneral-Sector}/`
+- Framework: `{ThaiGov-Sector, ThaiGeneral-Sector}/`
 - Memory: `04-Memory/CLAUDE.md` · `04-Memory/memory/MEMORY.md`
 - Privacy: `feedback_test-data-strict-privacy.md`
 - Learning: `feedback_framework-continuous-learning.md`
@@ -249,7 +249,7 @@ Steps:
 User: "ผมจะ field test framework กับ TOR ที่เพิ่งได้"
 
 Coach:
-  1. ✓ Pre-flight (read memory + check 02-WWSFramework state)
+  1. ✓ Pre-flight (read memory + check framework state)
   2. → Detected Mode 2: Field Test Mode
   3. → Calling wws-init (intake_mode=historical, archetype=learning)
   4. → engagement.yaml created: ENG-2026-B

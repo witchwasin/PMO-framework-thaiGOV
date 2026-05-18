@@ -69,7 +69,7 @@
 
 | Field | Human verify? | Why |
 |---|---|---|
-| `keyword_flagged` | ✅ All | "เทียบเท่า" · "ไม่น้อยกว่า" · "ตามที่กำหนด" — ต้อง cross-check กับ **wws-compliance-check skill** |
+| `keyword_flagged` | ✅ All | "เทียบเท่า" · "ไม่น้อยกว่า" · "ตามที่กำหนด" — ต้อง cross-check กับ AI prompt `05-ambiguity-detection` + `_shared/crosswalk/ThaiGov-Legal-Map.md` |
 | `clarification_question` | ✅ All | Question quality direct effect on pre-bid clarification round |
 | `risk_severity` | ✅ All | Mislabel low → ignore → blow up at UAT |
 
@@ -162,7 +162,7 @@ Approved AI output → feed Phase 2/3/4/5
 ## 🔗 Cross-Refs
 
 - `_shared/eval/runner.py` — automated schema validation
-- `_shared/prompts/05-ambiguity-detection.md` — links to `wws-compliance-check` skill (Thai gov legal-risk keyword scanner)
+- `_shared/prompts/05-ambiguity-detection.md` — Thai gov legal-risk keyword detection prompt
 - `_methods/Committee-De-risking.md` — for AI output ที่ต้อง defend ต่อกรรมการตรวจรับ
 - `Rosetta-Stone.md` — when need to translate AI output to PMBOK/PRINCE2 terms for international defense
 - พรบ.การจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560 มาตรา 120 (personal liability of acceptance committee)

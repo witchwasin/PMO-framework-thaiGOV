@@ -76,8 +76,6 @@ OUTPUT: CPM baseline · FSD v1 · SOW · Resource plan → Phase 3 execution rea
 
 ## 🔗 Related
 
-- [`../Research/Schedule-Cost-Quality-Reference.md`](../../Research/Schedule-Cost-Quality-Reference.md) — CPM + EVM techniques
-- [`../Research/WBS-Reference.md`](../../Research/WBS-Reference.md) — WBS decomposition
 
 ## 🚧 Status
 

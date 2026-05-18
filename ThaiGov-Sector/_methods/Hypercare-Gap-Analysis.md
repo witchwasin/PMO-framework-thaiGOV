@@ -28,7 +28,7 @@
 
 - อ่านทุก section ที่กล่าวถึง **warranty / รับประกัน / hypercare / SLA / support** ใน 2 สัญญา
 - Quote exact text — ห้าม paraphrase (legal language)
-- ใส่ใน `warranty-scope.yaml` (template ใน `_shared/templates/` หรือ component 5.1.5)
+- ใส่ใน `warranty-scope.yaml` (ดู schema ใน component 5.1.5)
 
 ### Step 1.6 — Subscription/SaaS 6-dim variant (v0.8.0 add per FT#3 I-044) 🆕
 
@@ -219,8 +219,7 @@ Replace `Dim 4: Spare parts / replacement` with `Dim 4-SaaS: Cloud hosting cost`
 - **Phase 2 application:**
   - `Phase-2-Master-Planning/2.3-Resource-Plan/` (bake gap cost into pricing)
 - **Research source:**
-  - `../Research/2026-05-16_GovTech-PMO-Repo-5Phase-Structure-Research.md` (lines 239-251 — 5-dim gap template)
 - **Templates:**
-  - `_shared/templates/` — `warranty-scope.yaml.tmpl` (to be added)
+  - `_shared/templates/` — see existing templates; warranty scope captured inline within `5.1.5-Warranty-Gap-Analysis.md`
 
 > **Evidence ref:** Field-applied in B2B manufacturing ERP turnaround (2022-2023) — detected 3-month gap between customer-side and partner-side hypercare commitments · re-negotiated partner extension before loss materialized. Owner workspace `01-Portfolio/Case-Studies/` retains full narrative (private).

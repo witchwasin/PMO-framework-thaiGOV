@@ -14,7 +14,6 @@
 
 - TOR (รวม annex + contract template)
 - RTM v1.0
-- Reference: [`../../Research/`](../../../Research/) — Thai law research
 
 ## 📤 Outputs
 

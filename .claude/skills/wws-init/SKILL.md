@@ -23,7 +23,7 @@ related_skills:
 
 > **Domain:** Engagement bootstrap จาก WWS Framework (ThaiGov-Sector หรือ ThaiGeneral-Sector)
 > **Trigger:** เมื่อได้ TOR / RFP / งานใหม่ → ต้อง setup workspace
-> **Source of Truth:** `02-WWSFramework/{ThaiGov-Sector,ThaiGeneral-Sector}/`
+> **Source of Truth:** `{ThaiGov-Sector,ThaiGeneral-Sector}/`
 
 ---
 
@@ -40,7 +40,7 @@ related_skills:
 - [ ] Edition? `ThaiGov-Sector` หรือ `ThaiGeneral-Sector` (ดู `Rosetta-Stone.md` ถ้าไม่แน่ใจ)
 - [ ] Engagement archetype? (bid-response / vendor-selected / historical-audit / live-execution)
 - [ ] Intake mode? (live / historical) — กระทบ Phase 1 exit criteria
-- [ ] Target folder? (แนะนำ `02-WWSFramework/My_project/<YYYY-engagement-slug>/`)
+- [ ] Target folder? (แนะนำ `My_project/<YYYY-engagement-slug>/`)
 - [ ] Privacy tier? (per `feedback_test-data-strict-privacy` — TOR artifact = NEVER share)
 
 ## 🔧 How it works (Workflow)
@@ -62,8 +62,8 @@ Ask user:
 ### Step 2 — Scaffold engagement folder (5 นาที)
 
 ```bash
-SRC=02-WWSFramework/ThaiGov-Sector/   # หรือ ThaiGeneral-Sector
-DST=02-WWSFramework/My_project/<YYYY-slug>/
+SRC=ThaiGov-Sector/   # หรือ ThaiGeneral-Sector
+DST=My_project/<YYYY-slug>/
 
 # Copy framework structure (read-only reference)
 # DO NOT copy — symlink หรือ reference เพื่อ updates ไหลตรง
@@ -123,6 +123,6 @@ Run `.claude/hooks/scope-check.sh` หรือ manual:
 ## 🔗 Cross-References
 
 - Next skill: [`wws-tor-decode`](../wws-tor-decode/SKILL.md)
-- Framework: [`02-WWSFramework/ThaiGov-Sector/README.md`](../../../02-WWSFramework/ThaiGov-Sector/README.md)
+- Framework: [`ThaiGov-Sector/README.md`](../../../ThaiGov-Sector/README.md)
 - Privacy: `feedback_test-data-strict-privacy.md` memory
 - Methods: [`wws-method-pick`](../wws-method-pick/SKILL.md)

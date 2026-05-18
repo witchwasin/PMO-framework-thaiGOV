@@ -30,7 +30,6 @@ When users interact with this repo, they expect AI agents to:
 | "Where do I start operationally?" | [`ThaiGov-Sector/ThaiGOV_GuidBook-StepByStep.md`](ThaiGov-Sector/ThaiGOV_GuidBook-StepByStep.md) |
 | "I'm starting a new engagement" | [`HOW-TO-CLONE.md`](HOW-TO-CLONE.md) + `/wws init` |
 | "Help me decode a TOR" | `/wws tor` (Phase 1.1) |
-| "Help me check compliance" | `/wws compliance-check` |
 | "Help me prepare phase exit" | `/wws phase-exit` |
 | "Which method should I use?" | `/wws method` (10-method picker) |
 | "How does WWS map to PMBOK?" | [`ThaiGov-Sector/Rosetta-Stone.md`](ThaiGov-Sector/Rosetta-Stone.md) |
@@ -39,7 +38,6 @@ When users interact with this repo, they expect AI agents to:
 
 - `wws-init` — Bootstrap new engagement from framework template
 - `wws-tor-decode` — Guided Phase 1.1 TOR Ingestion (9 sub-tasks)
-- `wws-compliance-check` — Thai gov legal-risk keyword scanner
 - `wws-method-pick` — Recommend signature method for current situation
 - `wws-findings` — Capture F-/L-/I- findings (continuous learning)
 - `wws-phase-exit` — Phase exit gate runner (mode-aware checklist)
@@ -121,7 +119,6 @@ PMO-framework-thaiGOV/
 │   ├── _assets/
 │   └── Lesson-0-Setup/ through Lesson-5-Closure-Learning/
 │
-├── Research/                  R01-R19 references
 └── .claude/
     ├── skills/                wws-* + start-onboarding + wws-course-runner
     ├── commands/              /wws, /start-onboarding
