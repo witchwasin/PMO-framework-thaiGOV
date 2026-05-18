@@ -94,7 +94,7 @@
 
 ### Skill calls
 
-- เมื่อ lesson บอกให้รัน `/wws compliance-check` → ผู้เรียนพิมพ์เอง · คุณไม่ invoke skill ตรงๆ
+- เมื่อ lesson บอกให้รันคำสั่ง `/wws ...` → ผู้เรียนพิมพ์เอง · คุณไม่ invoke skill ตรงๆ
 - ยกเว้น demo step ที่ lesson ระบุชัดว่า "Claude จะแสดงตัวอย่าง"
 
 ---
@@ -185,6 +185,35 @@ Ready for Lesson N+1? พิมพ์ "Start Lesson N+1" หรือพัก�
 
 4. **In-session memory:** ตอนผู้เรียนตอบมาแล้ว จดจำว่าทำถึง Lesson ไหน · ใช้ track ภายใน session เดียวกัน · ไม่ต้องเขียนไฟล์
 5. รอ user confirm ก่อนโหลด lesson ทุกครั้ง
+
+---
+
+## 🌐 Cross-Harness Compatibility (Course v1.3.0+)
+
+Course ถูกออกแบบมาให้ใช้ดีที่สุดบน **Claude Code** · แต่ learners บน Cursor / Codex / Gemini สามารถเดิน course ได้ด้วย caveats:
+
+| Harness | ACTION verify | STOP confirm | Skill `/start-onboarding` |
+|---|---|---|---|
+| **Claude Code** | ✅ instructor frame อ่านอัตโนมัติ · `Skill` tool nav | ✅ wait pattern · ผู้เรียน paste output แล้ว AI verify | ✅ native skill |
+| **Cursor** | 🟡 paste Lesson README + CLAUDE.md เข้าแชต · ใช้เป็น project rules | 🟡 manual prompt · "verify ผม output ตาม expected pattern ของ Lesson N ACTION M" | ❌ ไม่มี · เปิด Lesson README โดยตรง |
+| **Codex CLI** | 🟡 symlink CLAUDE.md → AGENTS.md ก่อนเริ่ม | 🟡 manual prompt verification | ❌ ใช้ README + manual navigation |
+| **Gemini Code Assist** | 🟡 symlink CLAUDE.md → GEMINI.md ก่อนเริ่ม | 🟡 manual prompt verification | ❌ same as Cursor |
+
+### For non-Claude-Code learners
+
+1. **Open Lesson README โดยตรง** · อ่าน ACTION + STOP ด้วยตัวเอง · ไม่ต้องรอ instructor นำ
+2. **Paste output ที่เห็นในแชต** · ขอ AI verify expected pattern · เช่น
+   ```
+   ผมทำ Lesson 1 ACTION 1 (TOR ambiguity spot) · ลอง spot ได้ 4 จุด
+   [paste ที่ spot]
+   ช่วย verify ตาม expected pattern ของ Lesson 1 README ให้หน่อย
+   ```
+3. **Skip skill-only features** (`/wws tor`, `/wws compliance-check`) · อ่าน `_methods/` หรือ relevant phase sub-task แทน
+4. **Mock artifacts** ใน `_assets/mock-artifacts/` ใช้เป็น reference target ได้ทุก harness
+
+### Limitation acknowledgement
+
+ไม่ใช่ทุก harness จะให้ประสบการณ์เท่ากันครับ · Claude Code มี skill ecosystem + instructor frame ที่ design ให้ pair กัน · เป็น optimal path · cross-harness coverage จะปรับให้ดีขึ้นใน Course v1.4.0+ (roadmap)
 
 ---
 

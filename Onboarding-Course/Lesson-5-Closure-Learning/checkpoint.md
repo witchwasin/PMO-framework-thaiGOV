@@ -54,8 +54,11 @@
 - รู้จัก 9 methods + 11 skills: _____ /5
 - พร้อมเริ่ม real engagement: _____ /5
 
-→ ถ้า average ≥ 3.5/5 = ผ่าน · พร้อมเริ่มงานจริง
-→ ถ้า < 3.5/5 = re-run lesson ที่ confidence ต่ำ + อ่าน reference doc
+→ ถ้า average **≥ 4.0/5** = พร้อมเริ่ม real engagement **กับ Sr pair** (per [`../POST-COURSE-MENTOR-PAIRING.md`](../POST-COURSE-MENTOR-PAIRING.md))
+→ ถ้า 3.5-4.0/5 = พร้อมเริ่ม · แต่ Sr pair density ควรสูง (weekly 1-on-1 · expect Week 12+ to solo)
+→ ถ้า < 3.5/5 = re-run lesson ที่ confidence ต่ำ + อ่าน reference doc · กลับมา self-assess อีกครั้ง
+
+> 📝 **Note (v1.3.0):** เกณฑ์ผ่านปรับขึ้นจาก 3.5 → 4.0 เพื่อ acknowledge ว่า solo engagement ต้องการ confidence สูงกว่า junior ที่เพิ่งผ่าน · แต่ระดับ 3.5 ยังเริ่มได้ถ้ามี Sr pair density สูง
 
 ---
 
